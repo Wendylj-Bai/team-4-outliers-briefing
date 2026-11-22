@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Team 4 Outliers Prior Authorization Briefing</title>
+  <style>
+    :root {
+      --ink: #13213a;
+      --muted: #66758f;
+      --line: #dbe5f4;
+      --blue: #1558e8;
+      --blue-dark: #0c3cab;
+      --blue-soft: #eaf1ff;
+      --green: #147a50;
+      --green-soft: #e9f7f0;
+      --amber: #9b5b00;
+      --amber-soft: #fff3db;
+      --white: #ffffff;
+      --shadow: 0 18px 55px rgba(24, 55, 105, 0.13);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #edf3fb;
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    a { color: inherit; }
+
+    .deck {
+      scroll-snap-type: y mandatory;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .slide {
+      min-height: 100vh;
+      padding: clamp(58px, 8vh, 92px) clamp(28px, 7vw, 110px) 78px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      scroll-snap-align: start;
+      background:
+        radial-gradient(circle at 92% 8%, rgba(21, 88, 232, 0.12), transparent 28%),
+        linear-gradient(180deg, #fbfdff 0%, #f2f6fc 100%);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .slide:nth-child(even) {
+      background:
+        radial-gradient(circle at 8% 92%, rgba(21, 88, 232, 0.10), transparent 30%),
+        var(--white);
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--blue-dark);
+      font-size: 0.83rem;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      max-width: 940px;
+      margin-bottom: 20px;
+      font-size: clamp(2.7rem, 6vw, 5.7rem);
+      line-height: 0.98;
+      letter-spacing: -0.055em;
+    }
+
+    h2 {
+      margin-bottom: 24px;
+      font-size: clamp(2rem, 4vw, 3.8rem);
+      line-height: 1.04;
+      letter-spacing: -0.04em;
+    }
+
+    h3 {
+      margin-bottom: 8px;
+      font-size: clamp(1.1rem, 1.7vw, 1.35rem);
+    }
+
+    .lead {
+      max-width: 900px;
+      margin-bottom: 26px;
+      color: var(--muted);
+      font-size: clamp(1.18rem, 2.2vw, 1.65rem);
+      line-height: 1.5;
+    }
+
+    .link-button {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      min-height: 48px;
+      padding: 12px 18px;
+      color: var(--white);
+      background: var(--blue);
+      border-radius: 10px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .link-button:hover { background: var(--blue-dark); }
+
+    .status-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .tag {
+      padding: 8px 11px;
+      border-radius: 999px;
+      color: var(--blue-dark);
+      background: var(--blue-soft);
+      font-size: 0.9rem;
+      font-weight: 750;
+    }
+
+    .grid-2, .grid-3 {
+      display: grid;
+      gap: 22px;
+    }
+
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .step-list {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(150px, 1fr));
+      gap: 14px;
+    }
+
+    .step {
+      padding: 20px 18px 22px;
+      border-top: 5px solid var(--blue);
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .step-number {
+      width: 46px;
+      height: 46px;
+      margin-bottom: 18px;
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      background: var(--blue);
+      border-radius: 50%;
+      font-size: 1.3rem;
+      font-weight: 850;
+    }
+
+    .step-owner {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 5px 8px;
+      color: var(--blue-dark);
+      background: var(--blue-soft);
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 850;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .step p, .agent p, td, li {
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .agent {
+      padding: 24px;
+      border-left: 5px solid var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .agent-flow {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .agent-step-number {
+      width: 50px;
+      height: 50px;
+      margin-bottom: 16px;
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      background: var(--blue);
+      border-radius: 50%;
+      font-size: 1.35rem;
+      font-weight: 900;
+    }
+
+    .flow-arrow {
+      display: grid;
+      place-items: center;
+      color: var(--blue);
+      font-size: 2.4rem;
+      font-weight: 900;
+    }
+
+    .human-flow {
+      position: relative;
+      max-width: 760px;
+      margin: 68px auto 0;
+    }
+
+    .human-flow::before {
+      content: "↓";
+      position: absolute;
+      left: 50%;
+      top: -58px;
+      transform: translateX(-50%);
+      color: var(--blue);
+      font-size: 2.8rem;
+      font-weight: 900;
+    }
+
+    .human-heading {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
+    .human-heading .agent-step-number {
+      flex: 0 0 auto;
+      margin: 0;
+      color: var(--blue-dark);
+      background: var(--white);
+    }
+
+    .human-heading h3 { margin: 0; }
+
+    .human-rule {
+      padding: 28px;
+      color: var(--white);
+      background: var(--blue-dark);
+    }
+
+    .human-rule p { color: #dce7ff; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    th, td {
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--white);
+      background: var(--blue-dark);
+      font-size: 0.9rem;
+      letter-spacing: 0.02em;
+    }
+
+    td:first-child { font-weight: 800; color: var(--ink); }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(135px, 1fr));
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+
+    .calendar-wrap {
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+
+    .calendar {
+      min-width: 980px;
+      table-layout: fixed;
+      box-shadow: var(--shadow);
+    }
+
+    .calendar th:first-child,
+    .calendar td:first-child {
+      width: 112px;
+      background: #f5f8fd;
+    }
+
+    .calendar th:first-child { color: var(--white); background: var(--blue-dark); }
+
+    .calendar td {
+      height: 118px;
+      padding: 12px;
+    }
+
+    .calendar-date {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--blue-dark);
+      font-size: 0.8rem;
+      font-weight: 850;
+      text-transform: uppercase;
+    }
+
+    .task-chip {
+      display: block;
+      margin-bottom: 7px;
+      padding: 7px 8px;
+      color: var(--ink);
+      background: var(--blue-soft);
+      border-left: 4px solid var(--blue);
+      border-radius: 5px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      line-height: 1.28;
+    }
+
+    .task-chip.gate {
+      color: #0f583c;
+      background: var(--green-soft);
+      border-left-color: var(--green);
+    }
+
+    .task-chip.team {
+      color: #6e4300;
+      background: var(--amber-soft);
+      border-left-color: #d98500;
+    }
+
+    .phase {
+      min-width: 135px;
+      padding: 18px;
+      border-top: 5px solid var(--blue);
+      background: var(--white);
+      box-shadow: 0 10px 28px rgba(24, 55, 105, 0.10);
+    }
+
+    .phase time {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--blue-dark);
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .phase p { margin-bottom: 0; font-size: 0.93rem; }
+
+    .note {
+      margin-top: 18px;
+      padding: 14px 16px;
+      color: var(--amber);
+      background: var(--amber-soft);
+      border-left: 4px solid #d98500;
+      line-height: 1.45;
+    }
+
+    .checklist {
+      margin: 0;
+      padding-left: 1.25rem;
+      font-size: clamp(1rem, 1.6vw, 1.22rem);
+    }
+
+    .checklist li { margin-bottom: 12px; }
+
+    .slack-copy {
+      max-width: 980px;
+      padding: 26px 28px;
+      white-space: pre-line;
+      color: var(--ink);
+      background: var(--white);
+      border-left: 5px solid var(--blue);
+      box-shadow: var(--shadow);
+      font-size: clamp(1rem, 1.55vw, 1.18rem);
+      line-height: 1.55;
+    }
+
+    .tracker-preview {
+      min-height: 330px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      color: var(--muted);
+      background: linear-gradient(145deg, #f8fbff, #e9f1ff);
+      border: 2px dashed #a9bfe4;
+      text-align: center;
+    }
+
+    .tracker-preview img {
+      width: 100%;
+      max-height: 520px;
+      display: block;
+      object-fit: contain;
+      background: var(--white);
+    }
+
+    .controls {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 10;
+      display: flex;
+      gap: 8px;
+      padding: 8px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(24, 55, 105, 0.16);
+      backdrop-filter: blur(10px);
+    }
+
+    .controls button {
+      width: 42px;
+      height: 42px;
+      color: var(--white);
+      background: var(--blue);
+      border: 0;
+      border-radius: 9px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .controls button:hover { background: var(--blue-dark); }
+
+    .slide-count {
+      min-width: 62px;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .footer {
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 1050px) {
+      .step-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: 1fr; }
+      .agent-flow { grid-template-columns: 1fr; }
+      .flow-arrow { transform: rotate(90deg); min-height: 30px; }
+    }
+
+    @media (max-width: 720px) {
+      .slide { justify-content: flex-start; padding-top: 72px; }
+      .grid-2, .step-list { grid-template-columns: 1fr; }
+      table { display: block; overflow-x: auto; white-space: normal; }
+      .controls { right: 10px; bottom: 10px; }
+    }
+
+    @media print {
+      .deck { height: auto; overflow: visible; }
+      .slide { min-height: 100vh; page-break-after: always; }
+      .controls { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <!--
+    EASY UPDATE AREA
+    Change links, dates, or form status in the CONFIG object near the bottom.
+    Update task wording directly in the tables below.
+  -->
+  <main class="deck" id="deck">
+    <section class="slide" id="welcome">
+      <p class="eyebrow">Team 4 Outliers regroup</p>
+      <h1>What we have built and what comes next</h1>
+      <p class="lead">A quick team update on our Prior Authorization Preparation Assistant, the proposed work lanes, and how we can divide the remaining work.</p>
+      <a class="link-button" id="appLink" href="#" target="_blank" rel="noopener">Open the Streamlit demo</a>
+      <div class="status-line">
+        <span class="tag">Synthetic demo</span>
+        <span class="tag">Mandatory human review</span>
+        <span class="tag">No PHI</span>
+        <span class="tag">Team assignments open</span>
+      </div>
+      <p class="footer">Prepared by Wendy for team discussion. This briefing proposes work. It does not assign a teammate or authorize a live model call.</p>
+    </section>
+
+    <section class="slide" id="progress">
+      <p class="eyebrow">Where we are now</p>
+      <h2>A working baseline is ready for team review</h2>
+      <div class="grid-2">
+        <div>
+          <h3>Already prepared</h3>
+          <ul class="checklist">
+            <li>Five-step guided Streamlit workflow</li>
+            <li>Starting baselines for three specialized agents</li>
+            <li>Synthetic cases and archived public policy metadata</li>
+            <li>Mandatory human-review stopping point</li>
+            <li>Automated mocked tests and audit evidence</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Still open for the team</h3>
+          <ul class="checklist">
+            <li>Confirm the project direction together</li>
+            <li>Choose lane owners and independent reviewers</li>
+            <li>Audit each existing agent baseline</li>
+            <li>Agree on the smallest priority improvements</li>
+            <li>Complete security, submission, and demo preparation</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="workflow">
+      <p class="eyebrow">In a nutshell</p>
+      <h2>The five-step workflow</h2>
+      <div class="step-list">
+        <article class="step">
+          <div class="step-number">1</div>
+          <span class="step-owner">Human setup</span>
+          <h3>Start a case</h3>
+          <p>Select a fictional demonstration case. No real patient or provider information belongs here.</p>
+        </article>
+        <article class="step">
+          <div class="step-number">2</div>
+          <span class="step-owner">Policy Agent</span>
+          <h3>Review case and policy</h3>
+          <p>Checks the request context and searches the approved archived policy source for relevant requirements.</p>
+        </article>
+        <article class="step">
+          <div class="step-number">3</div>
+          <span class="step-owner">Evidence Agent</span>
+          <h3>Evaluate supporting evidence</h3>
+          <p>Compares the synthetic documents with each validated policy requirement and identifies gaps or conflicts.</p>
+        </article>
+        <article class="step">
+          <div class="step-number">4</div>
+          <span class="step-owner">Packet Agent</span>
+          <h3>Prepare the findings</h3>
+          <p>Organizes the policy findings, evidence states, unresolved items, and citations into a reviewer-facing packet.</p>
+        </article>
+        <article class="step">
+          <div class="step-number">5</div>
+          <span class="step-owner">Human authority</span>
+          <h3>Human review</h3>
+          <p>A person checks the output and decides what happens next. The agents stop before any approval or submission.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="slide" id="agents">
+      <p class="eyebrow">Agent roles</p>
+      <h2>Three agents prepare one reviewer-facing result</h2>
+      <div class="agent-flow" aria-label="Agent workflow from Policy Agent to Evidence Agent to Packet Agent">
+        <article class="agent">
+          <div class="agent-step-number">2</div>
+          <h3>Step 2 Policy Agent</h3>
+          <p>Searches the approved archived policy source and identifies relevant criteria, citations, unknowns, and policy limitations.</p>
+        </article>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <article class="agent">
+          <div class="agent-step-number">3</div>
+          <h3>Step 3 Evidence Agent</h3>
+          <p>Compares the available case evidence with the policy criteria. It marks evidence as present, missing, unknown, or conflicting.</p>
+        </article>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <article class="agent">
+          <div class="agent-step-number">4</div>
+          <h3>Step 4 Packet Agent</h3>
+          <p>Organizes the findings into a concise preparation packet with supporting items, unresolved questions, and reviewer notes.</p>
+        </article>
+      </div>
+      <div class="human-flow human-rule">
+        <div class="human-heading">
+          <div class="agent-step-number">5</div>
+          <h3>Step 5 Human review</h3>
+        </div>
+        <p>The agents may organize, compare, explain, and flag. They may not approve, deny, submit, or claim clinical or payer authority. A human reviewer checks the sources, evidence, and unresolved items.</p>
+      </div>
+    </section>
+
+    <section class="slide" id="tools">
+      <p class="eyebrow">API and tool use</p>
+      <h2>How an agent reasons, calls a tool, and uses the result</h2>
+      <table>
+        <thead>
+          <tr><th>Part</th><th>What happens</th><th>Safety boundary</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1. Controller</td><td>Checks the synthetic case, decides which workflow stage runs next, and sends only the allowed structured information to an agent.</td><td>Invalid or incomplete intake stops before any AI or tool call.</td></tr>
+          <tr><td>2. AI provider API</td><td>In a separately authorized live run, a provider such as Claude or Gemini can return a structured agent action. In the hosted team demo, a deterministic fake provider supplies the same response shape without a live API call.</td><td>No provider key is stored in GitHub or required by the public demo.</td></tr>
+          <tr><td>3. Policy Agent decision</td><td>The Policy Agent identifies the bounded policy question and decides whether it needs the approved policy-search tool.</td><td>The agent cannot answer from remembered policy text or invent a requirement.</td></tr>
+          <tr><td>4. Read-only tool call</td><td>The agent calls <code>search_archived_policy</code> with structured fields such as payer, service code, setting, and request date. The tool searches only the registered archived public-policy corpus.</td><td>The tool cannot edit records, contact a payer, submit a request, or search unapproved sources.</td></tr>
+          <tr><td>5. Validation and next action</td><td>The controller checks the returned source, archive filename, hash, access date, requirements, and tool trace. Accepted results move to the Evidence Agent. Invalid results get one bounded retry or stop for a person.</td><td>No valid source means no policy conclusion. The workflow fails closed.</td></tr>
+          <tr><td>6. Downstream agents</td><td>The Evidence Agent compares synthetic evidence with validated requirements. The Packet Agent organizes accepted findings and unresolved items for the reviewer.</td><td>Neither agent can change citations, hide uncertainty, or make the final decision.</td></tr>
+        </tbody>
+      </table>
+      <p class="note"><strong>Hosted demo today:</strong> deterministic <code>fake_test</code> provider plus the real project-local read-only policy tool. The recorded Packet 013 run shows a previously governed live API workflow, but opening the hosted demo does not create a new live model call.</p>
+    </section>
+
+    <section class="slide" id="lanes">
+      <p class="eyebrow">Proposed team ownership</p>
+      <h2>Work lanes remain open for volunteers</h2>
+      <table>
+        <thead>
+          <tr><th>Lane</th><th>Starting task</th><th>Useful strengths</th><th>Evidence of completion</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Policy Agent</td><td>Audit policy search, citations, edge cases, and safe failure behavior.</td><td>Research, source checking, Python, testing</td><td>Improvement proposal, normal and fault tests, limitation note</td></tr>
+          <tr><td>Evidence Agent</td><td>Audit evidence states, document matching, conflicts, and explanations.</td><td>Evaluation design, data reasoning, testing, healthcare interest</td><td>Evaluation cases, expected outcomes, regression tests, error analysis</td></tr>
+          <tr><td>Packet Agent</td><td>Audit reviewer summaries, unresolved items, notes, and output consistency.</td><td>Technical writing, UI review, testing, reviewer perspective</td><td>Sample packets, readability rubric, tests, findings</td></tr>
+          <tr><td>Integration and release</td><td>Coordinate interfaces, UI consistency, cross-lane tests, and final approval.</td><td>Project coordination, integration, release judgment</td><td>Accepted reviews, passing suite, release evidence</td></tr>
+        </tbody>
+      </table>
+      <p class="note">These lanes are not yet assigned to any team member. Members may choose, swap, or pair after discussing interest, experience, availability, and learning goals.</p>
+    </section>
+
+    <section class="slide" id="plan">
+      <p class="eyebrow">Proposed schedule</p>
+      <h2>Four-week calendar tracker</h2>
+      <div class="calendar-wrap">
+        <table class="calendar">
+          <thead>
+            <tr>
+              <th>Week</th>
+              <th>Monday</th>
+              <th>Tuesday</th>
+              <th>Wednesday</th>
+              <th>Thursday</th>
+              <th>Friday to Sunday</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Week 1</strong><br>Nov 23–29</td>
+              <td><span class="calendar-date">Nov 23</span><span class="task-chip team">Team prototype walkthrough</span><span class="task-chip team">Questionnaire opens</span></td>
+              <td><span class="calendar-date">Nov 24</span><span class="task-chip team">Review interests, availability, and support needs</span></td>
+              <td><span class="calendar-date">Nov 25</span><span class="task-chip gate">Agree on lane owners and reviewers</span></td>
+              <td><span class="calendar-date">Nov 26</span><span class="task-chip">Member 1, 2, and 3 complete lane audits</span></td>
+              <td><span class="calendar-date">Nov 27–29</span><span class="task-chip">Compare proposals and freeze priority scope</span><span class="task-chip gate">Issue bounded lane tasks</span></td>
+            </tr>
+            <tr>
+              <td><strong>Week 2</strong><br>Nov 30–Dec 6</td>
+              <td><span class="calendar-date">Nov 30</span><span class="task-chip">Policy, Evidence, and Packet work begins</span></td>
+              <td><span class="calendar-date">Dec 1</span><span class="task-chip">Lane implementation and tests</span></td>
+              <td><span class="calendar-date">Dec 2</span><span class="task-chip">Lane implementation and evidence reports</span></td>
+              <td><span class="calendar-date">Dec 3</span><span class="task-chip gate">Independent lane reviews</span></td>
+              <td><span class="calendar-date">Dec 4–6</span><span class="task-chip">Wendy reviews evidence and integrates accepted work</span><span class="task-chip gate">Normal workflow test</span></td>
+            </tr>
+            <tr>
+              <td><strong>Week 3</strong><br>Dec 7–13</td>
+              <td><span class="calendar-date">Dec 7</span><span class="task-chip">Recovery and failure-path testing</span></td>
+              <td><span class="calendar-date">Dec 8</span><span class="task-chip gate">Feature freeze</span><span class="task-chip">Full automated test suite</span></td>
+              <td><span class="calendar-date">Dec 9</span><span class="task-chip">Secrets and dependency review</span><span class="task-chip">ArgosX preparation</span></td>
+              <td><span class="calendar-date">Dec 10</span><span class="task-chip">ArgosX scan and critical finding review</span></td>
+              <td><span class="calendar-date">Dec 11–13</span><span class="task-chip gate">Submission package ready</span><span class="task-chip team">Demo script and speaking roles</span></td>
+            </tr>
+            <tr>
+              <td><strong>Week 4</strong><br>Dec 14–19</td>
+              <td><span class="calendar-date">Dec 14</span><span class="task-chip team">Seven-minute demo rehearsal</span></td>
+              <td><span class="calendar-date">Dec 15</span><span class="task-chip team">Q and A practice</span></td>
+              <td><span class="calendar-date">Dec 16</span><span class="task-chip team">Timed full rehearsal and backup demo check</span></td>
+              <td><span class="calendar-date">Dec 17</span><span class="task-chip gate">Early judge-review version</span></td>
+              <td><span class="calendar-date">Dec 18–19</span><span class="task-chip">Critical presentation fixes only</span><span class="task-chip gate">Final submission and Demo Day</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Blue tasks are proposed project work. Amber tasks need team participation. Green items are review or release gates. Dates remain adjustable until the team confirms ownership and availability.</p>
+    </section>
+
+    <section class="slide" id="volunteer">
+      <p class="eyebrow">What we need from each member</p>
+      <h2>Choose a contribution that you can reasonably own</h2>
+      <div class="grid-2">
+        <div>
+          <h3>Volunteer for a lane</h3>
+          <ul class="checklist">
+            <li>Rank the three agent lanes by interest.</li>
+            <li>Name one task you could complete within three to five days.</li>
+            <li>Identify a second lane you could review.</li>
+            <li>State what support would help you succeed.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Complete the short questionnaire</h3>
+          <ul class="checklist">
+            <li>Relevant project or class experience</li>
+            <li>Comfort with Python, Streamlit, Git, testing, research, and presenting</li>
+            <li>AI tools available and practical usage limits</li>
+            <li>Realistic hours available per day or week</li>
+            <li>Preferred learning and support style</li>
+          </ul>
+        </div>
+      </div>
+      <a class="link-button" id="formLink" href="#" target="_blank" rel="noopener" style="margin-top: 24px;">Questionnaire link coming soon</a>
+      <p class="footer">No passwords, API keys, billing details, or private account screenshots. Individual responses support fair task matching and will not become a public ranking.</p>
+    </section>
+
+    <section class="slide" id="working-rules">
+      <p class="eyebrow">How we will work</p>
+      <h2>Small tasks, clear review, shared ownership</h2>
+      <table>
+        <thead><tr><th>Working rule</th><th>What it means for the team</th></tr></thead>
+        <tbody>
+          <tr><td>Audit before editing</td><td>Each owner first reviews the baseline and proposes the smallest useful improvement.</td></tr>
+          <tr><td>Bounded task</td><td>Every approved change has a clear scope, files, checks, limits, and stop condition.</td></tr>
+          <tr><td>Independent review</td><td>Another member checks the evidence where practical before integration.</td></tr>
+          <tr><td>Human authority</td><td>The demo always stops for human review. No agent approves, denies, or submits.</td></tr>
+          <tr><td>Safe data</td><td>Use synthetic cases and archived public policy metadata only. Never enter PHI.</td></tr>
+          <tr><td>Final release</td><td>Wendy coordinates integration and approves the final release after team review.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="slide" id="tracker">
+      <p class="eyebrow">Project coordination</p>
+      <h2>An internal project tracker is in progress</h2>
+      <div class="grid-2">
+        <div>
+          <p class="lead">Wendy has developed an internal tool to organize tasks, dependencies, owners, deadlines, risks, and project status.</p>
+          <ul class="checklist">
+            <li>For now, Wendy will maintain the tracker internally.</li>
+            <li>The team does not need to create an account or update it yet.</li>
+            <li>Wendy can share screenshots during check-ins to show current progress.</li>
+            <li>A future live version may give members real-time status and direct progress updates.</li>
+          </ul>
+          <p class="note">The live team version remains planned work. We will share access only after testing the workflow, permissions, and privacy controls.</p>
+        </div>
+        <div class="tracker-preview" id="trackerPreview">
+          <p id="trackerPlaceholder"><strong>Optional tracker screenshot</strong><br>Set the screenshot path in the CONFIG block when ready.</p>
+          <img id="trackerImage" alt="Preview of Wendy's internal project tracker" hidden>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="controls" aria-label="Slide navigation">
+    <button type="button" id="prev" aria-label="Previous slide">↑</button>
+    <span class="slide-count" id="slideCount">1 / 10</span>
+    <button type="button" id="next" aria-label="Next slide">↓</button>
+  </nav>
+
+  <script>
+    // EASY UPDATE AREA
+    const CONFIG = {
+      appUrl: "https://team-4-outliers-pa-prep.streamlit.app/",
+      questionnaireUrl: "", // Paste a Google Form or other approved form URL here.
+      questionnaireLabel: "Questionnaire link coming soon",
+      trackerScreenshot: "" // Example: "images/project-tracker-preview.png"
+    };
+
+    const deck = document.getElementById("deck");
+    const slides = [...document.querySelectorAll(".slide")];
+    const appLink = document.getElementById("appLink");
+    const formLink = document.getElementById("formLink");
+    const slideCount = document.getElementById("slideCount");
+    const trackerImage = document.getElementById("trackerImage");
+    const trackerPlaceholder = document.getElementById("trackerPlaceholder");
+
+    appLink.href = CONFIG.appUrl;
+    formLink.textContent = CONFIG.questionnaireLabel;
+    if (CONFIG.questionnaireUrl) {
+      formLink.href = CONFIG.questionnaireUrl;
+    } else {
+      formLink.removeAttribute("target");
+      formLink.addEventListener("click", event => event.preventDefault());
+    }
+    if (CONFIG.trackerScreenshot) {
+      trackerImage.src = CONFIG.trackerScreenshot;
+      trackerImage.hidden = false;
+      trackerPlaceholder.hidden = true;
+    }
+
+    function currentIndex() {
+      const center = deck.scrollTop + deck.clientHeight / 2;
+      let best = 0;
+      let distance = Infinity;
+      slides.forEach((slide, index) => {
+        const slideCenter = slide.offsetTop + slide.offsetHeight / 2;
+        const candidate = Math.abs(center - slideCenter);
+        if (candidate < distance) {
+          distance = candidate;
+          best = index;
+        }
+      });
+      return best;
+    }
+
+    function updateCount() {
+      slideCount.textContent = `${currentIndex() + 1} / ${slides.length}`;
+    }
+
+    function go(delta) {
+      const target = Math.max(0, Math.min(slides.length - 1, currentIndex() + delta));
+      slides[target].scrollIntoView({ behavior: "smooth" });
+    }
+
+    document.getElementById("prev").addEventListener("click", () => go(-1));
+    document.getElementById("next").addEventListener("click", () => go(1));
+    deck.addEventListener("scroll", updateCount, { passive: true });
+    document.addEventListener("keydown", event => {
+      if (["ArrowDown", "PageDown", " "].includes(event.key)) {
+        event.preventDefault();
+        go(1);
+      }
+      if (["ArrowUp", "PageUp"].includes(event.key)) {
+        event.preventDefault();
+        go(-1);
+      }
+      if (event.key === "Home") slides[0].scrollIntoView({ behavior: "smooth" });
+      if (event.key === "End") slides.at(-1).scrollIntoView({ behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
