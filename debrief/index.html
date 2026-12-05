@@ -1229,7 +1229,7 @@
                   <div class="role-num">Role 1 • Policy Retrieval</div>
                   <h3>Policy Agent</h3>
                   <p>
-                    Queries approved payer coverage policies and extracts cited medical-necessity criteria into a structured, verifiable checklist.
+                    Checks the archived payer policy for requirements that apply to the selected case and returns a cited checklist.
                   </p>
                 </div>
 
@@ -1239,7 +1239,7 @@
                   <div class="role-num">Role 2 • Record Matching</div>
                   <h3>Evidence Agent</h3>
                   <p>
-                    Maps authorized EHR notes, labs, and imaging to each rule; flags missing or uncertain items with neutral <span class="verify-badge">VERIFY</span> badges.
+                    Compares the selected synthetic records with each requirement and flags missing or uncertain items with <span class="verify-badge">VERIFY</span> badges.
                   </p>
                 </div>
 
@@ -1249,16 +1249,19 @@
                   <div class="role-num">Role 3 • Packet Assembly</div>
                   <h3>Packet Agent</h3>
                   <p>
-                    Compiles a source-cited review packet and activity audit log—escalating missing items to clinic staff rather than guessing.
+                    Drafts a source-cited review packet with findings, unresolved items, and notes for the human reviewer.
                   </p>
                 </div>
               </div>
 
+              <p style="margin-top: 16px;">
+                <a class="btn btn-outline" href="./agent-workflow.html">Explore the three-agent workflow →</a>
+              </p>
               <div class="guardrails-strip">
                 <div class="guard-pill-card">✓ Human Authority Mandatory</div>
                 <div class="guard-pill-card">✓ Zero Invented Clinical Justification</div>
                 <div class="guard-pill-card">✓ Step-by-Step Activity &amp; Retry Log</div>
-                <div class="guard-pill-card">✓ Synthetic Data &amp; HIPAA BAA Ready</div>
+                <div class="guard-pill-card">✓ Seeded Synthetic Data</div>
               </div>
             </div>
 
