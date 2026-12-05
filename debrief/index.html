@@ -879,6 +879,16 @@
       color: var(--text-primary);
     }
 
+    .agent-diagram {
+      display: block;
+      width: 100%;
+      height: clamp(540px, 75vh, 780px);
+      margin-top: 12px;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      background: var(--bg-surface);
+    }
+
     .judging-section {
       padding: 12px 0 28px;
       scroll-margin-top: 72px;
@@ -1255,7 +1265,7 @@
               </div>
 
               <p style="margin-top: 16px;">
-                <a class="btn btn-outline" href="./agent-workflow.html">Explore the three-agent workflow →</a>
+                <a class="btn btn-outline" href="#agent-architecture">See the workflow diagram ↓</a>
               </p>
               <div class="guardrails-strip">
                 <div class="guard-pill-card">✓ Human Authority Mandatory</div>
@@ -1400,6 +1410,17 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="agent-architecture" class="judging-section" aria-labelledby="agent-architecture-title">
+      <div class="container">
+        <div class="judging-card">
+          <h2 id="agent-architecture-title">Three-Agent Workflow</h2>
+          <p>See how the Policy, Evidence, and Packet agents hand off work to clinic staff and the human reviewer.</p>
+          <iframe class="agent-diagram" src="./agent-workflow.html" title="Interactive PA Prep three-agent workflow" loading="lazy"></iframe>
+          <p style="margin-top: 12px;"><a href="./agent-workflow.html">Open the diagram in full view</a></p>
         </div>
       </div>
     </section>
