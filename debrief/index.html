@@ -879,76 +879,10 @@
       color: var(--text-primary);
     }
 
-    /* 4. Bottom "Test a Synthetic PA Case" & Live Launchpad Strip */
+    /* 4. Guided demo launch */
     .launchpad-section {
       padding: 12px 0 56px;
       scroll-margin-top: 72px;
-    }
-
-    .launchpad-grid {
-      display: grid;
-      grid-template-columns: 1.35fr 0.65fr;
-      gap: 20px;
-      align-items: stretch;
-    }
-
-    .sandbox-box {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-light);
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: var(--shadow-card);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .sandbox-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .case-tabs {
-      display: inline-flex;
-      background: var(--bg-canvas);
-      padding: 3px;
-      border-radius: 8px;
-      border: 1px solid var(--border-light);
-      gap: 4px;
-    }
-
-    .case-tab-btn {
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 6px 11px;
-      border-radius: 6px;
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      cursor: pointer;
-    }
-
-    .case-tab-btn.active {
-      background: #FFFFFF;
-      color: var(--indigo-primary);
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
-    }
-
-    .case-quote {
-      background: var(--bg-canvas);
-      border: 1px solid var(--border-med);
-      border-left: 4px solid var(--indigo-primary);
-      border-radius: 9px;
-      padding: 14px 16px;
-      font-size: 0.9rem;
-      color: var(--text-primary);
-      line-height: 1.58;
-      margin-bottom: 12px;
     }
 
     .indigo-launch-box {
@@ -1003,8 +937,7 @@
     @media (max-width: 1040px) {
       .hero-grid,
       .crisis-split,
-      .tam-roi-split,
-      .launchpad-grid {
+      .tam-roi-split {
         grid-template-columns: 1fr;
       }
       .roles-flow-row {
@@ -1066,7 +999,7 @@
         <a href="#overview" class="quick-link">Overview</a>
         <a href="#dossier" class="quick-link" onclick="activateDossierTab('tab-workflow')">3-Role Workflow</a>
         <a href="#dossier" class="quick-link" onclick="activateDossierTab('tab-tam-roi')">TAM &amp; ROI</a>
-        <a href="#test-case" class="quick-link">Test Synthetic Case</a>
+        <a href="#guided-demo" class="quick-link">Guided Demo</a>
         <a href="https://team-4-outliers-pa-prep.streamlit.app/" target="_blank" rel="noopener noreferrer" class="btn btn-indigo">
           Open Streamlit Workspace →
         </a>
@@ -1110,8 +1043,8 @@
             <a href="https://team-4-outliers-pa-prep.streamlit.app/" target="_blank" rel="noopener noreferrer" class="btn btn-indigo btn-lg">
               Launch Live Prototype (team-4-outliers-pa-prep.streamlit.app) →
             </a>
-            <a href="#test-case" class="btn btn-outline btn-lg">
-              Copy a Synthetic PA Case ↓
+            <a href="#guided-demo" class="btn btn-outline btn-lg">
+              How to Run the Demo ↓
             </a>
           </div>
         </div>
@@ -1434,53 +1367,16 @@
       </div>
     </section>
 
-    <!-- 4. Bottom "Test a Synthetic PA Case" & Live Launchpad Strip -->
-    <section id="test-case" class="launchpad-section">
-      <div class="container launchpad-grid">
-        <!-- Left: 2-Tab Copyable Sample Box -->
-        <div class="sandbox-box">
-          <div>
-            <div class="sandbox-head">
-              <div>
-                <div style="font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--indigo-primary);">
-                  Synthetic Test Sandbox
-                </div>
-                <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--text-primary);">Test a Synthetic PA Case</h3>
-              </div>
-
-              <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                <div class="case-tabs" role="tablist" aria-label="Synthetic Case Tabs">
-                  <button type="button" class="case-tab-btn active" id="sampleBtnA" role="tab" aria-selected="true" onclick="switchSampleCase('mri', this)">
-                    Lumbar MRI (Triggers VERIFY)
-                  </button>
-                  <button type="button" class="case-tab-btn" id="sampleBtnB" role="tab" aria-selected="false" onclick="switchSampleCase('knee', this)">
-                    Knee Arthroscopy (Complete)
-                  </button>
-                </div>
-                <button type="button" id="copyCaseBtn" class="btn btn-indigo" onclick="copySyntheticCase()">
-                  Copy Case Text
-                </button>
-              </div>
-            </div>
-
-            <div id="syntheticCaseText" class="case-quote">
-              "Synthetic Patient: Jordan Vance (DOB 1978-04-12) | Plan: Medicare Advantage Gold PPO | Requested Service: Lumbar Spine MRI without contrast (CPT 72148). Clinical Note: Patient presents with 8 weeks of radiating lower back pain and positive straight-leg raise. NSAIDs tried with minimal relief. Note: Physical therapy end-date and prior 6-week conservative treatment duration not documented in chart—staff verification required before payer submission."
-            </div>
-          </div>
-
-          <div id="syntheticCaseStatus" style="font-size: 0.82rem; color: var(--text-secondary);">
-            <span class="verify-badge">VERIFY</span> Triggers missing 6-week conservative PT end-date flag for human review.
-          </div>
-        </div>
-
-        <!-- Right: High-Contrast Indigo Launch Box -->
+    <!-- 4. Guided demo launch -->
+    <section id="guided-demo" class="launchpad-section">
+      <div class="container">
         <div class="indigo-launch-box">
           <span style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; background: rgba(255,255,255,0.16); padding: 4px 10px; border-radius: 999px;">
-            Live Interactive Workspace
+            Synthetic Demo
           </span>
           <h3>Ready to Run the 5-Step Guided Demo?</h3>
           <p>
-            Open the Streamlit workspace to walk through case setup, policy rule extraction, evidence matching, and human sign-off using synthetic records.
+            Open the Streamlit demo and select a pre-loaded synthetic case in Step 1. Review the case details and supporting records, then check the AI-assisted findings and any [VERIFY] flags before the human review step.
           </p>
           <a href="https://team-4-outliers-pa-prep.streamlit.app/" target="_blank" rel="noopener noreferrer" class="btn btn-white-indigo">
             Launch Live App (team-4-outliers-pa-prep.streamlit.app) →
@@ -1593,68 +1489,6 @@
       document.getElementById('outAnnualHours').textContent = annualHoursSaved.toLocaleString() + ' hrs/yr (40% prep lift)';
       document.getElementById('outAnnualOffset').textContent = '$' + annualOffset.toLocaleString();
       document.getElementById('outMonthlyOffset').textContent = '~$' + monthlyOffset.toLocaleString() + ' / mo labor offset';
-    }
-
-    const SAMPLE_CASES = {
-      mri: {
-        text: '"Synthetic Patient: Jordan Vance (DOB 1978-04-12) | Plan: Medicare Advantage Gold PPO | Requested Service: Lumbar Spine MRI without contrast (CPT 72148). Clinical Note: Patient presents with 8 weeks of radiating lower back pain and positive straight-leg raise. NSAIDs tried with minimal relief. Note: Physical therapy end-date and prior 6-week conservative treatment duration not documented in chart—staff verification required before payer submission."',
-        status: '<span class="verify-badge">VERIFY</span> Triggers missing 6-week conservative PT end-date flag for human review.'
-      },
-      knee: {
-        text: '"Synthetic Patient: Elena Rostova (DOB 1969-11-03) | Plan: Commercial PPO | Requested Service: Outpatient Knee Arthroscopy (CPT 29881). Clinical Note: Persistent right medial joint line pain for 14 weeks following traumatic twist. Completed 6 weeks of supervised physical therapy (09/10/2026–10/22/2026) and corticosteroid injection on 10/29/2026 without relief. Weight-bearing X-ray on 11/02/2026 confirms medial compartment narrowing."',
-        status: '<span class="verified-badge">COMPLETE</span> All policy criteria & conservative therapy dates cited—ready for clinician sign-off.'
-      }
-    };
-
-    function switchSampleCase(key, btnEl) {
-      document.querySelectorAll('.case-tab-btn').forEach(b => {
-        b.classList.remove('active');
-        b.setAttribute('aria-selected', 'false');
-      });
-      if (btnEl) {
-        btnEl.classList.add('active');
-        btnEl.setAttribute('aria-selected', 'true');
-      }
-      const item = SAMPLE_CASES[key];
-      if (item) {
-        document.getElementById('syntheticCaseText').textContent = item.text;
-        document.getElementById('syntheticCaseStatus').innerHTML = item.status;
-      }
-    }
-
-    function copySyntheticCase() {
-      const raw = document.getElementById('syntheticCaseText').innerText.replace(/^"|"$/g, '').trim();
-      const btn = document.getElementById('copyCaseBtn');
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(raw).then(() => markCopied(btn)).catch(() => fallbackCopyText(raw, btn));
-      } else {
-        fallbackCopyText(raw, btn);
-      }
-    }
-
-    function fallbackCopyText(text, btn) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        markCopied(btn);
-      } catch (e) {
-        btn.textContent = 'Select & Copy';
-      }
-      document.body.removeChild(ta);
-    }
-
-    function markCopied(btn) {
-      btn.textContent = '✓ Copied!';
-      btn.style.background = '#059669';
-      setTimeout(() => {
-        btn.textContent = 'Copy Case Text';
-        btn.style.background = '';
-      }, 2000);
     }
 
     document.addEventListener('DOMContentLoaded', function() {
