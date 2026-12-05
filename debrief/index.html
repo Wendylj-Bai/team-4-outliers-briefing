@@ -966,6 +966,30 @@
       background: #EEF2FF;
     }
 
+    .project-lead-section {
+      padding-bottom: 40px;
+      scroll-margin-top: 72px;
+    }
+
+    .project-lead-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    .project-lead-photo {
+      width: 88px;
+      height: 88px;
+      border-radius: 12px;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .project-lead-copy { flex: 1 1 240px; }
+    .project-lead-copy h3 { margin: 4px 0; }
+    .project-lead-role { margin-bottom: 8px; color: var(--indigo-dark); font-weight: 700; }
+
     /* 5. Compact Attribution Footer */
     footer {
       border-top: 1px solid var(--border-light);
@@ -1471,6 +1495,19 @@
           <a href="https://team-4-outliers-pa-prep.streamlit.app/" target="_blank" rel="noopener noreferrer" class="btn btn-white-indigo">
             Open Demo Overview →
           </a>
+        </div>
+      </div>
+    </section>
+    <section id="project-lead" class="project-lead-section" aria-labelledby="project-lead-title">
+      <div class="container">
+        <div class="judging-card project-lead-card">
+          <img class="project-lead-photo" src="./wendy-ocampo-jaca.jpg" alt="Wendy Ocampo Jaca" width="88" height="88" loading="lazy">
+          <div class="project-lead-copy">
+            <h2 id="project-lead-title">About the Project Lead</h2>
+            <h3>Wendy Ocampo Jaca</h3>
+            <p class="project-lead-role">Concept &amp; Architecture · PA Prep Co-Pilot</p>
+            <p>Wendy is an MSOTM candidate at the University of Portland. She led the concept and architecture for Team 4 Outliers’ PA Prep Co-Pilot, a synthetic demo that explores how clinic staff can catch documentation gaps before a prior authorization packet leaves the clinic.</p>
+          </div>
         </div>
       </div>
     </section>
