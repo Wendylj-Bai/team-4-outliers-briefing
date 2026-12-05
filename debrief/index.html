@@ -879,6 +879,39 @@
       color: var(--text-primary);
     }
 
+    .judging-section {
+      padding: 12px 0 28px;
+      scroll-margin-top: 72px;
+    }
+
+    .judging-card {
+      padding: clamp(18px, 4vw, 32px);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .judging-list {
+      margin: 16px 0;
+    }
+
+    .judging-list > div {
+      display: grid;
+      grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+      gap: 6px 20px;
+      padding: 12px 0;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .judging-list dt { font-weight: 700; }
+    .judging-list dt span { color: var(--indigo-primary); }
+    .judging-list dd { margin: 0; }
+
+    @media (max-width: 680px) {
+      .judging-list > div { grid-template-columns: 1fr; }
+    }
+
     /* 4. Guided demo launch */
     .launchpad-section {
       padding: 12px 0 56px;
@@ -999,6 +1032,7 @@
         <a href="#overview" class="quick-link">Overview</a>
         <a href="#dossier" class="quick-link" onclick="activateDossierTab('tab-workflow')">3-Role Workflow</a>
         <a href="#dossier" class="quick-link" onclick="activateDossierTab('tab-tam-roi')">TAM &amp; ROI</a>
+        <a href="#judging" class="quick-link">Judging Criteria</a>
         <a href="#guided-demo" class="quick-link">Guided Demo</a>
         <a href="https://team-4-outliers-pa-prep.streamlit.app/" target="_blank" rel="noopener noreferrer" class="btn btn-indigo">
           Open Streamlit Workspace →
@@ -1363,6 +1397,37 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="judging" class="judging-section" aria-labelledby="judging-title">
+      <div class="container">
+        <div class="judging-card">
+          <h2 id="judging-title">Judging Criteria &amp; Demo Evidence</h2>
+          <dl class="judging-list">
+            <div>
+              <dt>Agent Design <span>25%</span></dt>
+              <dd>Open the <a href="#dossier" onclick="activateDossierTab('tab-workflow')">3-Role Workflow</a> for the Policy, Evidence, and Packet roles. In the app, compare that design with the agent trace under Technical Evidence.</dd>
+            </div>
+            <div>
+              <dt>Autonomy <span>20%</span></dt>
+              <dd>After selecting a seeded case and its supporting documents, run AI review. Follow how findings are prepared and how unresolved items are flagged [VERIFY] for human review. Staff retain the final decision.</dd>
+            </div>
+            <div>
+              <dt>Real-world Impact <span>20%</span></dt>
+              <dd>Use an incomplete synthetic case to see how staff can identify a documentation gap before submission. The demo illustrates potential rework reduction. Clinic outcomes and time savings have yet to be measured.</dd>
+            </div>
+            <div>
+              <dt>Technical Execution <span>20%</span></dt>
+              <dd>After AI review, open Technical Evidence to inspect available policy citations, the evidence matrix, and the audit trail. The hosted synthetic demo uses a test provider.</dd>
+            </div>
+            <div>
+              <dt>Demo &amp; Presentation <span>15%</span></dt>
+              <dd>Open the <a href="#guided-demo">guided demo</a>, select a pre-loaded case, and follow the five steps through human review.</dd>
+            </div>
+          </dl>
+          <p>Source: <a href="https://www.womeninbigdata.org/dsv2026/" target="_blank" rel="noopener noreferrer">Women in Big Data · DSV 2026 judging FAQ</a></p>
         </div>
       </div>
     </section>
