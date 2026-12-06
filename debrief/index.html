@@ -662,10 +662,20 @@
       gap: 8px;
     }
 
-    /* Tab 3: Clinic Market Scalability & ROI Modeler */
+    /* Clinic Market Scalability & ROI Modeler */
+    .tam-roi-section {
+      padding: 12px 0 36px;
+      scroll-margin-top: 72px;
+    }
+
+    .tam-roi-section h2 {
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      margin-bottom: 18px;
+    }
+
     .tam-roi-split {
       display: grid;
-      grid-template-columns: 0.95fr 1.05fr;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
       gap: 24px;
       align-items: start;
     }
@@ -1065,7 +1075,7 @@
       <nav class="command-nav" aria-label="Primary Navigation">
         <a href="#overview" class="quick-link">Overview</a>
         <a href="#dossier" class="quick-link" onclick="activateDossierTab('tab-workflow')">3-Role Workflow</a>
-        <a href="#dossier" class="quick-link" onclick="activateDossierTab('tab-tam-roi')">TAM &amp; ROI</a>
+        <a href="#clinic-market-roi" class="quick-link">TAM &amp; ROI</a>
         <a href="#judging" class="quick-link">Judging Criteria</a>
         <a href="#guided-demo" class="quick-link">Guided Demo</a>
         <a href="https://team-4-outliers-pa-prep.streamlit.app/" target="_blank" rel="noopener noreferrer" class="btn btn-indigo">
@@ -1179,11 +1189,8 @@
             <button type="button" class="dossier-tab-btn" id="btn-tab-workflow" role="tab" aria-selected="false" onclick="activateDossierTab('tab-workflow')">
               2. 3-Role Agentic Workflow &amp; Guardrails
             </button>
-            <button type="button" class="dossier-tab-btn" id="btn-tab-tam-roi" role="tab" aria-selected="false" onclick="activateDossierTab('tab-tam-roi')">
-              3. Clinic Market Scalability &amp; ROI Modeler
-            </button>
             <button type="button" class="dossier-tab-btn" id="btn-tab-comp" role="tab" aria-selected="false" onclick="activateDossierTab('tab-comp')">
-              4. Competitive Landscape &amp; Hackathon Fit
+              3. Competitive Landscape &amp; Hackathon Fit
             </button>
           </div>
 
@@ -1300,100 +1307,7 @@
               </div>
             </div>
 
-            <!-- TAB 3: Clinic Market Scalability & ROI Modeler -->
-            <div id="tab-tam-roi" class="dossier-pane" role="tabpanel">
-              <div class="tam-roi-split">
-                <!-- Left: U.S. Outpatient Clinic TAM -->
-                <div class="tam-stack">
-                  <div class="tam-item">
-                    <div class="tam-item-top">
-                      <span class="tam-item-num">213,000+ Private Practices</span>
-                      <span class="mini-kpi-tag tag-indigo">73% Small (&lt;50 Staff)</span>
-                    </div>
-                    <div class="tam-item-desc">
-                      ~155,000 U.S. practices have &lt;50 employees; 37.2% of physicians work in single-specialty clinics (AMA / NIH).
-                    </div>
-                  </div>
-
-                  <div class="tam-item">
-                    <div class="tam-item-top">
-                      <span class="tam-item-num">~20,000 Mid-Sized Specialty Clinics</span>
-                      <span class="mini-kpi-tag tag-green">11–49 Providers</span>
-                    </div>
-                    <div class="tam-item-desc">
-                      Core beachhead of 11–49 provider groups in high-PA specialties: Ophthalmology (70.4% private), Orthopaedics (54.0%), Radiology (46.9%) (AMA).
-                    </div>
-                  </div>
-
-                  <div class="tam-item">
-                    <div class="tam-item-top">
-                      <span class="tam-item-num">$12.7M–$38.3M ARR at 1% Capture</span>
-                      <span class="mini-kpi-tag tag-amber">CA • TX • FL Hubs</span>
-                    </div>
-                    <div class="tam-item-desc">
-                      Capturing just 1% of U.S. private practices (~2,130 clinics at $499–$1,500/mo SaaS) scales rapidly across CA (36,733), TX (31,498), and FL (30,510) (Definitive Healthcare).
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Right: Interactive Clinic ROI Calculator -->
-                <div class="roi-box">
-                  <div class="roi-slider-header">
-                    <label for="clinicPhysicianSlider" style="font-size: 0.92rem; font-weight: 800; color: var(--text-primary);">
-                      Clinic Size (Physicians)
-                    </label>
-                    <span class="roi-pill-count" id="roiPhysLabel">10 Physicians (Mid-Size Clinic)</span>
-                  </div>
-
-                  <input
-                    type="range"
-                    id="clinicPhysicianSlider"
-                    class="indigo-slider"
-                    min="1"
-                    max="50"
-                    step="1"
-                    value="10"
-                    oninput="updateDossierRoi(this.value)"
-                    onchange="updateDossierRoi(this.value)"
-                  />
-
-                  <div class="preset-row">
-                    <button type="button" class="preset-btn" onclick="setPhysPreset(1)">1 MD (Solo)</button>
-                    <button type="button" class="preset-btn" onclick="setPhysPreset(10)">10 MDs (Mid-Size)</button>
-                    <button type="button" class="preset-btn" onclick="setPhysPreset(25)">25 MDs (Multi-Site)</button>
-                    <button type="button" class="preset-btn" onclick="setPhysPreset(50)">50 MDs (Regional)</button>
-                  </div>
-
-                  <div class="roi-metrics-2x2">
-                    <div class="roi-metric">
-                      <div class="roi-m-label">Monthly PAs Prepared</div>
-                      <div class="roi-m-val" id="outMonthlyPas">1,690 PAs</div>
-                      <div class="roi-m-sub" id="outWeeklyPas">390 PAs / week (39 per MD)</div>
-                    </div>
-
-                    <div class="roi-metric accent-green">
-                      <div class="roi-m-label">Admin Hours Reclaimed / Mo</div>
-                      <div class="roi-m-val" id="outHoursSaved" style="color: var(--green-text);">225 hrs</div>
-                      <div class="roi-m-sub" id="outAnnualHours">2,704 hrs/yr (40% prep lift)</div>
-                    </div>
-
-                    <div class="roi-metric accent-indigo">
-                      <div class="roi-m-label">Annual Admin Cost Offset</div>
-                      <div class="roi-m-val" id="outAnnualOffset" style="color: var(--indigo-dark);">$136,000</div>
-                      <div class="roi-m-sub" id="outMonthlyOffset">~$11,333 / mo labor offset</div>
-                    </div>
-
-                    <div class="roi-metric">
-                      <div class="roi-m-label">First-Pass Completeness Lift</div>
-                      <div class="roi-m-val" style="color: var(--green-primary);">100% Audited</div>
-                      <div class="roi-m-sub">Every rule &amp; VERIFY flag checked</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- TAB 4: Competitive Landscape & Hackathon Fit -->
+            <!-- TAB 3: Competitive Landscape & Hackathon Fit -->
             <div id="tab-comp" class="dossier-pane" role="tabpanel">
               <div class="comp-wrap">
                 <table class="comp-table" aria-label="Competitive Landscape Comparison">
@@ -1446,6 +1360,101 @@
           <p>See how the Policy, Evidence, and Packet agents hand off work to clinic staff and the human reviewer.</p>
           <iframe class="agent-diagram" src="./agent-workflow.html" title="Interactive PA Prep three-agent workflow" loading="lazy"></iframe>
           <p style="margin-top: 12px;"><a href="./agent-workflow.html">Open the diagram in full view</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="clinic-market-roi" class="tam-roi-section" aria-labelledby="clinic-market-roi-title">
+      <div class="container">
+        <h2 id="clinic-market-roi-title">Clinic Market Scalability &amp; ROI Modeler</h2>
+        <div class="tam-roi-split">
+          <!-- Left: U.S. Outpatient Clinic TAM -->
+          <div class="tam-stack">
+            <div class="tam-item">
+              <div class="tam-item-top">
+                <span class="tam-item-num">213,000+ Private Practices</span>
+                <span class="mini-kpi-tag tag-indigo">73% Small (&lt;50 Staff)</span>
+              </div>
+              <div class="tam-item-desc">
+                ~155,000 U.S. practices have &lt;50 employees; 37.2% of physicians work in single-specialty clinics (AMA / NIH).
+              </div>
+            </div>
+
+            <div class="tam-item">
+              <div class="tam-item-top">
+                <span class="tam-item-num">~20,000 Mid-Sized Specialty Clinics</span>
+                <span class="mini-kpi-tag tag-green">11–49 Providers</span>
+              </div>
+              <div class="tam-item-desc">
+                Core beachhead of 11–49 provider groups in high-PA specialties: Ophthalmology (70.4% private), Orthopaedics (54.0%), Radiology (46.9%) (AMA).
+              </div>
+            </div>
+
+            <div class="tam-item">
+              <div class="tam-item-top">
+                <span class="tam-item-num">$12.7M–$38.3M ARR at 1% Capture</span>
+                <span class="mini-kpi-tag tag-amber">CA • TX • FL Hubs</span>
+              </div>
+              <div class="tam-item-desc">
+                Capturing just 1% of U.S. private practices (~2,130 clinics at $499–$1,500/mo SaaS) scales rapidly across CA (36,733), TX (31,498), and FL (30,510) (Definitive Healthcare).
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Clinic ROI Calculator -->
+          <div class="roi-box">
+            <div class="roi-slider-header">
+              <label for="clinicPhysicianSlider" style="font-size: 0.92rem; font-weight: 800; color: var(--text-primary);">
+                Clinic Size (Physicians)
+              </label>
+              <span class="roi-pill-count" id="roiPhysLabel">10 Physicians (Mid-Size Clinic)</span>
+            </div>
+
+            <input
+              type="range"
+              id="clinicPhysicianSlider"
+              class="indigo-slider"
+              min="1"
+              max="50"
+              step="1"
+              value="10"
+              oninput="updateDossierRoi(this.value)"
+              onchange="updateDossierRoi(this.value)"
+            />
+
+            <div class="preset-row">
+              <button type="button" class="preset-btn" onclick="setPhysPreset(1)">1 MD (Solo)</button>
+              <button type="button" class="preset-btn" onclick="setPhysPreset(10)">10 MDs (Mid-Size)</button>
+              <button type="button" class="preset-btn" onclick="setPhysPreset(25)">25 MDs (Multi-Site)</button>
+              <button type="button" class="preset-btn" onclick="setPhysPreset(50)">50 MDs (Regional)</button>
+            </div>
+
+            <div class="roi-metrics-2x2">
+              <div class="roi-metric">
+                <div class="roi-m-label">Monthly PAs Prepared</div>
+                <div class="roi-m-val" id="outMonthlyPas">1,690 PAs</div>
+                <div class="roi-m-sub" id="outWeeklyPas">390 PAs / week (39 per MD)</div>
+              </div>
+
+              <div class="roi-metric accent-green">
+                <div class="roi-m-label">Admin Hours Reclaimed / Mo</div>
+                <div class="roi-m-val" id="outHoursSaved" style="color: var(--green-text);">225 hrs</div>
+                <div class="roi-m-sub" id="outAnnualHours">2,704 hrs/yr (40% prep lift)</div>
+              </div>
+
+              <div class="roi-metric accent-indigo">
+                <div class="roi-m-label">Annual Admin Cost Offset</div>
+                <div class="roi-m-val" id="outAnnualOffset" style="color: var(--indigo-dark);">$136,000</div>
+                <div class="roi-m-sub" id="outMonthlyOffset">~$11,333 / mo labor offset</div>
+              </div>
+
+              <div class="roi-metric">
+                <div class="roi-m-label">First-Pass Completeness Lift</div>
+                <div class="roi-m-val" style="color: var(--green-primary);">100% Audited</div>
+                <div class="roi-m-sub">Every rule &amp; VERIFY flag checked</div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
