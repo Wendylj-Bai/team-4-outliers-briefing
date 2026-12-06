@@ -222,6 +222,12 @@
       margin-bottom: 16px;
     }
 
+    .hero-accent { color: var(--indigo-primary); }
+
+    @media (min-width: 1100px) {
+      .hero-line-join { white-space: nowrap; }
+    }
+
     .hero-sub {
       font-size: 1.03rem;
       color: var(--text-secondary);
@@ -1030,8 +1036,7 @@
         <div>
           <div class="eyebrow-pill">CMS-0057-F READINESS • OUTPATIENT SPECIALTY CLINICS</div>
           <h1>
-            Stop Prior Authorization Rework
-            <span style="color:#4338CA; display:block;">Before the Packet Leaves the Clinic.</span>
+            Stop Prior Authorization <span class="hero-line-join">Rework <span class="hero-accent">Before the Packet</span></span> <span class="hero-accent">Leaves the Clinic.</span>
           </h1>
           <p class="hero-sub">
             A guided, human-controlled preparation co-pilot that reconciles payer medical-necessity rules against scattered EHR notes—flagging missing evidence with neutral VERIFY checks before submission.
