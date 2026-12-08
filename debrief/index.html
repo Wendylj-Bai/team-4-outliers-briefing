@@ -990,6 +990,15 @@
     .project-lead-copy h3 { margin: 4px 0; }
     .project-lead-role { margin-bottom: 8px; color: var(--indigo-dark); font-weight: 700; }
 
+    .project-team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .project-team-grid h3 { margin-bottom: 6px; }
+
     /* 5. Compact Attribution Footer */
     footer {
       border-top: 1px solid var(--border-light);
@@ -1476,14 +1485,31 @@
     </section>
     <section id="project-lead" class="project-lead-section" aria-labelledby="project-lead-title">
       <div class="container">
+        <h2 id="project-lead-title" class="debrief-section-heading">About Team 4 Outliers</h2>
         <div class="debrief-card project-lead-card">
           <img class="project-lead-photo" src="./wendy-ocampo-jaca.jpg" alt="Wendy Ocampo Jaca" width="88" height="88" loading="lazy">
           <div class="project-lead-copy">
-            <h2 id="project-lead-title">About the Project Lead</h2>
             <h3>Wendy Ocampo Jaca</h3>
-            <p class="project-lead-role">Concept &amp; Architecture · PA Prep Co-Pilot</p>
+            <p class="project-lead-role">Project Lead · Concept &amp; Architecture</p>
             <p>Wendy is an MSOTM candidate at the University of Portland. He led the concept and architecture for Team 4 Outliers’ PA Prep Co-Pilot, a synthetic demo that explores how clinic staff can catch documentation gaps before a prior authorization packet leaves the clinic.</p>
           </div>
+        </div>
+        <div class="project-team-grid">
+          <article class="debrief-card">
+            <h3>Satvika</h3>
+            <p class="project-lead-role">Software Testing · Complete-Case QA</p>
+            <p>Satvika earned a master’s in computer science from Portland State University and previously worked as a Software Test Engineer at Accenture. She brings that testing experience to the complete-case packet walkthrough.</p>
+          </article>
+          <article class="debrief-card">
+            <h3>Hansika Bandela</h3>
+            <p class="project-lead-role">Evidence Agent · Recovery QA</p>
+            <p>Hansika is a junior majoring in computer science at Portland State University, with an interest in AI and machine learning. She contributed a safeguard for conflicting records and tested the evidence recovery logic.</p>
+          </article>
+          <article class="debrief-card">
+            <h3>Varshini P Ballari</h3>
+            <p class="project-lead-role">Backend Engineering · Missing-Policy QA</p>
+            <p>Varshini earned a master’s in computer science from Portland State University and has four years of software engineering experience in Java, Spring Boot, and backend development. Her demo review focuses on what happens when an archived policy cannot be verified.</p>
+          </article>
         </div>
       </div>
     </section>
