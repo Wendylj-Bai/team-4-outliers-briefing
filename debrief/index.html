@@ -1049,6 +1049,16 @@
     .spec-card .spec-link { display: inline-block; margin-top: 10px; font-weight: 600; color: #3B37C8; }
     @media (max-width: 960px) { .spec-row { grid-template-columns: 1fr; } }
     @media (max-width: 700px) { .agent-diagram { height: 1080px; } }
+    .problem-statement {
+      border-left: 4px solid #3B37C8;
+      background: #F7F7FD;
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin: 0 0 28px;
+    }
+    .problem-statement h3 { margin: 0 0 10px; font-size: 1.15rem; line-height: 1.35; }
+    .problem-statement p { margin: 0 0 10px; line-height: 1.65; }
+    .problem-statement p:last-child { margin-bottom: 0; }
   </style>
 </head>
 <body>
@@ -1113,12 +1123,12 @@
           <!-- 3 Inline Stat Chips -->
           <div class="stat-chips-row">
             <div class="stat-chip">
-              <strong>39 PAs &amp; 13 hrs/wk</strong>
-              <span>per physician — AMA 2025 Survey</span>
+              <strong>40 PAs &amp; 13 hrs/wk</strong>
+              <span>PAs per physician; hours incl. staff — AMA, May 2026</span>
             </div>
             <div class="stat-chip">
-              <strong>93% Care Delays</strong>
-              <span>82% treatment abandonment — AMA 2025</span>
+              <strong>95% Care Delays</strong>
+              <span>79% treatment abandonment — AMA, May 2026</span>
             </div>
             <div class="stat-chip">
               <strong>Jan 1, 2027</strong>
@@ -1192,13 +1202,22 @@
       <div class="container">
         <div class="debrief-card">
           <h2 class="debrief-section-heading" id="dossier-title">Problem &amp; Value Proposition</h2>
+          <div class="problem-statement">
+            <h3>The Problem &amp; Pre-Submission Workflow Bottleneck</h3>
+            <p>
+              According to the <a href="https://www.ama-assn.org/press-center/ama-press-releases/ama-survey-prior-authorization-reform-pledge-falls-short-physicians" target="_blank" rel="noopener noreferrer">AMA Prior Authorization Physician Survey</a> (released May 2026), 95% of physicians report that prior authorization delays access to necessary care, physicians complete an average of 40 prior authorizations per week, and 94% say prior authorization contributes to physician burnout.
+            </p>
+            <p>
+              A major driver of this burden is the pre-submission preparation bottleneck inside outpatient clinics: before a case can even be submitted, coordinators must manually gather scattered imaging orders, clinical visit notes, conservative therapy logs, and eligibility records across shared workstation folders and cross-check them against complex payer policy criteria. Missing records and mismatched documentation trigger avoidable rework and delayed care—yet deploying complex EHR integrations takes months, and unguarded generative AI risks fabricating clinical justifications.
+            </p>
+          </div>
           <div class="crisis-split">
             <div class="crisis-cards-2x2">
               <div class="mini-kpi">
                 <span class="mini-kpi-tag tag-indigo">Admin Workload</span>
-                <div class="mini-kpi-val">39 Weekly PAs / 13 hrs</div>
+                <div class="mini-kpi-val">40 Weekly PAs / 13 hrs</div>
                 <div class="mini-kpi-desc">
-                  ~700 hrs &amp; ~$34,000/yr per provider; 40% of physicians employ dedicated PA-only staff (AMA 2025 Survey, n=1,000; CMS).
+                  ~700 hrs &amp; ~$34,000/yr per provider; 40% of physicians employ dedicated PA-only staff (AMA survey of 1,000 physicians, released May 2026; CMS).
                 </div>
               </div>
 
@@ -1206,7 +1225,7 @@
                 <span class="mini-kpi-tag tag-amber">Patient Harm</span>
                 <div class="mini-kpi-val">26% Serious Adverse Events</div>
                 <div class="mini-kpi-desc">
-                  93% report care delays, 82% report treatment abandonment, and &gt;1 in 4 report hospitalization or permanent harm (AMA 2025 Survey).
+                  95% report care delays, 79% report treatment abandonment, and &gt;1 in 4 report a serious adverse event such as hospitalization or permanent impairment (AMA survey, May 2026).
                 </div>
               </div>
 
@@ -1214,7 +1233,7 @@
                 <span class="mini-kpi-tag tag-amber">Audit &amp; Payer AI Risk</span>
                 <div class="mini-kpi-val">13% Valid MA Denials &amp; 60% Fear</div>
                 <div class="mini-kpi-desc">
-                  HHS OIG found 13% of sampled Medicare Advantage denials met coverage rules despite "insufficient documentation" claims; 60% of physicians fear payer AI increases denials (HHS OIG / AMA 2025).
+                  HHS OIG found 13% of sampled Medicare Advantage denials met coverage rules despite "insufficient documentation" claims; 60% of physicians fear payer AI increases denials (HHS OIG / AMA survey, May 2026).
                 </div>
               </div>
 
@@ -1228,12 +1247,12 @@
             </div>
 
             <div class="survey-chart-box">
-              <h3>AMA 2025 Physician Survey Impact</h3>
+              <h3>AMA Prior Authorization Physician Survey Impact</h3>
               <p class="sub">Verified physician-reported clinical &amp; operational friction benchmarks</p>
 
               <div class="bar-item">
-                <div class="bar-top"><span>Negative Clinical Impact</span><span>94%</span></div>
-                <div class="bar-track"><div class="bar-fill" style="width: 94%;"></div></div>
+                <div class="bar-top"><span>Negative Clinical Impact</span><span>92%</span></div>
+                <div class="bar-track"><div class="bar-fill" style="width: 92%;"></div></div>
               </div>
 
               <div class="bar-item">
@@ -1242,13 +1261,13 @@
               </div>
 
               <div class="bar-item">
-                <div class="bar-top"><span>Care Delays</span><span>93%</span></div>
-                <div class="bar-track"><div class="bar-fill amber" style="width: 93%;"></div></div>
+                <div class="bar-top"><span>Care Delays</span><span>95%</span></div>
+                <div class="bar-track"><div class="bar-fill amber" style="width: 95%;"></div></div>
               </div>
 
               <div class="bar-item">
-                <div class="bar-top"><span>Patient Treatment Abandonment</span><span>82%</span></div>
-                <div class="bar-track"><div class="bar-fill amber" style="width: 82%;"></div></div>
+                <div class="bar-top"><span>Patient Treatment Abandonment</span><span>79%</span></div>
+                <div class="bar-track"><div class="bar-fill amber" style="width: 79%;"></div></div>
               </div>
 
               <div class="bar-item">
@@ -1476,8 +1495,8 @@
             <div class="roi-metrics-2x2">
               <div class="roi-metric">
                 <div class="roi-m-label">Monthly PAs Prepared</div>
-                <div class="roi-m-val" id="outMonthlyPas">1,690 PAs</div>
-                <div class="roi-m-sub" id="outWeeklyPas">390 PAs / week (39 per MD)</div>
+                <div class="roi-m-val" id="outMonthlyPas">1,733 PAs</div>
+                <div class="roi-m-sub" id="outWeeklyPas">400 PAs / week (40 per MD)</div>
               </div>
 
               <div class="roi-metric accent-green">
@@ -1696,8 +1715,8 @@
         slider.style.background = `linear-gradient(90deg, #4338CA 0%, #4338CA ${pct}%, #CBD5E1 ${pct}%, #CBD5E1 100%)`;
       }
 
-      const weeklyPas = mds * 39;
-      const monthlyPas = Math.round(mds * 169);
+      const weeklyPas = mds * 40;
+      const monthlyPas = Math.round(mds * 40 * 52 / 12);
       const monthlyHoursSaved = Math.round(mds * 56.33 * 0.40);
       const annualHoursSaved = Math.round(mds * 13 * 52 * 0.40);
       const annualOffset = Math.round(mds * 34000 * 0.40);
@@ -1710,7 +1729,7 @@
 
       document.getElementById('roiPhysLabel').textContent = label;
       document.getElementById('outMonthlyPas').textContent = monthlyPas.toLocaleString() + ' PAs';
-      document.getElementById('outWeeklyPas').textContent = weeklyPas.toLocaleString() + ' PAs / week (39 per MD)';
+      document.getElementById('outWeeklyPas').textContent = weeklyPas.toLocaleString() + ' PAs / week (40 per MD)';
       document.getElementById('outHoursSaved').textContent = monthlyHoursSaved.toLocaleString() + ' hrs';
       document.getElementById('outAnnualHours').textContent = annualHoursSaved.toLocaleString() + ' hrs/yr (40% prep lift)';
       document.getElementById('outAnnualOffset').textContent = '$' + annualOffset.toLocaleString();
