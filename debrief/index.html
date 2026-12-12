@@ -1059,6 +1059,19 @@
     .problem-statement h3 { margin: 0 0 10px; font-size: 1.15rem; line-height: 1.35; }
     .problem-statement p { margin: 0 0 10px; line-height: 1.65; }
     .problem-statement p:last-child { margin-bottom: 0; }
+    .ps-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 4px 0 8px; }
+    .ps-stat { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; padding: 12px 14px; }
+    .ps-stat b { display: inline-block; padding: 2px 10px; border-radius: 999px; background: #EEF2FF; color: #3B37C8; font-size: 1.05rem; font-weight: 800; }
+    .ps-stat span { display: block; margin-top: 6px; color: #334155; font-size: .88rem; line-height: 1.45; }
+    .problem-statement .ps-cap { font-size: .78rem; color: #64748B; margin: 0 0 14px; }
+    .ps-cap a { color: #64748B; }
+    .ps-solution { margin-top: 18px; background: #FFFFFF; border: 1px solid #C7D2FE; border-radius: 12px; padding: 16px 18px; }
+    .ps-solution h4 { margin: 0 0 12px; font-size: 1.02rem; color: #1E1B4B; }
+    .ps-pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .ps-pillar { display: flex; gap: 10px; font-size: .9rem; line-height: 1.55; color: #334155; }
+    .ps-pillar code { font-size: .8em; overflow-wrap: anywhere; }
+    .ps-num { flex: none; width: 24px; height: 24px; border-radius: 50%; background: #3B37C8; color: #fff; display: grid; place-items: center; font-size: .78rem; font-weight: 700; }
+    @media (max-width: 860px) { .ps-stats, .ps-pillars { grid-template-columns: 1fr; } .problem-statement { padding: 18px 16px; } }
   </style>
 </head>
 <body>
@@ -1204,12 +1217,23 @@
           <h2 class="debrief-section-heading" id="dossier-title">Problem &amp; Value Proposition</h2>
           <div class="problem-statement">
             <h3>The Problem &amp; Pre-Submission Workflow Bottleneck</h3>
+            <div class="ps-stats">
+              <div class="ps-stat"><b>95%</b><span>of physicians report prior authorization delays access to necessary care</span></div>
+              <div class="ps-stat"><b>40 / week</b><span>prior authorizations completed per physician, on average</span></div>
+              <div class="ps-stat"><b>94%</b><span>say prior authorization contributes to physician burnout</span></div>
+            </div>
+            <p class="ps-cap">Source: <a href="https://www.ama-assn.org/press-center/ama-press-releases/ama-survey-prior-authorization-reform-pledge-falls-short-physicians" target="_blank" rel="noopener noreferrer">AMA Prior Authorization Physician Survey</a> (1,000 physicians, released May 2026)</p>
             <p>
-              According to the <a href="https://www.ama-assn.org/press-center/ama-press-releases/ama-survey-prior-authorization-reform-pledge-falls-short-physicians" target="_blank" rel="noopener noreferrer">AMA Prior Authorization Physician Survey</a> (released May 2026), 95% of physicians report that prior authorization delays access to necessary care, physicians complete an average of 40 prior authorizations per week, and 94% say prior authorization contributes to physician burnout.
+              A major driver of this burden is the <strong>pre-submission preparation bottleneck</strong> inside outpatient clinics: before a case can even be submitted, coordinators must manually gather scattered imaging orders, clinical visit notes, conservative therapy logs, and eligibility records across shared workstation folders and cross-check them against complex payer policy criteria. Missing records and mismatched documentation trigger avoidable rework and delayed care—yet deploying complex EHR integrations takes months, and unguarded generative AI risks fabricating clinical justifications.
             </p>
-            <p>
-              A major driver of this burden is the pre-submission preparation bottleneck inside outpatient clinics: before a case can even be submitted, coordinators must manually gather scattered imaging orders, clinical visit notes, conservative therapy logs, and eligibility records across shared workstation folders and cross-check them against complex payer policy criteria. Missing records and mismatched documentation trigger avoidable rework and delayed care—yet deploying complex EHR integrations takes months, and unguarded generative AI risks fabricating clinical justifications.
-            </p>
+            <div class="ps-solution">
+              <h4>Our Solution: Standalone Agentic AI That Just Does the Job</h4>
+              <div class="ps-pillars">
+                <div class="ps-pillar"><span class="ps-num">1</span><div><strong>Standalone &amp; plug-and-play.</strong> Connects directly to standard clinic workstation folders (<code>MRI_Orders/</code>, <code>XRay_Imaging/</code>, <code>Labworks_&amp;_Notes/</code>, <code>Payer_&amp;_Eligibility/</code>) with no complex EHR integration, no custom API plumbing, and no vendor lock-in.</div></div>
+                <div class="ps-pillar"><span class="ps-num">2</span><div><strong>Bounded three-agent execution.</strong> Coordinated Policy, Evidence, and Packet agents run a Reason–Act–Observe loop over read-only payer criteria, recover missing documents on rescan (<code>REV-2</code>), and compile audit-ready <code>.zip</code> dossiers.</div></div>
+                <div class="ps-pillar"><span class="ps-num">3</span><div><strong>Human-in-the-loop safety.</strong> Flags gaps with neutral <code>[VERIFY]</code> badges, rejects input that looks like real patient data (<code>find_real_data_patterns</code>), and keeps final sign-off strictly with clinic staff.</div></div>
+              </div>
+            </div>
           </div>
           <div class="crisis-split">
             <div class="crisis-cards-2x2">
