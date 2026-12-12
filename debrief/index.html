@@ -1036,6 +1036,7 @@
         grid-template-columns: 1fr;
       }
     }
+      .role-card code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .82em; background: #EEF2FF; color: #312E81; border-radius: 4px; padding: 0 4px; overflow-wrap: anywhere; }
   </style>
 </head>
 <body>
@@ -1286,6 +1287,37 @@
               <h3>Packet Agent</h3>
               <p>
                 Drafts a source-cited review packet with findings, unresolved items, and notes for the human reviewer.
+              </p>
+            </div>
+          </div>
+
+          <div class="role-num" style="margin: 22px 0 10px;">Clinic folder workflow · live on main (PRs #24–#27)</div>
+          <div class="roles-flow-row">
+            <div class="role-card">
+              <div class="role-num">Intake • Modality Folders</div>
+              <h3>Modality-Folder Intake &amp; Case Creation</h3>
+              <p>
+                Step 1 opens with the connected clinic workspace folder (<code>01_Incoming_Cases/</code>) at the top. Staff drop raw synthetic files into <code>MRI_Orders/</code>, <code>XRay_Imaging/</code>, <code>Labworks_&amp;_Notes/</code> and <code>Payer_&amp;_Eligibility/</code>. <strong>+ Create New PA Case</strong> mints a timestamped <code>PA-2026-####</code> ID (<em>Created YYYY-MM-DD HH:MM</em>), scans every folder for the Synthetic Patient ID, and pre-fills Step 2 with source citations and <span class="verify-badge">VERIFY</span> gap flags.
+              </p>
+            </div>
+
+            <div class="flow-arrow" aria-hidden="true">→</div>
+
+            <div class="role-card">
+              <div class="role-num">Late Arrivals • On-Demand Rescan</div>
+              <h3>Rescan Clinic Folders for Missing Docs</h3>
+              <p>
+                A teal-accented button in Step 3 and the Case Review Gate sweeps the folders for files dropped since the last scan and logs every scan. In review, a new file triggers a targeted <code>REV-2</code> re-check; superseded "unknown" notes stay in <code>03_Audit_Trail.json</code>.
+              </p>
+            </div>
+
+            <div class="flow-arrow" aria-hidden="true">→</div>
+
+            <div class="role-card">
+              <div class="role-num">Lifecycle • Grouped .zip Dossiers</div>
+              <h3>Pending / Incomplete vs. Completed Archive</h3>
+              <p>
+                <code>01_Incoming_Cases</code> → <code>02_Pending_FollowUp</code> → <code>03_Completed_Cases</code>. Each status folder holds the dossier and its <code>.zip</code>: a working draft while pending, and the final packet only after strict human sign-off.
               </p>
             </div>
           </div>
