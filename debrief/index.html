@@ -1051,6 +1051,17 @@
     .verify-scores b { font-size: 1.25rem; color: var(--text-primary); }
     .verify-card p { color: var(--text-secondary); }
     .verify-card .verify-link { display: inline-flex; margin-top: 6px; }
+    /* Technical architecture & tooling row (under the agent diagram) */
+    .spec-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+    .spec-card { background: #FFFFFF; border: 1px solid var(--border-light); border-top: 3px solid #3B37C8; border-radius: 12px; padding: 18px 18px 16px; }
+    .spec-card .spec-kicker { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #3B37C8; margin-bottom: 6px; }
+    .spec-card h3 { margin: 0 0 10px; font-size: 1.02rem; color: var(--text-primary); }
+    .spec-card ul { margin: 0; padding-left: 18px; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.55; }
+    .spec-card li + li { margin-top: 6px; }
+    .spec-card code { font-size: 0.82em; overflow-wrap: anywhere; }
+    .spec-card .spec-score { display: inline-flex; padding: 3px 10px; border-radius: 9999px; background: var(--indigo-tint); border: 1px solid var(--indigo-border); color: var(--indigo-dark); font-weight: 700; font-size: 0.85rem; margin-bottom: 10px; }
+    .spec-card .spec-link { display: inline-block; margin-top: 10px; font-weight: 600; color: #3B37C8; }
+    @media (max-width: 960px) { .spec-row { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -1375,6 +1386,37 @@
           </div>
           <iframe class="agent-diagram" src="./agent-workflow.html" title="Interactive PA Prep three-agent workflow" loading="lazy"></iframe>
           <p style="margin-top: 12px;"><a href="./agent-workflow.html">Open the diagram in full view</a></p>
+          <div class="spec-row" aria-label="Technical architecture and tooling">
+            <article class="spec-card">
+              <div class="spec-kicker">LLM runtime</div>
+              <h3>Provider Router &amp; Offline Test Provider</h3>
+              <ul>
+                <li>Google Gemini is the primary live model (<code>gemini-2.5-flash</code> by default), with Anthropic Claude as the single recorded fallback. Keys are read only from environment variables or Streamlit secrets and are never displayed; Developer settings shows which provider is active.</li>
+                <li>A deterministic <code>fake_test</code> provider runs the hosted synthetic demo and the offline suite (789/789 tests) at zero cost and with reproducible results.</li>
+                <li>Every tool output is validated. An injected <code>incomplete_once</code> fault recovers on the one allowed retry; <code>incomplete_twice</code> fails closed and stops for human review.</li>
+              </ul>
+            </article>
+            <article class="spec-card">
+              <div class="spec-kicker">Bounded local tools</div>
+              <h3>Reason → Act → Observe on Project-Local Data</h3>
+              <ul>
+                <li>The Policy Agent decides when to call <code>search_archived_policy</code>, a read-only tool over the archived corpus in <code>data/policy_corpus/v1/</code> (no network, SHA-256 provenance), then validates the observation before acting on it. At most two tool attempts.</li>
+                <li>A local scanner reads the <code>./clinic_workspace/</code> modality folders for case-scoped synthetic records. No EHR or vendor API, so no lock-in.</li>
+                <li>Requirements must cite an archived source, so the agents cannot invent coverage criteria; if no policy applies, the case stops for a human.</li>
+              </ul>
+            </article>
+            <article class="spec-card">
+              <div class="spec-kicker">Independent verification</div>
+              <h3>ArgosX Security &amp; QA Scan</h3>
+              <span class="spec-score">VibeScore 100/100</span>
+              <ul>
+                <li>Security 100/100 · Accessibility 100/100 · Performance 100/100, assessed Dec 12, 2026 on <a href="https://team-4-outliers-pa-prep.streamlit.app" target="_blank" rel="noopener noreferrer">team-4-outliers-pa-prep.streamlit.app</a> (<code>main @ f7f2935</code>).</li>
+                <li>The 5 informational low items (4 response headers that Streamlit Community Cloud doesn’t let apps set, plus 1 coverage note) do not count against the score.</li>
+                <li>The app’s <code>find_real_data_patterns</code> guardrail screens intake fields, folder files, uploads, reviewer notes and follow-up email drafts for real patient data.</li>
+              </ul>
+              <a class="spec-link" href="https://getargosx.com/r/1phodcnm" target="_blank" rel="noopener noreferrer">View Full ArgosX Security Report →</a>
+            </article>
+          </div>
         </div>
       </div>
     </section>
