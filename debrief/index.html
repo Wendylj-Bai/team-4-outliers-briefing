@@ -1037,6 +1037,20 @@
       }
     }
       .role-card code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .82em; background: #EEF2FF; color: #312E81; border-radius: 4px; padding: 0 4px; overflow-wrap: anywhere; }
+    /* Independent Security & QA Verification card */
+    .verify-card { border-top: 4px solid var(--green-primary); }
+    .verify-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
+    .verify-badge-lg { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 9999px;
+      background: var(--green-tint); border: 1px solid var(--green-border); color: var(--green-text); font-weight: 700; font-size: 0.95rem; }
+    .verify-badge-lg svg { flex: none; }
+    .verify-score { font-size: 2.4rem; font-weight: 800; line-height: 1; color: var(--green-primary); letter-spacing: -0.02em; }
+    .verify-score small { font-size: 1rem; font-weight: 600; color: var(--text-muted); }
+    .verify-scores { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 18px 0 14px; }
+    .verify-scores div { background: var(--slate-soft); border: 1px solid var(--border-light); border-radius: 10px; padding: 10px 14px; }
+    .verify-scores span { display: block; font-size: 0.8rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+    .verify-scores b { font-size: 1.25rem; color: var(--text-primary); }
+    .verify-card p { color: var(--text-secondary); }
+    .verify-card .verify-link { display: inline-flex; margin-top: 6px; }
   </style>
 </head>
 <body>
@@ -1538,6 +1552,28 @@
     </section>
 
     <!-- 4. Guided demo launch -->
+    <section id="verification" class="debrief-section" aria-labelledby="verification-title">
+      <div class="container">
+        <div class="debrief-card verify-card">
+          <h2 id="verification-title" class="debrief-section-heading">Independent Security &amp; QA Verification</h2>
+          <div class="verify-head">
+            <span class="verify-badge-lg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>ArgosX Independent Verification · VibeScore 100/100</span>
+            <span class="verify-score">100<small>/100 VibeScore</small></span>
+          </div>
+          <div class="verify-scores">
+            <div><span>Security</span><b>100/100</b></div>
+            <div><span>Accessibility</span><b>100/100</b></div>
+            <div><span>Performance</span><b>100/100</b></div>
+          </div>
+          <p>
+            Audited on Dec 12, 2026 against <a href="https://team-4-outliers-pa-prep.streamlit.app" target="_blank" rel="noopener noreferrer">team-4-outliers-pa-prep.streamlit.app</a> (<code>main @ f7f2935</code>, 789/789 automated tests passing). No exposed secrets and no API or database exposure to signed-out visitors. The app’s synthetic-only guardrail (<code>find_real_data_patterns</code>) screens uploads and drafts for real patient data. The 5 informational low items (4 response headers that Streamlit Community Cloud doesn’t let apps set, plus 1 coverage note) do not affect the score.
+          </p>
+          <p class="small" style="color: var(--text-muted);">Public-surface scan of the live app, read-only and signed out.</p>
+          <a class="btn btn-indigo verify-link" href="https://getargosx.com/r/1phodcnm" target="_blank" rel="noopener noreferrer">View Full ArgosX Security Report →</a>
+        </div>
+      </div>
+    </section>
+
     <section id="guided-demo" class="launchpad-section">
       <div class="container">
         <div class="indigo-launch-box">
