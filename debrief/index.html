@@ -1218,16 +1218,51 @@
             <span style="font-weight: 600; color: #0F172A; font-size: 15px;">PA Prep Co-Pilot — Product Pitch &amp; Live Workflow Demo</span>
             <span style="background: #EEF2FF; color: #3B37C8; border: 1px solid #C7D2FE; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 600;">DSV 2026 · Team 4 Outliers</span>
           </div>
-          <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 10px; border: 1px solid #E2E8F0;">
-            <iframe
-              src="https://player.vimeo.com/video/1254886137?title=0&amp;byline=0&amp;portrait=0&amp;color=3B37C8"
-              style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"
-              allow="autoplay; fullscreen; picture-in-picture; clipboard-write"
-              allowfullscreen
-              loading="lazy"
-              title="PA Prep Co-Pilot Demo Video">
-            </iframe>
+          <style>
+            .pa-vf { position: relative; aspect-ratio: 16 / 9; width: 100%; overflow: hidden; background: #FFFFFF; border-radius: 12px; border: 1px solid #E2E8F0; box-sizing: border-box; }
+            .pa-vf iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; transform: scale(1.004); background: #FFFFFF; }
+            .pa-vf-poster { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; cursor: pointer; background: #FFFFFF url("demo-video-poster.jpg") center / cover no-repeat; transition: opacity .35s ease; }
+            .pa-vf-poster.is-hidden { opacity: 0; pointer-events: none; }
+            .pa-vf-pill { position: absolute; left: 50%; bottom: 7%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; background: #FFFFFF; color: #0F172A; border: 1px solid #E2E8F0; border-radius: 999px; padding: 8px 18px 8px 8px; font: 600 15px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; box-shadow: 0 10px 28px -8px rgba(15,23,42,.28), 0 2px 6px rgba(15,23,42,.08); transition: transform .15s ease; }
+            .pa-vf-poster:hover .pa-vf-pill { transform: translateX(-50%) scale(1.03); }
+            .pa-vf-poster:focus-visible { outline: 3px solid #A5B4FC; outline-offset: -3px; }
+            .pa-vf-dot { width: 32px; height: 32px; border-radius: 50%; background: #3B37C8; display: grid; place-items: center; flex: none; }
+            @media (max-width: 480px) { .pa-vf-pill { font-size: 13px; padding: 6px 14px 6px 6px; gap: 8px; } .pa-vf-dot { width: 26px; height: 26px; } }
+            @media (prefers-reduced-motion: reduce) { .pa-vf-poster, .pa-vf-pill { transition: none; } }
+          </style>
+          <div class="pa-vf" id="paVf">
+            <button type="button" class="pa-vf-poster" id="paVfPoster" aria-label="Play the PA Prep Co-Pilot product explainer, 1 minute 41 seconds">
+              <span class="pa-vf-pill"><span class="pa-vf-dot"><svg width="14" height="14" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>Watch Product Explainer · 1:41</span>
+            </button>
           </div>
+          <script src="https://player.vimeo.com/api/player.js" async></script>
+          <script>
+            (function () {
+              var box = document.getElementById('paVf');
+              var poster = document.getElementById('paVfPoster');
+              var iframe = null;
+              function resetToPosterFacade() {
+                var old = iframe;
+                iframe = null;
+                poster.classList.remove('is-hidden');
+                poster.focus({ preventScroll: true });
+                setTimeout(function () { if (old) old.remove(); }, 380);
+              }
+              poster.addEventListener('click', function () {
+                if (iframe) return;
+                iframe = document.createElement('iframe');
+                iframe.src = 'https://player.vimeo.com/video/1254886137?title=0&byline=0&portrait=0&color=3B37C8&autoplay=1&dnt=1';
+                iframe.title = 'PA Prep Co-Pilot demo video';
+                iframe.setAttribute('allow', 'autoplay; fullscreen; picture-in-picture; clipboard-write');
+                iframe.setAttribute('allowfullscreen', '');
+                box.insertBefore(iframe, poster);
+                poster.classList.add('is-hidden');
+                if (window.Vimeo && window.Vimeo.Player) {
+                  new Vimeo.Player(iframe).on('ended', resetToPosterFacade);
+                }
+              });
+            })();
+          </script>
           <p style="margin: 10px 0 0; color: #64748B; font-size: 13px;">Video not loading? Your browser may block embedded players. <a href="https://vimeo.com/1254886137" target="_blank" rel="noopener noreferrer" style="color: #3B37C8; font-weight: 600;">Watch on Vimeo ↗</a></p>
         </div>
       </div>
