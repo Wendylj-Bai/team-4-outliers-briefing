@@ -1187,6 +1187,59 @@
     .comp-wrap { border: 1px solid #E2E8F0; background: #FFFFFF; }
     .comp-table th.col-ours { background: #EEEDFC; color: #2F2BA6; }
     footer { border-top: 1px solid #E2E8F0; }
+
+    /* ================================================================
+       Depth pass (Dec 13): richer cards for problem, workflow, judging, team
+       ================================================================ */
+    /* Problem & value */
+    .problem-statement { background: radial-gradient(900px 260px at 100% 0%, rgba(91, 87, 230, .07), transparent 70%), #FFFFFF; border: 1px solid #E2E8F0; border-left: 4px solid #3B37C8; box-shadow: 0 1px 2px rgba(15, 23, 42, .04); }
+    .ps-stats { gap: 14px; margin: 8px 0 10px; }
+    .ps-stat { position: relative; overflow: hidden; padding: 18px 18px 16px; background: linear-gradient(180deg, #FFFFFF 0%, #FAFAFF 100%); }
+    .ps-stat::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, #3B37C8, #7C79F4); }
+    .ps-stat:first-child::before { background: linear-gradient(90deg, #F59E0B, #FBBF24); }
+    .ps-stat b { display: block; padding: 0; background: none; border-radius: 0; font-size: 2.1rem; line-height: 1.05; letter-spacing: -0.03em; font-weight: 800; color: #3B37C8; font-variant-numeric: tabular-nums; }
+    .ps-stat:first-child b { color: #B45309; }
+    .ps-stat span { margin-top: 8px; }
+    .ps-solution { position: relative; overflow: hidden; margin-top: 22px; padding: 22px 22px 20px; border: 1px solid #C9C7F6; background: linear-gradient(135deg, #EEEDFC 0%, #F6F5FF 55%, #ECFDF5 100%); box-shadow: 0 14px 34px -18px rgba(59, 55, 200, .35); }
+    .ps-solution h4 { font-size: 1.12rem; color: #1E1B4B; margin-bottom: 16px; }
+    .ps-pillar { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 16px; box-shadow: 0 1px 2px rgba(15, 23, 42, .04); transition: transform .15s ease, box-shadow .15s ease; }
+    .ps-num { width: 30px; height: 30px; font-size: .85rem; background: linear-gradient(140deg, #6E6AF0, #3B37C8); box-shadow: 0 6px 14px -6px rgba(59, 55, 200, .7); }
+
+    /* Workflow role cards: icon tiles, tinted heads, circular connectors */
+    .role-card { position: relative; background: linear-gradient(180deg, #F7F7FF 0px, #FFFFFF 120px); padding-top: 20px; }
+    .rc-icon { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 12px; margin-bottom: 12px; background: linear-gradient(140deg, #6E6AF0, #3B37C8); box-shadow: 0 10px 20px -10px rgba(59, 55, 200, .75); }
+    .flow-arrow { width: 36px; height: 36px; flex: none; align-self: center; display: grid; place-items: center; border-radius: 50%; background: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 6px 14px -6px rgba(15, 23, 42, .2); color: #3B37C8; font-size: 1.05rem; line-height: 1; }
+    h3.sub-h { position: relative; padding-left: 16px; }
+    h3.sub-h::before { content: ""; position: absolute; left: 0; top: 18%; bottom: 18%; width: 5px; border-radius: 3px; background: linear-gradient(180deg, #7C79F4, #3B37C8); }
+
+    /* Guardrails: emerald verified chips */
+    .guard-pill-card { display: flex; align-items: center; gap: 10px; background: linear-gradient(180deg, #F0FDF7, #FFFFFF); border-color: #BBF0D9; color: #047857; font-weight: 700; }
+    .gp-check { flex: none; width: 26px; height: 26px; border-radius: 50%; background: #10B981 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center / 15px no-repeat; box-shadow: 0 6px 12px -6px rgba(16, 185, 129, .8); }
+
+    .gp-tick { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    /* Judging: weight chips + proportional meters, hover rows */
+    .judging-list > div { border-radius: 12px; padding: 16px 14px; margin: 0 -14px; border-bottom-color: #EEF0F5; transition: background-color .15s ease; }
+    .judging-list > div:hover { background: #F8F8FF; }
+    .judging-list dt { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+    .judging-list dt span { font-family: var(--mono); font-size: .82rem; font-weight: 700; color: #3B37C8; background: #EEEDFC; border: 1px solid #C9C7F6; border-radius: 999px; padding: 2px 10px; font-variant-numeric: tabular-nums; }
+    .jw { display: block; flex-basis: 100%; height: 6px; border-radius: 3px; background: #EEF0F5; position: relative; overflow: hidden; max-width: 220px; }
+    .jw::after { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--w) * 4); border-radius: 3px; background: linear-gradient(90deg, #3B37C8, #7C79F4); }
+
+    /* Team: gradient lead card, ringed photo, initials avatars */
+    .project-lead-card { position: relative; overflow: hidden; background: radial-gradient(700px 220px at 0% 0%, rgba(91, 87, 230, .09), transparent 70%), #FFFFFF; border-top: 0; }
+    .project-lead-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, #3B37C8, #7C79F4 50%, #10B981); }
+    .project-lead-photo { width: 104px; height: 104px; border-radius: 22px; box-shadow: 0 0 0 4px #FFFFFF, 0 0 0 5px #C9C7F6, 0 14px 28px -12px rgba(35, 31, 120, .45); }
+    .tm-card { position: relative; overflow: hidden; }
+    .tm-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, #3B37C8, #7C79F4); }
+    .tm-avatar { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 14px; margin-bottom: 14px; color: #FFFFFF; font-weight: 800; font-size: 1rem; letter-spacing: .02em; box-shadow: 0 10px 20px -10px rgba(15, 23, 42, .5); }
+    .tm-avatar::before { content: attr(data-i); }
+    .tm-avatar.a1 { background: linear-gradient(140deg, #6E6AF0, #3B37C8); }
+    .tm-avatar.a2 { background: linear-gradient(140deg, #34D399, #059669); }
+    .tm-avatar.a3 { background: linear-gradient(140deg, #FBBF24, #D97706); }
+    .project-team-grid .project-lead-role, .project-lead-card .project-lead-role { display: inline-block; font-size: .86rem; background: #EEEDFC; border: 1px solid #C9C7F6; color: #2F2BA6; border-radius: 999px; padding: 3px 12px; margin: 2px 0 12px; }
+    @media (hover: hover) { .ps-pillar:hover { transform: translateY(-2px); box-shadow: var(--lift); } .tm-card:hover { transform: translateY(-2px); box-shadow: var(--lift); } }
+    .tm-card { transition: transform .15s ease, box-shadow .15s ease; }
+    @media (prefers-reduced-motion: reduce) { .ps-pillar, .tm-card, .judging-list > div { transition: none; } .ps-pillar:hover, .tm-card:hover { transform: none; } }
   </style>
 </head>
 <body>
@@ -1490,6 +1543,7 @@
           <h2 class="debrief-section-heading" id="agent-architecture-title">Three-Agent Workflow &amp; Human Review</h2>
           <div class="roles-flow-row">
             <div class="role-card">
+              <span class="rc-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h3"/></svg></span>
               <div class="role-num">Role 1 • Policy Retrieval</div>
               <h3>Policy Agent</h3>
               <p>
@@ -1500,6 +1554,7 @@
             <div class="flow-arrow" aria-hidden="true">→</div>
 
             <div class="role-card">
+              <span class="rc-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/><path d="m8.5 11 1.8 1.8 3.2-3.4"/></svg></span>
               <div class="role-num">Role 2 • Record Matching</div>
               <h3>Evidence Agent</h3>
               <p>
@@ -1510,6 +1565,7 @@
             <div class="flow-arrow" aria-hidden="true">→</div>
 
             <div class="role-card">
+              <span class="rc-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg></span>
               <div class="role-num">Role 3 • Packet Assembly</div>
               <h3>Packet Agent</h3>
               <p>
@@ -1521,6 +1577,7 @@
           <h3 class="sub-h" style="font-size: 24px; font-weight: 700; color: #0F172A; line-height: 1.55; letter-spacing: normal; text-transform: none; margin: 36px 0 16px;">Clinic Folder Workflow · Live on Main (PRs #24–#27)</h3>
           <div class="roles-flow-row">
             <div class="role-card">
+              <span class="rc-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2h8.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/><path d="M12 11v5M9.5 13.5h5"/></svg></span>
               <div class="role-num">Intake • Modality Folders</div>
               <h3>Modality-Folder Intake &amp; Case Creation</h3>
               <p>
@@ -1531,6 +1588,7 @@
             <div class="flow-arrow" aria-hidden="true">→</div>
 
             <div class="role-card">
+              <span class="rc-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 21v-5h-5"/></svg></span>
               <div class="role-num">Late Arrivals • On-Demand Rescan</div>
               <h3>Rescan Clinic Folders for Missing Docs</h3>
               <p>
@@ -1541,6 +1599,7 @@
             <div class="flow-arrow" aria-hidden="true">→</div>
 
             <div class="role-card">
+              <span class="rc-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v4H3z"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8"/><path d="M10 12h4"/></svg></span>
               <div class="role-num">Lifecycle • Grouped .zip Dossiers</div>
               <h3>Pending / Incomplete vs. Completed Archive</h3>
               <p>
@@ -1552,6 +1611,7 @@
           <h3 class="sub-h" style="font-size: 24px; font-weight: 700; color: #0F172A; line-height: 1.55; letter-spacing: normal; text-transform: none; margin: 36px 0 16px;">Human Review Operations · Live on Main (PRs #17, #22, #27)</h3>
           <div class="roles-flow-row">
             <div class="role-card">
+              <span class="rc-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span>
               <div class="role-num">Review • Human Review Dashboard</div>
               <h3>Worklist, Urgency Radar &amp; Case Review Gate</h3>
               <p>
@@ -1562,6 +1622,7 @@
             <div class="flow-arrow" aria-hidden="true">→</div>
 
             <div class="role-card">
+              <span class="rc-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg></span>
               <div class="role-num">Missing Records • Follow-Up Email</div>
               <h3>Human-in-the-Loop Email Drafter</h3>
               <p>
@@ -1572,6 +1633,7 @@
             <div class="flow-arrow" aria-hidden="true">→</div>
 
             <div class="role-card">
+              <span class="rc-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></svg></span>
               <div class="role-num">Tracking • Case Status</div>
               <h3>Queue, Follow-Ups, Pending &amp; Archive</h3>
               <p>
@@ -1581,10 +1643,10 @@
           </div>
 
           <div class="guardrails-strip">
-            <div class="guard-pill-card">✓ Human Authority Mandatory</div>
-            <div class="guard-pill-card">✓ Zero Invented Clinical Justification</div>
-            <div class="guard-pill-card">✓ Step-by-Step Activity &amp; Retry Log</div>
-            <div class="guard-pill-card">✓ Seeded Synthetic Data</div>
+            <div class="guard-pill-card"><span class="gp-check" aria-hidden="true"></span><span class="gp-tick">✓ </span>Human Authority Mandatory</div>
+            <div class="guard-pill-card"><span class="gp-check" aria-hidden="true"></span><span class="gp-tick">✓ </span>Zero Invented Clinical Justification</div>
+            <div class="guard-pill-card"><span class="gp-check" aria-hidden="true"></span><span class="gp-tick">✓ </span>Step-by-Step Activity &amp; Retry Log</div>
+            <div class="guard-pill-card"><span class="gp-check" aria-hidden="true"></span><span class="gp-tick">✓ </span>Seeded Synthetic Data</div>
           </div>
           <iframe class="agent-diagram" src="./agent-workflow.html" title="Interactive PA Prep three-agent workflow" loading="lazy"></iframe>
           <p style="margin-top: 12px;"><a href="./agent-workflow.html">Open the diagram in full view</a></p>
@@ -1776,23 +1838,23 @@
           <h2 id="judging-title">Judging Criteria &amp; Demo Evidence</h2>
           <dl class="judging-list">
             <div>
-              <dt>Agent Design <span>25%</span></dt>
+              <dt>Agent Design <span>25%</span><i class="jw" style="--w:25%" aria-hidden="true"></i></dt>
               <dd>Open the <a href="#agent-architecture">3-Role Workflow</a> for the Policy, Evidence, and Packet roles. In the app, compare that design with the agent trace under Technical Evidence.</dd>
             </div>
             <div>
-              <dt>Autonomy <span>20%</span></dt>
+              <dt>Autonomy <span>20%</span><i class="jw" style="--w:20%" aria-hidden="true"></i></dt>
               <dd>After selecting a seeded case and its supporting documents, run AI review. Follow how findings are prepared and how unresolved items are flagged [VERIFY] for human review. Staff retain the final decision.</dd>
             </div>
             <div>
-              <dt>Real-world Impact <span>20%</span></dt>
+              <dt>Real-world Impact <span>20%</span><i class="jw" style="--w:20%" aria-hidden="true"></i></dt>
               <dd>Use an incomplete synthetic case to see how staff can identify a documentation gap before submission. The demo illustrates potential rework reduction. Clinic outcomes and time savings have yet to be measured.</dd>
             </div>
             <div>
-              <dt>Technical Execution <span>20%</span></dt>
+              <dt>Technical Execution <span>20%</span><i class="jw" style="--w:20%" aria-hidden="true"></i></dt>
               <dd>After AI review, open Technical Evidence to inspect available policy citations, the evidence matrix, and the audit trail. The hosted synthetic demo uses a test provider.</dd>
             </div>
             <div>
-              <dt>Demo &amp; Presentation <span>15%</span></dt>
+              <dt>Demo &amp; Presentation <span>15%</span><i class="jw" style="--w:15%" aria-hidden="true"></i></dt>
               <dd>Open the <a href="#guided-demo">guided demo</a> and sign in to the workspace. Select a pre-loaded case and follow the five steps through human review.</dd>
             </div>
           </dl>
@@ -1830,17 +1892,20 @@
           </div>
         </div>
         <div class="project-team-grid">
-          <article class="debrief-card">
+          <article class="debrief-card tm-card">
+            <span class="tm-avatar a1" data-i="SG" aria-hidden="true"></span>
             <h3>Satvika Gunipati</h3>
             <p class="project-lead-role">Software Testing · Complete-Case QA</p>
             <p>Satvika earned a master’s in computer science from Portland State University and previously worked as a Software Test Engineer at Accenture. She brings that testing experience to the complete-case packet walkthrough.</p>
           </article>
-          <article class="debrief-card">
+          <article class="debrief-card tm-card">
+            <span class="tm-avatar a2" data-i="HB" aria-hidden="true"></span>
             <h3>Hansika Bandela</h3>
             <p class="project-lead-role">Evidence Agent · Recovery QA</p>
             <p>Hansika is a junior majoring in computer science at Portland State University, with an interest in AI and machine learning. She contributed a safeguard for conflicting records and tested the evidence recovery logic.</p>
           </article>
-          <article class="debrief-card">
+          <article class="debrief-card tm-card">
+            <span class="tm-avatar a3" data-i="VB" aria-hidden="true"></span>
             <h3>Varshini P Ballari</h3>
             <p class="project-lead-role">Backend Engineering · Missing-Policy QA</p>
             <p>Varshini earned a master’s in computer science from Portland State University and has four years of software engineering experience in Java, Spring Boot, and backend development. Her demo review focuses on what happens when an archived policy cannot be verified.</p>
