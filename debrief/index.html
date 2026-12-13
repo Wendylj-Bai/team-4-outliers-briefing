@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PA Prep Co-Pilot — Team 4 Outliers | Executive Briefing</title>
   <meta name="description" content="A guided, human-controlled prior authorization preparation co-pilot that reconciles payer medical-necessity rules against scattered EHR notes before submission." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-canvas: #F8FAFC;
@@ -18,7 +21,7 @@
 
       /* Deep Clinical Indigo Brand System */
       --indigo-dark: #3730A3;
-      --indigo-primary: #4338CA;
+      --indigo-primary: #3B37C8;
       --indigo-hover: #312E81;
       --indigo-tint: #EEF2FF;
       --indigo-border: #C7D2FE;
@@ -929,7 +932,7 @@
     }
 
     .indigo-launch-box {
-      background: linear-gradient(145deg, #312E81 0%, #4338CA 100%);
+      background: linear-gradient(145deg, #312E81 0%, #3B37C8 100%);
       color: #FFFFFF;
       border-radius: 16px;
       padding: 28px 24px;
@@ -1072,6 +1075,118 @@
     .ps-pillar code { font-size: .8em; overflow-wrap: anywhere; }
     .ps-num { flex: none; width: 24px; height: 24px; border-radius: 50%; background: #3B37C8; color: #fff; display: grid; place-items: center; font-size: .78rem; font-weight: 700; }
     @media (max-width: 860px) { .ps-stats, .ps-pillars { grid-template-columns: 1fr; } .problem-statement { padding: 18px 16px; } }
+
+    /* ================================================================
+       Daylight clinical theme layer (Dec 13). Restyles in place only:
+       no content or section-order changes.
+       ================================================================ */
+    :root {
+      --indigo-primary: #3B37C8;
+      --indigo-dark: #2F2BA6;
+      --indigo-hover: #2B2896;
+      --indigo-tint: #EEEDFC;
+      --indigo-border: #C9C7F6;
+      --green-primary: #10B981;
+      --green-tint: #ECFDF5;
+      --green-border: #A7F3D0;
+      --green-text: #047857;
+      --amber-accent: #F59E0B;
+      --amber-primary: #B45309;
+      --amber-tint: #FFF7E6;
+      --amber-border: #FCD34D;
+      --border-light: #E2E8F0;
+      --text-primary: #0F172A;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --lift: 0 12px 28px -10px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    body { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-feature-settings: "cv11", "ss01"; }
+
+    /* Slim glass header; nav fits 901px and up, menu below 900px */
+    .command-bar { background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid #E2E8F0; }
+    .command-inner { min-height: 64px; height: 64px; padding: 0 24px; }
+    .command-nav { gap: 18px; }
+    .command-nav a.quick-link { font-size: 13.5px; font-weight: 600; color: #334155; }
+    .command-nav a.quick-link:hover { color: #3B37C8; }
+    .command-nav .btn { padding: 9px 16px; font-size: 13.5px; border-radius: 10px; }
+    @media (max-width: 1240px) { .command-inner .brand-muted-tag { display: none; } }
+    @media (min-width: 901px) and (max-width: 1100px) {
+      .mobile-menu-toggle { display: none !important; }
+      .command-inner .command-nav { display: flex; position: static; gap: 14px; }
+      .command-bar .command-inner { padding-inline: 20px; }
+      .command-inner .command-nav a.quick-link { font-size: 13px; padding: 0; min-height: 0; }
+      .command-nav .btn { padding: 8px 12px; font-size: 13px; }
+    }
+
+    /* Buttons */
+    .btn { border-radius: 10px; transition: background-color .15s ease, box-shadow .15s ease, transform .15s ease, border-color .15s ease; }
+    .btn-indigo { background: #3B37C8; box-shadow: 0 8px 18px -8px rgba(59, 55, 200, .65); }
+    .btn-indigo:hover { background: #2F2BA6; transform: translateY(-1px); }
+
+    /* Hero on a dot-grid canvas */
+    .split-hero {
+      background-color: #F4F7FB;
+      background-image: radial-gradient(rgba(100, 116, 139, .16) 1px, transparent 1.2px), linear-gradient(180deg, #F4F7FB 0%, #FFFFFF 100%);
+      background-size: 22px 22px, 100% 100%;
+      border-bottom: 1px solid #E2E8F0;
+    }
+    .eyebrow-pill { border-radius: 999px; }
+
+    /* Daylight cards: 12px radius, hairline border, 150ms lift */
+    .stat-chip, .pipeline-card, .mini-kpi, .survey-chart-box, .role-card, .guard-pill-card, .tam-item, .roi-box,
+    .roi-metric, .debrief-card, .spec-card, .ps-stat, .ps-solution, .project-lead-card, .comp-wrap, .problem-statement,
+    .pipeline-stage-panel, .indigo-launch-box {
+      border-radius: 12px;
+    }
+    .stat-chip, .mini-kpi, .survey-chart-box, .role-card, .guard-pill-card, .tam-item, .roi-box, .roi-metric,
+    .spec-card, .ps-stat, .project-lead-card, .debrief-card {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+      transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+    }
+    .role-card { border-top: 3px solid #3B37C8; }
+    .spec-card { border-top: 3px solid #3B37C8; }
+    @media (hover: hover) {
+      .stat-chip:hover, .mini-kpi:hover, .role-card:hover, .guard-pill-card:hover, .tam-item:hover, .roi-metric:hover,
+      .spec-card:hover, .ps-stat:hover, .project-lead-card:hover, .survey-chart-box:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--lift);
+        border-color: #CBD5E1;
+      }
+      .role-card:hover, .spec-card:hover { border-top-color: #3B37C8; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .stat-chip, .mini-kpi, .role-card, .guard-pill-card, .tam-item, .roi-metric, .spec-card, .ps-stat,
+      .project-lead-card, .survey-chart-box, .btn { transition: none; }
+      .stat-chip:hover, .mini-kpi:hover, .role-card:hover, .guard-pill-card:hover, .tam-item:hover, .roi-metric:hover,
+      .spec-card:hover, .ps-stat:hover, .project-lead-card:hover, .survey-chart-box:hover, .btn-indigo:hover { transform: none; }
+    }
+    .pipeline-card { border: 1px solid #E2E8F0; border-top: 3px solid #3B37C8; box-shadow: 0 18px 40px -18px rgba(35, 31, 120, .22); }
+
+    /* Crisp tabular numbers */
+    .stat-chip strong, .mini-kpi-val, .roi-m-val, .tam-item-num, .ps-stat b, .roi-pill-count, .bar-top, .comp-table td,
+    .project-lead-section, footer { font-variant-numeric: tabular-nums; }
+
+    /* JetBrains Mono for case IDs, CPT codes and status tags */
+    code, kbd, samp, .role-card code, .spec-card code, .ps-pillar code { font-family: var(--mono); }
+    .pipe-step-status, .verify-badge, .verified-badge, .mini-kpi-tag, .roi-pill-count {
+      font-family: var(--mono);
+      letter-spacing: .02em;
+    }
+    .verify-badge { background: #FFF7E6; border-color: #F59E0B; color: #B45309; }
+    .verified-badge { background: #ECFDF5; border-color: #A7F3D0; color: #047857; }
+    .status-verify { border-color: #F59E0B; }
+    .live-dot { background: #10B981; box-shadow: 0 0 0 4px rgba(16, 185, 129, .15); }
+    .bar-fill { background: #3B37C8; }
+    .bar-fill.amber { background: #F59E0B; }
+    .ps-num { background: #3B37C8; }
+
+    /* Section rhythm */
+    .debrief-section, .tam-roi-section, .launchpad-section, .project-lead-section { scroll-margin-top: 72px; }
+    .debrief-section-heading, .tam-roi-section h2 { letter-spacing: -0.02em; }
+    .comp-wrap { border: 1px solid #E2E8F0; background: #FFFFFF; }
+    .comp-table th.col-ours { background: #EEEDFC; color: #2F2BA6; }
+    footer { border-top: 1px solid #E2E8F0; }
   </style>
 </head>
 <body>
@@ -1081,14 +1196,14 @@
     <div class="container command-inner">
       <div class="brand-left">
         <a href="#" class="brand-logo" aria-label="PA Prep Co-Pilot Home">
-          <!-- Custom Geometric Layered Policy Document + Checkmark Badge in Indigo #4338CA -->
+          <!-- Custom Geometric Layered Policy Document + Checkmark Badge in Indigo #3B37C8 -->
           <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <rect width="36" height="36" rx="9" fill="#4338CA"/>
+            <rect width="36" height="36" rx="9" fill="#3B37C8"/>
             <!-- Back Layered Policy Sheet -->
             <rect x="11" y="7" width="16" height="20" rx="2.5" fill="#C7D2FE" fill-opacity="0.45"/>
             <!-- Front Policy Document -->
             <rect x="8.5" y="9.5" width="16" height="20" rx="2.5" fill="#FFFFFF"/>
-            <line x1="11.5" y1="14" x2="21.5" y2="14" stroke="#4338CA" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="11.5" y1="14" x2="21.5" y2="14" stroke="#3B37C8" stroke-width="1.8" stroke-linecap="round"/>
             <line x1="11.5" y1="18" x2="18.5" y2="18" stroke="#6366F1" stroke-width="1.8" stroke-linecap="round"/>
             <line x1="11.5" y1="22" x2="16.5" y2="22" stroke="#6366F1" stroke-width="1.8" stroke-linecap="round"/>
             <!-- Verified Checkmark Badge -->
@@ -1112,8 +1227,8 @@
         <a href="#clinic-market-roi" class="quick-link">TAM &amp; ROI</a>
         <a href="#judging" class="quick-link">Judging Criteria</a>
         <a href="#guided-demo" class="quick-link">Guided Demo</a>
-        <a href="https://team-4-outliers-pa-prep.streamlit.app/?page=workspace" target="_blank" rel="noopener noreferrer" class="btn btn-indigo">
-          Sign in to Demo Workspace →
+        <a href="https://team-4-outliers-pa-prep.streamlit.app/?page=workspace" target="_blank" rel="noopener noreferrer" class="btn btn-indigo" aria-label="Launch Live App (opens the Streamlit demo workspace in a new tab)">
+          Launch Live App ↗
         </a>
       </nav>
     </div>
@@ -1219,9 +1334,9 @@
             <span style="background: #EEF2FF; color: #3B37C8; border: 1px solid #C7D2FE; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 600;">DSV 2026 · Team 4 Outliers</span>
           </div>
           <style>
-            .pa-vf { position: relative; aspect-ratio: 16 / 9; width: 100%; overflow: hidden; background: #FFFFFF; border-radius: 12px; border: 1px solid #E2E8F0; box-sizing: border-box; }
+            .pa-vf { position: relative; aspect-ratio: 16 / 9; width: 100%; overflow: hidden; background: #FFFFFF; border-radius: 12px; border: 1px solid #E2E8F0; box-sizing: border-box; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08); }
             .pa-vf iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; transform: scale(1.004); background: #FFFFFF; }
-            .pa-vf-poster { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; cursor: pointer; background: #FFFFFF url("demo-video-poster.jpg") center / cover no-repeat; transition: opacity .35s ease; }
+            .pa-vf-poster { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; cursor: pointer; background: #FFFFFF url("assets/demo-video-poster.jpg") center / cover no-repeat; transition: opacity .35s ease; }
             .pa-vf-poster.is-hidden { opacity: 0; pointer-events: none; }
             .pa-vf-pill { position: absolute; left: 50%; bottom: 7%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; background: #FFFFFF; color: #0F172A; border: 1px solid #E2E8F0; border-radius: 999px; padding: 8px 18px 8px 8px; font: 600 15px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; box-shadow: 0 10px 28px -8px rgba(15,23,42,.28), 0 2px 6px rgba(15,23,42,.08); transition: transform .15s ease; }
             .pa-vf-poster:hover .pa-vf-pill { transform: translateX(-50%) scale(1.03); }
@@ -1799,7 +1914,7 @@
       const slider = document.getElementById('clinicPhysicianSlider');
       if (slider) {
         const pct = ((mds - 1) / (50 - 1)) * 100;
-        slider.style.background = `linear-gradient(90deg, #4338CA 0%, #4338CA ${pct}%, #CBD5E1 ${pct}%, #CBD5E1 100%)`;
+        slider.style.background = `linear-gradient(90deg, #3B37C8 0%, #3B37C8 ${pct}%, #CBD5E1 ${pct}%, #CBD5E1 100%)`;
       }
 
       const weeklyPas = mds * 40;
