@@ -1240,6 +1240,46 @@
     @media (hover: hover) { .ps-pillar:hover { transform: translateY(-2px); box-shadow: var(--lift); } .tm-card:hover { transform: translateY(-2px); box-shadow: var(--lift); } }
     .tm-card { transition: transform .15s ease, box-shadow .15s ease; }
     @media (prefers-reduced-motion: reduce) { .ps-pillar, .tm-card, .judging-list > div { transition: none; } .ps-pillar:hover, .tm-card:hover { transform: none; } }
+
+    /* ================================================================
+       Polish pass 2 (Dec 13): hero + technical cards
+       ================================================================ */
+    /* Hero stat chips with accent strips */
+    .stat-chip { position: relative; overflow: hidden; padding-top: 16px; background: linear-gradient(180deg, #FFFFFF, #FAFAFF); }
+    .stat-chip::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, #3B37C8, #7C79F4); }
+    .stat-chip:nth-child(2)::before { background: linear-gradient(90deg, #F59E0B, #FBBF24); }
+    .stat-chip:nth-child(2) strong { color: #B45309; }
+    .stat-chip:nth-child(3)::before { background: linear-gradient(90deg, #10B981, #34D399); }
+    .hero-cta-note { margin-top: 10px; color: #64748B; font-size: .92rem; display: flex; align-items: center; gap: 8px; }
+    .hero-cta-note::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #10B981; box-shadow: 0 0 0 3px rgba(16, 185, 129, .18); flex: none; }
+
+    /* Pipeline card: soft glow + live pulse + active step bar */
+    .pipeline-card { position: relative; z-index: 1; background: #FFFFFF; box-shadow: 0 30px 70px -30px rgba(91, 87, 230, .45), -24px 36px 70px -40px rgba(16, 185, 129, .35), 0 2px 6px rgba(15, 23, 42, .04); }
+    .live-dot { position: relative; }
+    .live-dot::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid #10B981; opacity: 0; animation: pa-pulse 2.2s ease-out infinite; }
+    @keyframes pa-pulse { 0% { transform: scale(.6); opacity: .7; } 100% { transform: scale(1.8); opacity: 0; } }
+    .pipe-step-btn.active { box-shadow: inset 3px 0 0 #3B37C8, 0 6px 16px -10px rgba(59, 55, 200, .6); }
+    .pipe-step-btn { transition: background-color .15s ease, border-color .15s ease, transform .15s ease; }
+    @media (hover: hover) { .pipe-step-btn:hover { transform: translateX(2px); } }
+    @media (prefers-reduced-motion: reduce) { .live-dot::after { animation: none; } .pipe-step-btn:hover { transform: none; } }
+
+    /* "Open the diagram in full view" as a button */
+    .diagram-open { margin: 14px 0 4px; }
+    .diagram-open-link { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 10px; border: 1px solid #C9C7F6; background: #FFFFFF; color: #3B37C8; font-weight: 700; font-size: .92rem; box-shadow: 0 1px 2px rgba(15, 23, 42, .05); transition: background-color .15s ease, box-shadow .15s ease, transform .15s ease; }
+    .diagram-open-link:hover { background: #EEEDFC; box-shadow: 0 8px 18px -10px rgba(59, 55, 200, .55); transform: translateY(-1px); }
+
+    /* Technical spec cards */
+    .spec-row { gap: 18px; }
+    .spec-card { position: relative; background: linear-gradient(180deg, #F7F7FF 0px, #FFFFFF 120px); padding: 20px 20px 18px; display: flex; flex-direction: column; }
+    .spec-card .rc-icon { margin-bottom: 12px; }
+    .spec-card ul { list-style: none; padding-left: 0; }
+    .spec-card li { position: relative; padding-left: 20px; }
+    .spec-card li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border-radius: 2px; background: #7C79F4; transform: rotate(45deg); }
+    .spec-card .spec-score { align-self: flex-start; gap: 8px; background: linear-gradient(135deg, #ECFDF5, #D1FAE5); border-color: #6EE7B7; color: #047857; font-family: var(--mono); font-size: .86rem; padding: 5px 12px; box-shadow: 0 6px 14px -8px rgba(16, 185, 129, .6); }
+    .spec-card .spec-score::before { content: ""; width: 16px; height: 16px; border-radius: 50%; background: #10B981 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center / 10px no-repeat; }
+    .spec-card .spec-link { display: inline-flex; align-self: flex-start; }
+    .spec-card .spec-link { margin-top: 14px; padding: 9px 16px; border-radius: 10px; background: #3B37C8; color: #FFFFFF; font-size: .9rem; box-shadow: 0 8px 18px -8px rgba(59, 55, 200, .65); transition: background-color .15s ease, transform .15s ease; }
+    .spec-card .spec-link:hover { background: #2F2BA6; transform: translateY(-1px); }
   </style>
 </head>
 <body>
@@ -1326,7 +1366,7 @@
               How to Run the Demo ↓
             </a>
           </div>
-          <p style="margin-top: 8px; color: var(--text-secondary);">Sign in to run a seeded synthetic case in the 5-step workspace.</p>
+          <p class="hero-cta-note">Sign in to run a seeded synthetic case in the 5-step workspace.</p>
         </div>
 
         <!-- Right Column: Interactive 5-Step Guided Pipeline Preview Card -->
@@ -1649,9 +1689,10 @@
             <div class="guard-pill-card"><span class="gp-check" aria-hidden="true"></span><span class="gp-tick">✓ </span>Seeded Synthetic Data</div>
           </div>
           <iframe class="agent-diagram" src="./agent-workflow.html" title="Interactive PA Prep three-agent workflow" loading="lazy"></iframe>
-          <p style="margin-top: 12px;"><a href="./agent-workflow.html">Open the diagram in full view</a></p>
+          <p class="diagram-open"><a class="diagram-open-link" href="./agent-workflow.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Open the diagram in full view</a></p>
           <div class="spec-row" aria-label="Technical architecture and tooling">
             <article class="spec-card">
+              <span class="rc-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2.5"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></span>
               <div class="spec-kicker">LLM runtime</div>
               <h3>Provider Router &amp; Offline Test Provider</h3>
               <ul>
@@ -1661,6 +1702,7 @@
               </ul>
             </article>
             <article class="spec-card">
+              <span class="rc-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 21v-5h-5"/></svg></span>
               <div class="spec-kicker">Bounded local tools</div>
               <h3>Reason → Act → Observe on Project-Local Data</h3>
               <ul>
@@ -1670,6 +1712,7 @@
               </ul>
             </article>
             <article class="spec-card">
+              <span class="rc-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.6 3.2 7.9 7.5 9 4.3-1.1 7.5-4.4 7.5-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
               <div class="spec-kicker">Independent verification</div>
               <h3>ArgosX Security &amp; QA Scan</h3>
               <span class="spec-score">VibeScore 100/100</span>
