@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PA Prep Co-Pilot — Team 4 Outliers | Executive Briefing</title>
   <meta name="description" content="A guided, human-controlled prior authorization preparation co-pilot that reconciles payer medical-necessity rules against scattered EHR notes before submission." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-canvas: #F8FAFC;
@@ -18,7 +21,7 @@
 
       /* Deep Clinical Indigo Brand System */
       --indigo-dark: #3730A3;
-      --indigo-primary: #4338CA;
+      --indigo-primary: #3B37C8;
       --indigo-hover: #312E81;
       --indigo-tint: #EEF2FF;
       --indigo-border: #C7D2FE;
@@ -125,6 +128,50 @@
       flex-shrink: 0;
     }
 
+    .mobile-menu-toggle { display: none; }
+
+    @media (max-width: 1100px) {
+      .command-bar .command-inner { position: relative; padding-inline: 16px; }
+      .command-inner .brand-muted-tag { display: none; }
+      .mobile-menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 0 12px;
+        border: 1px solid var(--border-light);
+        border-radius: 10px;
+        background: #fff;
+        color: var(--text-primary);
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .mobile-menu-toggle svg { flex: none; }
+      .command-inner .command-nav { display: none; }
+      .mobile-menu-toggle[aria-expanded="true"] + .command-nav {
+        position: absolute;
+        top: 100%;
+        left: 16px;
+        right: 16px;
+        display: grid;
+        gap: 4px;
+        max-height: 75dvh;
+        overflow-y: auto;
+        padding: 10px;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-light);
+        border-radius: 12px;
+        box-shadow: var(--shadow-card);
+      }
+      .command-inner .command-nav a.quick-link {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 10px;
+      }
+    }
+
     .command-nav a.quick-link {
       font-size: 0.875rem;
       font-weight: 600;
@@ -220,6 +267,12 @@
       line-height: 1.14;
       color: var(--text-primary);
       margin-bottom: 16px;
+    }
+
+    .hero-accent { color: var(--indigo-primary); }
+
+    @media (min-width: 1100px) {
+      .hero-line-join { white-space: nowrap; }
     }
 
     .hero-sub {
@@ -427,71 +480,7 @@
       line-height: 1.4;
     }
 
-    /* 3. Interactive Tabbed Executive Dossier */
-    .dossier-section {
-      padding: 44px 0 36px;
-      scroll-margin-top: 72px;
-    }
-
-    .dossier-shell {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-light);
-      border-radius: 18px;
-      box-shadow: var(--shadow-card);
-      overflow: hidden;
-    }
-
-    .dossier-tabs {
-      display: flex;
-      overflow-x: auto;
-      border-bottom: 1px solid var(--border-light);
-      background: #FFFFFF;
-      padding: 0 16px;
-      gap: 6px;
-      scrollbar-width: none;
-    }
-
-    .dossier-tabs::-webkit-scrollbar {
-      display: none;
-    }
-
-    .dossier-tab-btn {
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      background: transparent;
-      border: none;
-      border-bottom: 3px solid transparent;
-      padding: 16px 16px 14px;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.15s ease;
-    }
-
-    .dossier-tab-btn:hover {
-      color: var(--text-primary);
-    }
-
-    .dossier-tab-btn.active {
-      color: var(--indigo-primary);
-      border-bottom-color: var(--indigo-primary);
-      font-weight: 700;
-    }
-
-    .dossier-body {
-      padding: 28px;
-    }
-
-    .dossier-pane {
-      display: none;
-    }
-
-    .dossier-pane.active {
-      display: block;
-    }
-
-    /* Tab 1: Operational Crisis Grid */
+    /* Operational Crisis Grid */
     .crisis-split {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
@@ -662,10 +651,20 @@
       gap: 8px;
     }
 
-    /* Tab 3: Clinic Market Scalability & ROI Modeler */
+    /* Clinic Market Scalability & ROI Modeler */
+    .tam-roi-section {
+      padding: 12px 0 36px;
+      scroll-margin-top: 72px;
+    }
+
+    .tam-roi-section h2 {
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      margin-bottom: 18px;
+    }
+
     .tam-roi-split {
       display: grid;
-      grid-template-columns: 0.95fr 1.05fr;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
       gap: 24px;
       align-items: start;
     }
@@ -879,80 +878,61 @@
       color: var(--text-primary);
     }
 
-    /* 4. Bottom "Test a Synthetic PA Case" & Live Launchpad Strip */
+    .agent-diagram {
+      display: block;
+      width: 100%;
+      height: clamp(600px, 92vh, 860px);
+      margin-top: 12px;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      background: var(--bg-surface);
+    }
+
+    .debrief-section {
+      padding: 12px 0 28px;
+      scroll-margin-top: 72px;
+    }
+
+    .debrief-card {
+      padding: clamp(18px, 4vw, 32px);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .debrief-section-heading {
+      margin-bottom: 16px;
+    }
+
+    .judging-list {
+      margin: 16px 0;
+    }
+
+    .judging-list > div {
+      display: grid;
+      grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+      gap: 6px 20px;
+      padding: 12px 0;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .judging-list dt { font-weight: 700; }
+    .judging-list dt span { color: var(--indigo-primary); }
+    .judging-list dd { margin: 0; }
+
+    @media (max-width: 680px) {
+      .judging-list > div { grid-template-columns: 1fr; }
+    }
+
+    /* 4. Guided demo launch */
     .launchpad-section {
       padding: 12px 0 56px;
       scroll-margin-top: 72px;
     }
 
-    .launchpad-grid {
-      display: grid;
-      grid-template-columns: 1.35fr 0.65fr;
-      gap: 20px;
-      align-items: stretch;
-    }
-
-    .sandbox-box {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-light);
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: var(--shadow-card);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .sandbox-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .case-tabs {
-      display: inline-flex;
-      background: var(--bg-canvas);
-      padding: 3px;
-      border-radius: 8px;
-      border: 1px solid var(--border-light);
-      gap: 4px;
-    }
-
-    .case-tab-btn {
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 6px 11px;
-      border-radius: 6px;
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      cursor: pointer;
-    }
-
-    .case-tab-btn.active {
-      background: #FFFFFF;
-      color: var(--indigo-primary);
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
-    }
-
-    .case-quote {
-      background: var(--bg-canvas);
-      border: 1px solid var(--border-med);
-      border-left: 4px solid var(--indigo-primary);
-      border-radius: 9px;
-      padding: 14px 16px;
-      font-size: 0.9rem;
-      color: var(--text-primary);
-      line-height: 1.58;
-      margin-bottom: 12px;
-    }
-
     .indigo-launch-box {
-      background: linear-gradient(145deg, #312E81 0%, #4338CA 100%);
+      background: linear-gradient(145deg, #312E81 0%, #3B37C8 100%);
       color: #FFFFFF;
       border-radius: 16px;
       padding: 28px 24px;
@@ -989,6 +969,39 @@
       background: #EEF2FF;
     }
 
+    .project-lead-section {
+      padding-bottom: 40px;
+      scroll-margin-top: 72px;
+    }
+
+    .project-lead-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    .project-lead-photo {
+      width: 88px;
+      height: 88px;
+      border-radius: 12px;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .project-lead-copy { flex: 1 1 240px; }
+    .project-lead-copy h3 { margin: 4px 0; }
+    .project-lead-role { margin-bottom: 8px; color: var(--indigo-dark); font-weight: 700; }
+
+    .project-team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .project-team-grid h3 { margin-bottom: 6px; }
+
     /* 5. Compact Attribution Footer */
     footer {
       border-top: 1px solid var(--border-light);
@@ -1003,8 +1016,7 @@
     @media (max-width: 1040px) {
       .hero-grid,
       .crisis-split,
-      .tam-roi-split,
-      .launchpad-grid {
+      .tam-roi-split {
         grid-template-columns: 1fr;
       }
       .roles-flow-row {
@@ -1020,20 +1032,254 @@
     }
 
     @media (max-width: 780px) {
-      .command-nav a.quick-link,
-      .brand-muted-tag {
-        display: none;
-      }
       .stat-chips-row,
       .crisis-cards-2x2,
       .roi-metrics-2x2,
       .guardrails-strip {
         grid-template-columns: 1fr;
       }
-      .dossier-body {
-        padding: 18px;
-      }
     }
+      .role-card code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .82em; background: #EEF2FF; color: #312E81; border-radius: 4px; padding: 0 4px; overflow-wrap: anywhere; }
+    /* Technical architecture & tooling row (under the agent diagram) */
+    .spec-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+    .spec-card { background: #FFFFFF; border: 1px solid var(--border-light); border-top: 3px solid #3B37C8; border-radius: 12px; padding: 18px 18px 16px; }
+    .spec-card .spec-kicker { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #3B37C8; margin-bottom: 6px; }
+    .spec-card h3 { margin: 0 0 10px; font-size: 1.02rem; color: var(--text-primary); }
+    .spec-card ul { margin: 0; padding-left: 18px; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.55; }
+    .spec-card li + li { margin-top: 6px; }
+    .spec-card code { font-size: 0.82em; overflow-wrap: anywhere; }
+    .spec-card .spec-score { display: inline-flex; padding: 3px 10px; border-radius: 9999px; background: var(--indigo-tint); border: 1px solid var(--indigo-border); color: var(--indigo-dark); font-weight: 700; font-size: 0.85rem; margin-bottom: 10px; }
+    .spec-card .spec-link { display: inline-block; margin-top: 10px; font-weight: 600; color: #3B37C8; }
+    @media (max-width: 960px) { .spec-row { grid-template-columns: 1fr; } }
+    @media (max-width: 700px) { .agent-diagram { height: 1080px; } }
+    .problem-statement {
+      border-left: 4px solid #3B37C8;
+      background: #F7F7FD;
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin: 0 0 28px;
+    }
+    .problem-statement h3 { margin: 0 0 10px; font-size: 1.15rem; line-height: 1.35; }
+    .problem-statement p { margin: 0 0 10px; line-height: 1.65; }
+    .problem-statement p:last-child { margin-bottom: 0; }
+    .ps-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 4px 0 8px; }
+    .ps-stat { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; padding: 12px 14px; }
+    .ps-stat b { display: inline-block; padding: 2px 10px; border-radius: 999px; background: #EEF2FF; color: #3B37C8; font-size: 1.05rem; font-weight: 800; }
+    .ps-stat span { display: block; margin-top: 6px; color: #334155; font-size: .88rem; line-height: 1.45; }
+    .problem-statement .ps-cap { font-size: .78rem; color: #64748B; margin: 0 0 14px; }
+    .ps-cap a { color: #64748B; }
+    .ps-solution { margin-top: 18px; background: #FFFFFF; border: 1px solid #C7D2FE; border-radius: 12px; padding: 16px 18px; }
+    .ps-solution h4 { margin: 0 0 12px; font-size: 1.02rem; color: #1E1B4B; }
+    .ps-pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .ps-pillar { display: flex; gap: 10px; font-size: .9rem; line-height: 1.55; color: #334155; }
+    .ps-pillar code { font-size: .8em; overflow-wrap: anywhere; }
+    .ps-num { flex: none; width: 24px; height: 24px; border-radius: 50%; background: #3B37C8; color: #fff; display: grid; place-items: center; font-size: .78rem; font-weight: 700; }
+    @media (max-width: 860px) { .ps-stats, .ps-pillars { grid-template-columns: 1fr; } .problem-statement { padding: 18px 16px; } }
+
+    /* ================================================================
+       Daylight clinical theme layer (Dec 13). Restyles in place only:
+       no content or section-order changes.
+       ================================================================ */
+    :root {
+      --indigo-primary: #3B37C8;
+      --indigo-dark: #2F2BA6;
+      --indigo-hover: #2B2896;
+      --indigo-tint: #EEEDFC;
+      --indigo-border: #C9C7F6;
+      --green-primary: #10B981;
+      --green-tint: #ECFDF5;
+      --green-border: #A7F3D0;
+      --green-text: #047857;
+      --amber-accent: #F59E0B;
+      --amber-primary: #B45309;
+      --amber-tint: #FFF7E6;
+      --amber-border: #FCD34D;
+      --border-light: #E2E8F0;
+      --text-primary: #0F172A;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --lift: 0 12px 28px -10px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    body { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-feature-settings: "cv11", "ss01"; }
+
+    /* Slim glass header; nav fits 901px and up, menu below 900px */
+    .command-bar { background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid #E2E8F0; }
+    .command-inner { min-height: 64px; height: 64px; padding: 0 24px; }
+    .command-nav { gap: 18px; }
+    .command-nav a.quick-link { font-size: 13.5px; font-weight: 600; color: #334155; }
+    .command-nav a.quick-link:hover { color: #3B37C8; }
+    .command-nav .btn { padding: 9px 16px; font-size: 13.5px; border-radius: 10px; }
+    @media (max-width: 1240px) { .command-inner .brand-muted-tag { display: none; } }
+    @media (min-width: 901px) and (max-width: 1100px) {
+      .mobile-menu-toggle { display: none !important; }
+      .command-inner .command-nav { display: flex; position: static; gap: 14px; }
+      .command-bar .command-inner { padding-inline: 20px; }
+      .command-inner .command-nav a.quick-link { font-size: 13px; padding: 0; min-height: 0; }
+      .command-nav .btn { padding: 8px 12px; font-size: 13px; }
+    }
+
+    /* Buttons */
+    .btn { border-radius: 10px; transition: background-color .15s ease, box-shadow .15s ease, transform .15s ease, border-color .15s ease; }
+    .btn-indigo { background: #3B37C8; box-shadow: 0 8px 18px -8px rgba(59, 55, 200, .65); }
+    .btn-indigo:hover { background: #2F2BA6; transform: translateY(-1px); }
+
+    /* Hero on a dot-grid canvas */
+    .split-hero {
+      background-color: #F4F7FB;
+      background-image: radial-gradient(rgba(100, 116, 139, .16) 1px, transparent 1.2px), linear-gradient(180deg, #F4F7FB 0%, #FFFFFF 100%);
+      background-size: 22px 22px, 100% 100%;
+      border-bottom: 1px solid #E2E8F0;
+    }
+    .eyebrow-pill { border-radius: 999px; }
+
+    /* Daylight cards: 12px radius, hairline border, 150ms lift */
+    .stat-chip, .pipeline-card, .mini-kpi, .survey-chart-box, .role-card, .guard-pill-card, .tam-item, .roi-box,
+    .roi-metric, .debrief-card, .spec-card, .ps-stat, .ps-solution, .project-lead-card, .comp-wrap, .problem-statement,
+    .pipeline-stage-panel, .indigo-launch-box {
+      border-radius: 12px;
+    }
+    .stat-chip, .mini-kpi, .survey-chart-box, .role-card, .guard-pill-card, .tam-item, .roi-box, .roi-metric,
+    .spec-card, .ps-stat, .project-lead-card, .debrief-card {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+      transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+    }
+    .role-card { border-top: 3px solid #3B37C8; }
+    .spec-card { border-top: 3px solid #3B37C8; }
+    @media (hover: hover) {
+      .stat-chip:hover, .mini-kpi:hover, .role-card:hover, .guard-pill-card:hover, .tam-item:hover, .roi-metric:hover,
+      .spec-card:hover, .ps-stat:hover, .project-lead-card:hover, .survey-chart-box:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--lift);
+        border-color: #CBD5E1;
+      }
+      .role-card:hover, .spec-card:hover { border-top-color: #3B37C8; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .stat-chip, .mini-kpi, .role-card, .guard-pill-card, .tam-item, .roi-metric, .spec-card, .ps-stat,
+      .project-lead-card, .survey-chart-box, .btn { transition: none; }
+      .stat-chip:hover, .mini-kpi:hover, .role-card:hover, .guard-pill-card:hover, .tam-item:hover, .roi-metric:hover,
+      .spec-card:hover, .ps-stat:hover, .project-lead-card:hover, .survey-chart-box:hover, .btn-indigo:hover { transform: none; }
+    }
+    .pipeline-card { border: 1px solid #E2E8F0; border-top: 3px solid #3B37C8; box-shadow: 0 18px 40px -18px rgba(35, 31, 120, .22); }
+
+    /* Crisp tabular numbers */
+    .stat-chip strong, .mini-kpi-val, .roi-m-val, .tam-item-num, .ps-stat b, .roi-pill-count, .bar-top, .comp-table td,
+    .project-lead-section, footer { font-variant-numeric: tabular-nums; }
+
+    /* JetBrains Mono for case IDs, CPT codes and status tags */
+    code, kbd, samp, .role-card code, .spec-card code, .ps-pillar code { font-family: var(--mono); }
+    .pipe-step-status, .verify-badge, .verified-badge, .mini-kpi-tag, .roi-pill-count {
+      font-family: var(--mono);
+      letter-spacing: .02em;
+    }
+    .verify-badge { background: #FFF7E6; border-color: #F59E0B; color: #B45309; }
+    .verified-badge { background: #ECFDF5; border-color: #A7F3D0; color: #047857; }
+    .status-verify { border-color: #F59E0B; }
+    .live-dot { background: #10B981; box-shadow: 0 0 0 4px rgba(16, 185, 129, .15); }
+    .bar-fill { background: #3B37C8; }
+    .bar-fill.amber { background: #F59E0B; }
+    .ps-num { background: #3B37C8; }
+
+    /* Section rhythm */
+    .debrief-section, .tam-roi-section, .launchpad-section, .project-lead-section { scroll-margin-top: 72px; }
+    .debrief-section-heading, .tam-roi-section h2 { letter-spacing: -0.02em; }
+    .comp-wrap { border: 1px solid #E2E8F0; background: #FFFFFF; }
+    .comp-table th.col-ours { background: #EEEDFC; color: #2F2BA6; }
+    footer { border-top: 1px solid #E2E8F0; }
+
+    /* ================================================================
+       Depth pass (Dec 13): richer cards for problem, workflow, judging, team
+       ================================================================ */
+    /* Problem & value */
+    .problem-statement { background: radial-gradient(900px 260px at 100% 0%, rgba(91, 87, 230, .07), transparent 70%), #FFFFFF; border: 1px solid #E2E8F0; border-left: 4px solid #3B37C8; box-shadow: 0 1px 2px rgba(15, 23, 42, .04); }
+    .ps-stats { gap: 14px; margin: 8px 0 10px; }
+    .ps-stat { position: relative; overflow: hidden; padding: 18px 18px 16px; background: linear-gradient(180deg, #FFFFFF 0%, #FAFAFF 100%); }
+    .ps-stat::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, #3B37C8, #7C79F4); }
+    .ps-stat:first-child::before { background: linear-gradient(90deg, #F59E0B, #FBBF24); }
+    .ps-stat b { display: block; padding: 0; background: none; border-radius: 0; font-size: 2.1rem; line-height: 1.05; letter-spacing: -0.03em; font-weight: 800; color: #3B37C8; font-variant-numeric: tabular-nums; }
+    .ps-stat:first-child b { color: #B45309; }
+    .ps-stat span { margin-top: 8px; }
+    .ps-solution { position: relative; overflow: hidden; margin-top: 22px; padding: 22px 22px 20px; border: 1px solid #C9C7F6; background: linear-gradient(135deg, #EEEDFC 0%, #F6F5FF 55%, #ECFDF5 100%); box-shadow: 0 14px 34px -18px rgba(59, 55, 200, .35); }
+    .ps-solution h4 { font-size: 1.12rem; color: #1E1B4B; margin-bottom: 16px; }
+    .ps-pillar { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 16px; box-shadow: 0 1px 2px rgba(15, 23, 42, .04); transition: transform .15s ease, box-shadow .15s ease; }
+    .ps-num { width: 30px; height: 30px; font-size: .85rem; background: linear-gradient(140deg, #6E6AF0, #3B37C8); box-shadow: 0 6px 14px -6px rgba(59, 55, 200, .7); }
+
+    /* Workflow role cards: icon tiles, tinted heads, circular connectors */
+    .role-card { position: relative; background: linear-gradient(180deg, #F7F7FF 0px, #FFFFFF 120px); padding-top: 20px; }
+    .rc-icon { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 12px; margin-bottom: 12px; background: linear-gradient(140deg, #6E6AF0, #3B37C8); box-shadow: 0 10px 20px -10px rgba(59, 55, 200, .75); }
+    .flow-arrow { width: 36px; height: 36px; flex: none; align-self: center; display: grid; place-items: center; border-radius: 50%; background: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 6px 14px -6px rgba(15, 23, 42, .2); color: #3B37C8; font-size: 1.05rem; line-height: 1; }
+    h3.sub-h { position: relative; padding-left: 16px; }
+    h3.sub-h::before { content: ""; position: absolute; left: 0; top: 18%; bottom: 18%; width: 5px; border-radius: 3px; background: linear-gradient(180deg, #7C79F4, #3B37C8); }
+
+    /* Guardrails: emerald verified chips */
+    .guard-pill-card { display: flex; align-items: center; gap: 10px; background: linear-gradient(180deg, #F0FDF7, #FFFFFF); border-color: #BBF0D9; color: #047857; font-weight: 700; }
+    .gp-check { flex: none; width: 26px; height: 26px; border-radius: 50%; background: #10B981 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center / 15px no-repeat; box-shadow: 0 6px 12px -6px rgba(16, 185, 129, .8); }
+
+    .gp-tick { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    /* Judging: weight chips + proportional meters, hover rows */
+    .judging-list > div { border-radius: 12px; padding: 16px 14px; margin: 0 -14px; border-bottom-color: #EEF0F5; transition: background-color .15s ease; }
+    .judging-list > div:hover { background: #F8F8FF; }
+    .judging-list dt { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+    .judging-list dt span { font-family: var(--mono); font-size: .82rem; font-weight: 700; color: #3B37C8; background: #EEEDFC; border: 1px solid #C9C7F6; border-radius: 999px; padding: 2px 10px; font-variant-numeric: tabular-nums; }
+    .jw { display: block; flex-basis: 100%; height: 6px; border-radius: 3px; background: #EEF0F5; position: relative; overflow: hidden; max-width: 220px; }
+    .jw::after { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--w) * 4); border-radius: 3px; background: linear-gradient(90deg, #3B37C8, #7C79F4); }
+
+    /* Team: gradient lead card, ringed photo, initials avatars */
+    .project-lead-card { position: relative; overflow: hidden; background: radial-gradient(700px 220px at 0% 0%, rgba(91, 87, 230, .09), transparent 70%), #FFFFFF; border-top: 0; }
+    .project-lead-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, #3B37C8, #7C79F4 50%, #10B981); }
+    .project-lead-photo { width: 104px; height: 104px; border-radius: 22px; box-shadow: 0 0 0 4px #FFFFFF, 0 0 0 5px #C9C7F6, 0 14px 28px -12px rgba(35, 31, 120, .45); }
+    .tm-card { position: relative; overflow: hidden; }
+    .tm-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, #3B37C8, #7C79F4); }
+    .tm-avatar { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 14px; margin-bottom: 14px; color: #FFFFFF; font-weight: 800; font-size: 1rem; letter-spacing: .02em; box-shadow: 0 10px 20px -10px rgba(15, 23, 42, .5); }
+    .tm-avatar::before { content: attr(data-i); }
+    .tm-avatar.a1 { background: linear-gradient(140deg, #6E6AF0, #3B37C8); }
+    .tm-avatar.a2 { background: linear-gradient(140deg, #34D399, #059669); }
+    .tm-avatar.a3 { background: linear-gradient(140deg, #FBBF24, #D97706); }
+    .project-team-grid .project-lead-role, .project-lead-card .project-lead-role { display: inline-block; font-size: .86rem; background: #EEEDFC; border: 1px solid #C9C7F6; color: #2F2BA6; border-radius: 999px; padding: 3px 12px; margin: 2px 0 12px; }
+    @media (hover: hover) { .ps-pillar:hover { transform: translateY(-2px); box-shadow: var(--lift); } .tm-card:hover { transform: translateY(-2px); box-shadow: var(--lift); } }
+    .tm-card { transition: transform .15s ease, box-shadow .15s ease; }
+    @media (prefers-reduced-motion: reduce) { .ps-pillar, .tm-card, .judging-list > div { transition: none; } .ps-pillar:hover, .tm-card:hover { transform: none; } }
+
+    /* ================================================================
+       Polish pass 2 (Dec 13): hero + technical cards
+       ================================================================ */
+    /* Hero stat chips with accent strips */
+    .stat-chip { position: relative; overflow: hidden; padding-top: 16px; background: linear-gradient(180deg, #FFFFFF, #FAFAFF); }
+    .stat-chip::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, #3B37C8, #7C79F4); }
+    .stat-chip:nth-child(2)::before { background: linear-gradient(90deg, #F59E0B, #FBBF24); }
+    .stat-chip:nth-child(2) strong { color: #B45309; }
+    .stat-chip:nth-child(3)::before { background: linear-gradient(90deg, #10B981, #34D399); }
+    .hero-cta-note { margin-top: 10px; color: #64748B; font-size: .92rem; display: flex; align-items: center; gap: 8px; }
+    .hero-cta-note::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #10B981; box-shadow: 0 0 0 3px rgba(16, 185, 129, .18); flex: none; }
+
+    /* Pipeline card: soft glow + live pulse + active step bar */
+    .pipeline-card { position: relative; z-index: 1; background: #FFFFFF; box-shadow: 0 30px 70px -30px rgba(91, 87, 230, .45), -24px 36px 70px -40px rgba(16, 185, 129, .35), 0 2px 6px rgba(15, 23, 42, .04); }
+    .live-dot { position: relative; }
+    .live-dot::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid #10B981; opacity: 0; animation: pa-pulse 2.2s ease-out infinite; }
+    @keyframes pa-pulse { 0% { transform: scale(.6); opacity: .7; } 100% { transform: scale(1.8); opacity: 0; } }
+    .pipe-step-btn.active { box-shadow: inset 3px 0 0 #3B37C8, 0 6px 16px -10px rgba(59, 55, 200, .6); }
+    .pipe-step-btn { transition: background-color .15s ease, border-color .15s ease, transform .15s ease; }
+    @media (hover: hover) { .pipe-step-btn:hover { transform: translateX(2px); } }
+    @media (prefers-reduced-motion: reduce) { .live-dot::after { animation: none; } .pipe-step-btn:hover { transform: none; } }
+
+    /* "Open the diagram in full view" as a button */
+    .diagram-open { margin: 14px 0 4px; }
+    .diagram-open-link { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 10px; border: 1px solid #C9C7F6; background: #FFFFFF; color: #3B37C8; font-weight: 700; font-size: .92rem; box-shadow: 0 1px 2px rgba(15, 23, 42, .05); transition: background-color .15s ease, box-shadow .15s ease, transform .15s ease; }
+    .diagram-open-link:hover { background: #EEEDFC; box-shadow: 0 8px 18px -10px rgba(59, 55, 200, .55); transform: translateY(-1px); }
+
+    /* Technical spec cards */
+    .spec-row { gap: 18px; }
+    .spec-card { position: relative; background: linear-gradient(180deg, #F7F7FF 0px, #FFFFFF 120px); padding: 20px 20px 18px; display: flex; flex-direction: column; }
+    .spec-card .rc-icon { margin-bottom: 12px; }
+    .spec-card ul { list-style: none; padding-left: 0; }
+    .spec-card li { position: relative; padding-left: 20px; }
+    .spec-card li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border-radius: 2px; background: #7C79F4; transform: rotate(45deg); }
+    .spec-card .spec-score { align-self: flex-start; gap: 8px; background: linear-gradient(135deg, #ECFDF5, #D1FAE5); border-color: #6EE7B7; color: #047857; font-family: var(--mono); font-size: .86rem; padding: 5px 12px; box-shadow: 0 6px 14px -8px rgba(16, 185, 129, .6); }
+    .spec-card .spec-score::before { content: ""; width: 16px; height: 16px; border-radius: 50%; background: #10B981 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center / 10px no-repeat; }
+    .spec-card .spec-link { display: inline-flex; align-self: flex-start; }
+    .spec-card .spec-link { margin-top: 14px; padding: 9px 16px; border-radius: 10px; background: #3B37C8; color: #FFFFFF; font-size: .9rem; box-shadow: 0 8px 18px -8px rgba(59, 55, 200, .65); transition: background-color .15s ease, transform .15s ease; }
+    .spec-card .spec-link:hover { background: #2F2BA6; transform: translateY(-1px); }
   </style>
 </head>
 <body>
@@ -1043,14 +1289,14 @@
     <div class="container command-inner">
       <div class="brand-left">
         <a href="#" class="brand-logo" aria-label="PA Prep Co-Pilot Home">
-          <!-- Custom Geometric Layered Policy Document + Checkmark Badge in Indigo #4338CA -->
+          <!-- Custom Geometric Layered Policy Document + Checkmark Badge in Indigo #3B37C8 -->
           <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <rect width="36" height="36" rx="9" fill="#4338CA"/>
+            <rect width="36" height="36" rx="9" fill="#3B37C8"/>
             <!-- Back Layered Policy Sheet -->
             <rect x="11" y="7" width="16" height="20" rx="2.5" fill="#C7D2FE" fill-opacity="0.45"/>
             <!-- Front Policy Document -->
             <rect x="8.5" y="9.5" width="16" height="20" rx="2.5" fill="#FFFFFF"/>
-            <line x1="11.5" y1="14" x2="21.5" y2="14" stroke="#4338CA" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="11.5" y1="14" x2="21.5" y2="14" stroke="#3B37C8" stroke-width="1.8" stroke-linecap="round"/>
             <line x1="11.5" y1="18" x2="18.5" y2="18" stroke="#6366F1" stroke-width="1.8" stroke-linecap="round"/>
             <line x1="11.5" y1="22" x2="16.5" y2="22" stroke="#6366F1" stroke-width="1.8" stroke-linecap="round"/>
             <!-- Verified Checkmark Badge -->
@@ -1062,13 +1308,20 @@
         <span class="brand-muted-tag">Team 4 Outliers • DSV 2026</span>
       </div>
 
-      <nav class="command-nav" aria-label="Primary Navigation">
+      <button type="button" class="mobile-menu-toggle" aria-expanded="false" aria-controls="debrief-nav">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+        Menu
+      </button>
+      <nav class="command-nav" id="debrief-nav" aria-label="Primary Navigation">
         <a href="#overview" class="quick-link">Overview</a>
-        <a href="#dossier" class="quick-link" onclick="activateDossierTab('tab-workflow')">3-Role Workflow</a>
-        <a href="#dossier" class="quick-link" onclick="activateDossierTab('tab-tam-roi')">TAM &amp; ROI</a>
-        <a href="#test-case" class="quick-link">Test Synthetic Case</a>
-        <a href="https://team-4-outliers-pa-prep.streamlit.app/" target="_blank" rel="noopener noreferrer" class="btn btn-indigo">
-          Open Streamlit Workspace →
+        <a href="#agent-architecture" class="quick-link">3-Role Workflow</a>
+        <a href="#clinic-market-roi" class="quick-link">TAM &amp; ROI</a>
+        <a href="#judging" class="quick-link">Judging Criteria</a>
+        <a href="#guided-demo" class="quick-link">Guided Demo</a>
+        <a href="https://team-4-outliers-pa-prep.streamlit.app/?page=workspace" target="_blank" rel="noopener noreferrer" class="btn btn-indigo" aria-label="Launch Live App (opens the Streamlit demo workspace in a new tab)">
+          Launch Live App ↗
         </a>
       </nav>
     </div>
@@ -1082,8 +1335,7 @@
         <div>
           <div class="eyebrow-pill">CMS-0057-F READINESS • OUTPATIENT SPECIALTY CLINICS</div>
           <h1>
-            Stop Prior Authorization Rework
-            <span style="color:#4338CA; display:block;">Before the Packet Leaves the Clinic.</span>
+            Stop Prior Authorization <span class="hero-line-join">Rework <span class="hero-accent">Before the Packet</span></span> <span class="hero-accent">Leaves the Clinic.</span>
           </h1>
           <p class="hero-sub">
             A guided, human-controlled preparation co-pilot that reconciles payer medical-necessity rules against scattered EHR notes—flagging missing evidence with neutral VERIFY checks before submission.
@@ -1092,12 +1344,12 @@
           <!-- 3 Inline Stat Chips -->
           <div class="stat-chips-row">
             <div class="stat-chip">
-              <strong>39 PAs &amp; 13 hrs/wk</strong>
-              <span>per physician — AMA 2025 Survey</span>
+              <strong>40 PAs &amp; 13 hrs/wk</strong>
+              <span>PAs per physician; hours incl. staff — AMA, May 2026</span>
             </div>
             <div class="stat-chip">
-              <strong>93% Care Delays</strong>
-              <span>82% treatment abandonment — AMA 2025</span>
+              <strong>95% Care Delays</strong>
+              <span>79% treatment abandonment — AMA, May 2026</span>
             </div>
             <div class="stat-chip">
               <strong>Jan 1, 2027</strong>
@@ -1107,13 +1359,14 @@
 
           <!-- Primary & Secondary CTAs -->
           <div class="hero-cta-row">
-            <a href="https://team-4-outliers-pa-prep.streamlit.app/" target="_blank" rel="noopener noreferrer" class="btn btn-indigo btn-lg">
-              Launch Live Prototype (team-4-outliers-pa-prep.streamlit.app) →
+            <a href="https://team-4-outliers-pa-prep.streamlit.app/?page=workspace" target="_blank" rel="noopener noreferrer" class="btn btn-indigo btn-lg">
+              Sign in to Demo Workspace →
             </a>
-            <a href="#test-case" class="btn btn-outline btn-lg">
-              Copy a Synthetic PA Case ↓
+            <a href="#guided-demo" class="btn btn-outline btn-lg">
+              How to Run the Demo ↓
             </a>
           </div>
+          <p class="hero-cta-note">Sign in to run a seeded synthetic case in the 5-step workspace.</p>
         </div>
 
         <!-- Right Column: Interactive 5-Step Guided Pipeline Preview Card -->
@@ -1166,267 +1419,401 @@
       </div>
     </section>
 
-    <!-- 3. Interactive Tabbed Executive Dossier (4 Clean Tabs) -->
-    <section id="dossier" class="dossier-section">
+    <section id="demo-video" class="debrief-section" aria-label="Demo video">
       <div class="container">
-        <div class="dossier-shell">
-          <div class="dossier-tabs" role="tablist" aria-label="Executive Dossier Tabs">
-            <button type="button" class="dossier-tab-btn active" id="btn-tab-crisis" role="tab" aria-selected="true" onclick="activateDossierTab('tab-crisis')">
-              1. The Operational Crisis &amp; CMS-0057-F
-            </button>
-            <button type="button" class="dossier-tab-btn" id="btn-tab-workflow" role="tab" aria-selected="false" onclick="activateDossierTab('tab-workflow')">
-              2. 3-Role Agentic Workflow &amp; Guardrails
-            </button>
-            <button type="button" class="dossier-tab-btn" id="btn-tab-tam-roi" role="tab" aria-selected="false" onclick="activateDossierTab('tab-tam-roi')">
-              3. Clinic Market Scalability &amp; ROI Modeler
-            </button>
-            <button type="button" class="dossier-tab-btn" id="btn-tab-comp" role="tab" aria-selected="false" onclick="activateDossierTab('tab-comp')">
-              4. Competitive Landscape &amp; Hackathon Fit
+        <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px; padding: 18px; box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05); margin: 24px 0;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+            <span style="font-weight: 600; color: #0F172A; font-size: 15px;">PA Prep Co-Pilot — Product Pitch &amp; Live Workflow Demo</span>
+            <span style="background: #EEF2FF; color: #3B37C8; border: 1px solid #C7D2FE; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 600;">DSV 2026 · Team 4 Outliers</span>
+          </div>
+          <style>
+            .pa-vf { position: relative; aspect-ratio: 16 / 9; width: 100%; overflow: hidden; background: #FFFFFF; border-radius: 12px; border: 1px solid #E2E8F0; box-sizing: border-box; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08); }
+            .pa-vf iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; transform: scale(1.004); background: #FFFFFF; }
+            .pa-vf-poster { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; cursor: pointer; background: #FFFFFF url("assets/demo-video-poster.jpg") center / cover no-repeat; transition: opacity .35s ease; }
+            .pa-vf-poster.is-hidden { opacity: 0; pointer-events: none; }
+            .pa-vf-pill { position: absolute; left: 50%; bottom: 7%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; background: #FFFFFF; color: #0F172A; border: 1px solid #E2E8F0; border-radius: 999px; padding: 8px 18px 8px 8px; font: 600 15px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; box-shadow: 0 10px 28px -8px rgba(15,23,42,.28), 0 2px 6px rgba(15,23,42,.08); transition: transform .15s ease; }
+            .pa-vf-poster:hover .pa-vf-pill { transform: translateX(-50%) scale(1.03); }
+            .pa-vf-poster:focus-visible { outline: 3px solid #A5B4FC; outline-offset: -3px; }
+            .pa-vf-dot { width: 32px; height: 32px; border-radius: 50%; background: #3B37C8; display: grid; place-items: center; flex: none; }
+            @media (max-width: 480px) { .pa-vf-pill { font-size: 13px; padding: 6px 14px 6px 6px; gap: 8px; } .pa-vf-dot { width: 26px; height: 26px; } }
+            @media (prefers-reduced-motion: reduce) { .pa-vf-poster, .pa-vf-pill { transition: none; } }
+          </style>
+          <div class="pa-vf" id="paVf">
+            <button type="button" class="pa-vf-poster" id="paVfPoster" aria-label="Play the PA Prep Co-Pilot product explainer, 1 minute 41 seconds">
+              <span class="pa-vf-pill"><span class="pa-vf-dot"><svg width="14" height="14" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>Watch Product Explainer · 1:41</span>
             </button>
           </div>
+          <script src="https://player.vimeo.com/api/player.js" async></script>
+          <script>
+            (function () {
+              var box = document.getElementById('paVf');
+              var poster = document.getElementById('paVfPoster');
+              var iframe = null;
+              function resetToPosterFacade() {
+                var old = iframe;
+                iframe = null;
+                poster.classList.remove('is-hidden');
+                poster.focus({ preventScroll: true });
+                setTimeout(function () { if (old) old.remove(); }, 380);
+              }
+              poster.addEventListener('click', function () {
+                if (iframe) return;
+                iframe = document.createElement('iframe');
+                iframe.src = 'https://player.vimeo.com/video/1254886137?title=0&byline=0&portrait=0&color=3B37C8&autoplay=1&dnt=1';
+                iframe.title = 'PA Prep Co-Pilot demo video';
+                iframe.setAttribute('allow', 'autoplay; fullscreen; picture-in-picture; clipboard-write');
+                iframe.setAttribute('allowfullscreen', '');
+                box.insertBefore(iframe, poster);
+                poster.classList.add('is-hidden');
+                if (window.Vimeo && window.Vimeo.Player) {
+                  new Vimeo.Player(iframe).on('ended', resetToPosterFacade);
+                }
+              });
+            })();
+          </script>
+          <p style="margin: 10px 0 0; color: #64748B; font-size: 13px;">Video not loading? Your browser may block embedded players. <a href="https://vimeo.com/1254886137" target="_blank" rel="noopener noreferrer" style="color: #3B37C8; font-weight: 600;">Watch on Vimeo ↗</a></p>
+        </div>
+      </div>
+    </section>
 
-          <div class="dossier-body">
-            <!-- TAB 1: The Operational Crisis & CMS-0057-F -->
-            <div id="tab-crisis" class="dossier-pane active" role="tabpanel">
-              <div class="crisis-split">
-                <div class="crisis-cards-2x2">
-                  <div class="mini-kpi">
-                    <span class="mini-kpi-tag tag-indigo">Admin Workload</span>
-                    <div class="mini-kpi-val">39 Weekly PAs / 13 hrs</div>
-                    <div class="mini-kpi-desc">
-                      ~700 hrs &amp; ~$34,000/yr per provider; 40% of physicians employ dedicated PA-only staff (AMA 2025 Survey, n=1,000; CMS).
-                    </div>
-                  </div>
-
-                  <div class="mini-kpi">
-                    <span class="mini-kpi-tag tag-amber">Patient Harm</span>
-                    <div class="mini-kpi-val">26% Serious Adverse Events</div>
-                    <div class="mini-kpi-desc">
-                      93% report care delays, 82% report treatment abandonment, and &gt;1 in 4 report hospitalization or permanent harm (AMA 2025 Survey).
-                    </div>
-                  </div>
-
-                  <div class="mini-kpi">
-                    <span class="mini-kpi-tag tag-amber">Audit &amp; Payer AI Risk</span>
-                    <div class="mini-kpi-val">13% Valid MA Denials &amp; 60% Fear</div>
-                    <div class="mini-kpi-desc">
-                      HHS OIG found 13% of sampled Medicare Advantage denials met coverage rules despite "insufficient documentation" claims; 60% of physicians fear payer AI increases denials (HHS OIG / AMA 2025).
-                    </div>
-                  </div>
-
-                  <div class="mini-kpi">
-                    <span class="mini-kpi-tag tag-green">Federal Mandate</span>
-                    <div class="mini-kpi-val">Jan 1, 2027 CMS-0057-F</div>
-                    <div class="mini-kpi-desc">
-                      Federal interoperability rule mandates FHIR Prior Authorization APIs by Jan 1, 2027—requiring structured, complete clinic packets upfront (CMS).
-                    </div>
-                  </div>
+    <section id="dossier" class="debrief-section" aria-labelledby="dossier-title">
+      <div class="container">
+        <div class="debrief-card">
+          <h2 class="debrief-section-heading" id="dossier-title">Problem &amp; Value Proposition</h2>
+          <div class="problem-statement">
+            <h3>Prior authorization can stall before it’s even submitted</h3>
+            <p>Outpatient clinic staff must track down scattered records and match them to payer requirements. PA Prep Co-Pilot flags missing evidence so staff can review the packet before it goes out.</p>
+            <div class="ps-stats">
+              <div class="ps-stat"><b>95%</b><span>of physicians report prior authorization delays access to necessary care</span></div>
+              <div class="ps-stat"><b>40 / week</b><span>prior authorizations completed per physician, on average</span></div>
+              <div class="ps-stat"><b>94%</b><span>say prior authorization contributes to physician burnout</span></div>
+            </div>
+            <p class="ps-cap">Source: <a href="https://www.ama-assn.org/press-center/ama-press-releases/ama-survey-prior-authorization-reform-pledge-falls-short-physicians" target="_blank" rel="noopener noreferrer">AMA Prior Authorization Physician Survey</a> (1,000 physicians, released May 2026)</p>
+            <div class="ps-solution">
+              <h4>Our Solution: Standalone Agentic AI That Just Does the Job</h4>
+              <div class="ps-pillars">
+                <div class="ps-pillar"><span class="ps-num">1</span><div><strong>Standalone &amp; plug-and-play.</strong> Connects directly to standard clinic workstation folders (<code>MRI_Orders/</code>, <code>XRay_Imaging/</code>, <code>Labworks_&amp;_Notes/</code>, <code>Payer_&amp;_Eligibility/</code>) with no complex EHR integration, no custom API plumbing, and no vendor lock-in.</div></div>
+                <div class="ps-pillar"><span class="ps-num">2</span><div><strong>Bounded three-agent execution.</strong> Coordinated Policy, Evidence, and Packet agents run a Reason–Act–Observe loop over read-only payer criteria, recover missing documents on rescan (<code>REV-2</code>), and compile audit-ready <code>.zip</code> dossiers.</div></div>
+                <div class="ps-pillar"><span class="ps-num">3</span><div><strong>Human-in-the-loop safety.</strong> Flags gaps with neutral <code>[VERIFY]</code> badges, rejects input that looks like real patient data (<code>find_real_data_patterns</code>), and keeps final sign-off strictly with clinic staff.</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="crisis-split">
+            <div class="crisis-cards-2x2">
+              <div class="mini-kpi">
+                <span class="mini-kpi-tag tag-indigo">Admin Workload</span>
+                <div class="mini-kpi-val">40 Weekly PAs / 13 hrs</div>
+                <div class="mini-kpi-desc">
+                  ~700 hrs &amp; ~$34,000/yr per provider; 40% of physicians employ dedicated PA-only staff (AMA survey of 1,000 physicians, released May 2026; CMS).
                 </div>
+              </div>
 
-                <div class="survey-chart-box">
-                  <h3>AMA 2025 Physician Survey Impact</h3>
-                  <p class="sub">Verified physician-reported clinical &amp; operational friction benchmarks</p>
+              <div class="mini-kpi">
+                <span class="mini-kpi-tag tag-amber">Patient Harm</span>
+                <div class="mini-kpi-val">26% Serious Adverse Events</div>
+                <div class="mini-kpi-desc">
+                  95% report care delays, 79% report treatment abandonment, and &gt;1 in 4 report a serious adverse event such as hospitalization or permanent impairment (AMA survey, May 2026).
+                </div>
+              </div>
 
-                  <div class="bar-item">
-                    <div class="bar-top"><span>Negative Clinical Impact</span><span>94%</span></div>
-                    <div class="bar-track"><div class="bar-fill" style="width: 94%;"></div></div>
-                  </div>
+              <div class="mini-kpi">
+                <span class="mini-kpi-tag tag-amber">Audit &amp; Payer AI Risk</span>
+                <div class="mini-kpi-val">13% Valid MA Denials &amp; 60% Fear</div>
+                <div class="mini-kpi-desc">
+                  HHS OIG found 13% of sampled Medicare Advantage denials met coverage rules despite "insufficient documentation" claims; 60% of physicians fear payer AI increases denials (HHS OIG / AMA survey, May 2026).
+                </div>
+              </div>
 
-                  <div class="bar-item">
-                    <div class="bar-top"><span>Increased Physician Burnout</span><span>94%</span></div>
-                    <div class="bar-track"><div class="bar-fill" style="width: 94%;"></div></div>
-                  </div>
-
-                  <div class="bar-item">
-                    <div class="bar-top"><span>Care Delays</span><span>93%</span></div>
-                    <div class="bar-track"><div class="bar-fill amber" style="width: 93%;"></div></div>
-                  </div>
-
-                  <div class="bar-item">
-                    <div class="bar-top"><span>Patient Treatment Abandonment</span><span>82%</span></div>
-                    <div class="bar-track"><div class="bar-fill amber" style="width: 82%;"></div></div>
-                  </div>
-
-                  <div class="bar-item">
-                    <div class="bar-top"><span>Trust Insurer Pledges (May 2026)</span><span>33%</span></div>
-                    <div class="bar-track"><div class="bar-fill muted" style="width: 33%;"></div></div>
-                  </div>
+              <div class="mini-kpi">
+                <span class="mini-kpi-tag tag-green">Federal Mandate</span>
+                <div class="mini-kpi-val">Jan 1, 2027 CMS-0057-F</div>
+                <div class="mini-kpi-desc">
+                  Federal interoperability rule mandates FHIR Prior Authorization APIs by Jan 1, 2027—requiring structured, complete clinic packets upfront (CMS).
                 </div>
               </div>
             </div>
 
-            <!-- TAB 2: 3-Role Agentic Workflow & Guardrails -->
-            <div id="tab-workflow" class="dossier-pane" role="tabpanel">
-              <div class="roles-flow-row">
-                <div class="role-card">
-                  <div class="role-num">Role 1 • Policy Retrieval</div>
-                  <h3>Policy Agent</h3>
-                  <p>
-                    Queries approved payer coverage policies and extracts cited medical-necessity criteria into a structured, verifiable checklist.
-                  </p>
-                </div>
+            <div class="survey-chart-box">
+              <h3>AMA Prior Authorization Physician Survey Impact</h3>
+              <p class="sub">Verified physician-reported clinical &amp; operational friction benchmarks</p>
 
-                <div class="flow-arrow" aria-hidden="true">→</div>
-
-                <div class="role-card">
-                  <div class="role-num">Role 2 • Record Matching</div>
-                  <h3>Evidence Agent</h3>
-                  <p>
-                    Maps authorized EHR notes, labs, and imaging to each rule; flags missing or uncertain items with neutral <span class="verify-badge">VERIFY</span> badges.
-                  </p>
-                </div>
-
-                <div class="flow-arrow" aria-hidden="true">→</div>
-
-                <div class="role-card">
-                  <div class="role-num">Role 3 • Packet Assembly</div>
-                  <h3>Packet Agent</h3>
-                  <p>
-                    Compiles a source-cited review packet and activity audit log—escalating missing items to clinic staff rather than guessing.
-                  </p>
-                </div>
+              <div class="bar-item">
+                <div class="bar-top"><span>Negative Clinical Impact</span><span>92%</span></div>
+                <div class="bar-track"><div class="bar-fill" style="width: 92%;"></div></div>
               </div>
 
-              <div class="guardrails-strip">
-                <div class="guard-pill-card">✓ Human Authority Mandatory</div>
-                <div class="guard-pill-card">✓ Zero Invented Clinical Justification</div>
-                <div class="guard-pill-card">✓ Step-by-Step Activity &amp; Retry Log</div>
-                <div class="guard-pill-card">✓ Synthetic Data &amp; HIPAA BAA Ready</div>
+              <div class="bar-item">
+                <div class="bar-top"><span>Increased Physician Burnout</span><span>94%</span></div>
+                <div class="bar-track"><div class="bar-fill" style="width: 94%;"></div></div>
+              </div>
+
+              <div class="bar-item">
+                <div class="bar-top"><span>Care Delays</span><span>95%</span></div>
+                <div class="bar-track"><div class="bar-fill amber" style="width: 95%;"></div></div>
+              </div>
+
+              <div class="bar-item">
+                <div class="bar-top"><span>Patient Treatment Abandonment</span><span>79%</span></div>
+                <div class="bar-track"><div class="bar-fill amber" style="width: 79%;"></div></div>
+              </div>
+
+              <div class="bar-item">
+                <div class="bar-top"><span>Trust Insurer Pledges (May 2026)</span><span>33%</span></div>
+                <div class="bar-track"><div class="bar-fill muted" style="width: 33%;"></div></div>
+              </div>
+              <p class="sub">
+                <a href="https://www.ama-assn.org/practice-management/prior-authorization/when-prior-authorization-blocks-lifesaving-treatments" target="_blank" rel="noopener noreferrer">AMA article on how prior authorization can delay care</a>
+                (there’s also an audio version)
+              </p>
+              <p class="sub">
+                <a href="https://www.ama-assn.org/system/files/ama-advocacy-impact-report.pdf#page=7" target="_blank" rel="noopener noreferrer">AMA Advocacy Impact Report</a>,
+                page 7 covers what’s being done to improve prior authorization.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="agent-architecture" class="debrief-section" aria-labelledby="agent-architecture-title">
+      <div class="container">
+        <div class="debrief-card">
+          <h2 class="debrief-section-heading" id="agent-architecture-title">Three-Agent Workflow &amp; Human Review</h2>
+          <div class="roles-flow-row">
+            <div class="role-card">
+              <span class="rc-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h3"/></svg></span>
+              <div class="role-num">Role 1 • Policy Retrieval</div>
+              <h3>Policy Agent</h3>
+              <p>
+                Checks the archived payer policy for requirements that apply to the selected case and returns a cited checklist.
+              </p>
+            </div>
+
+            <div class="flow-arrow" aria-hidden="true">→</div>
+
+            <div class="role-card">
+              <span class="rc-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/><path d="m8.5 11 1.8 1.8 3.2-3.4"/></svg></span>
+              <div class="role-num">Role 2 • Record Matching</div>
+              <h3>Evidence Agent</h3>
+              <p>
+                Compares the selected synthetic records with each requirement and flags missing or uncertain items with <span class="verify-badge">VERIFY</span> badges.
+              </p>
+            </div>
+
+            <div class="flow-arrow" aria-hidden="true">→</div>
+
+            <div class="role-card">
+              <span class="rc-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg></span>
+              <div class="role-num">Role 3 • Packet Assembly</div>
+              <h3>Packet Agent</h3>
+              <p>
+                Drafts a source-cited review packet with findings, unresolved items, and notes for the human reviewer.
+              </p>
+            </div>
+          </div>
+
+          <h3 class="sub-h" style="font-size: 24px; font-weight: 700; color: #0F172A; line-height: 1.55; letter-spacing: normal; text-transform: none; margin: 36px 0 16px;">Clinic Folder Workflow · Live on Main (PRs #24–#27)</h3>
+          <div class="roles-flow-row">
+            <div class="role-card">
+              <span class="rc-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2h8.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/><path d="M12 11v5M9.5 13.5h5"/></svg></span>
+              <div class="role-num">Intake • Modality Folders</div>
+              <h3>Modality-Folder Intake &amp; Case Creation</h3>
+              <p>
+                Step 1 opens with the connected clinic workspace folder (<code>01_Incoming_Cases/</code>) at the top. Staff drop raw synthetic files into <code>MRI_Orders/</code>, <code>XRay_Imaging/</code>, <code>Labworks_&amp;_Notes/</code> and <code>Payer_&amp;_Eligibility/</code>. <strong>+ Create New PA Case</strong> mints a timestamped <code>PA-2026-####</code> ID (<em>Created YYYY-MM-DD HH:MM</em>), scans every folder for the Synthetic Patient ID, and pre-fills Step 2 with source citations and <span class="verify-badge">VERIFY</span> gap flags.
+              </p>
+            </div>
+
+            <div class="flow-arrow" aria-hidden="true">→</div>
+
+            <div class="role-card">
+              <span class="rc-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 21v-5h-5"/></svg></span>
+              <div class="role-num">Late Arrivals • On-Demand Rescan</div>
+              <h3>Rescan Clinic Folders for Missing Docs</h3>
+              <p>
+                A teal-accented button in Step 3 and the Case Review Gate sweeps the folders for files dropped since the last scan and logs every scan. In review, a new file triggers a targeted <code>REV-2</code> re-check; superseded "unknown" notes stay in <code>03_Audit_Trail.json</code>.
+              </p>
+            </div>
+
+            <div class="flow-arrow" aria-hidden="true">→</div>
+
+            <div class="role-card">
+              <span class="rc-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v4H3z"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8"/><path d="M10 12h4"/></svg></span>
+              <div class="role-num">Lifecycle • Grouped .zip Dossiers</div>
+              <h3>Pending / Incomplete vs. Completed Archive</h3>
+              <p>
+                <code>01_Incoming_Cases</code> → <code>02_Pending_FollowUp</code> → <code>03_Completed_Cases</code>. Each status folder holds the dossier and its <code>.zip</code>: a working draft while pending, and the final packet only after strict human sign-off.
+              </p>
+            </div>
+          </div>
+
+          <h3 class="sub-h" style="font-size: 24px; font-weight: 700; color: #0F172A; line-height: 1.55; letter-spacing: normal; text-transform: none; margin: 36px 0 16px;">Human Review Operations · Live on Main (PRs #17, #22, #27)</h3>
+          <div class="roles-flow-row">
+            <div class="role-card">
+              <span class="rc-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span>
+              <div class="role-num">Review • Human Review Dashboard</div>
+              <h3>Worklist, Urgency Radar &amp; Case Review Gate</h3>
+              <p>
+                The Human Reviewer opens a dashboard, not Step 1: KPIs (waiting, blocked by <span class="verify-badge">VERIFY</span>, stopped, signed off), a deadline radar, notices built from the audit trail, and a filterable worklist. <strong>Open Review Gate</strong> takes any case to one Case Review Gate where only the Human Reviewer can resolve flags, sign off and record the decision.
+              </p>
+            </div>
+
+            <div class="flow-arrow" aria-hidden="true">→</div>
+
+            <div class="role-card">
+              <span class="rc-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg></span>
+              <div class="role-num">Missing Records • Follow-Up Email</div>
+              <h3>Human-in-the-Loop Email Drafter</h3>
+              <p>
+                <strong>Draft Follow-Up Email</strong> writes an editable request from the case facts, addressed to a suggested contact in the synthetic directory. Staff copy it or open it in the clinic&rsquo;s official email client, then <strong>Log Query as Sent</strong> to start a 2-business-day reply countdown. PA Prep never sends email itself.
+              </p>
+            </div>
+
+            <div class="flow-arrow" aria-hidden="true">→</div>
+
+            <div class="role-card">
+              <span class="rc-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></svg></span>
+              <div class="role-num">Tracking • Case Status</div>
+              <h3>Queue, Follow-Ups, Pending &amp; Archive</h3>
+              <p>
+                Review Operations tracks every case by status: <strong>Review Queue</strong>, <strong>Outbound Follow-Ups</strong> with reply countdowns, <strong>Pending / Incomplete</strong> (open <span class="verify-badge">VERIFY</span> items, created time, draft <code>.zip</code>), and <strong>Completed Archive</strong>. The Preparer Dashboard shows drafts to resume, cases returned from review, and cases handed off.
+              </p>
+            </div>
+          </div>
+
+          <div class="guardrails-strip">
+            <div class="guard-pill-card"><span class="gp-check" aria-hidden="true"></span><span class="gp-tick">✓ </span>Human Authority Mandatory</div>
+            <div class="guard-pill-card"><span class="gp-check" aria-hidden="true"></span><span class="gp-tick">✓ </span>Zero Invented Clinical Justification</div>
+            <div class="guard-pill-card"><span class="gp-check" aria-hidden="true"></span><span class="gp-tick">✓ </span>Step-by-Step Activity &amp; Retry Log</div>
+            <div class="guard-pill-card"><span class="gp-check" aria-hidden="true"></span><span class="gp-tick">✓ </span>Seeded Synthetic Data</div>
+          </div>
+          <iframe class="agent-diagram" src="./agent-workflow.html" title="Interactive PA Prep three-agent workflow" loading="lazy"></iframe>
+          <p class="diagram-open"><a class="diagram-open-link" href="./agent-workflow.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Open the diagram in full view</a></p>
+          <div class="spec-row" aria-label="Technical architecture and tooling">
+            <article class="spec-card">
+              <span class="rc-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2.5"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></span>
+              <div class="spec-kicker">LLM runtime</div>
+              <h3>Provider Router &amp; Offline Test Provider</h3>
+              <ul>
+                <li>Google Gemini is the primary live model (<code>gemini-2.5-flash</code> by default), with Anthropic Claude as the single recorded fallback. Keys are read only from environment variables or Streamlit secrets and are never displayed; Developer settings shows which provider is active.</li>
+                <li>A deterministic <code>fake_test</code> provider runs the hosted synthetic demo and the offline suite (789/789 tests) at zero cost and with reproducible results.</li>
+                <li>Every tool output is validated. An injected <code>incomplete_once</code> fault recovers on the one allowed retry; <code>incomplete_twice</code> fails closed and stops for human review.</li>
+              </ul>
+            </article>
+            <article class="spec-card">
+              <span class="rc-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 21v-5h-5"/></svg></span>
+              <div class="spec-kicker">Bounded local tools</div>
+              <h3>Reason → Act → Observe on Project-Local Data</h3>
+              <ul>
+                <li>The Policy Agent decides when to call <code>search_archived_policy</code>, a read-only tool over the archived corpus in <code>data/policy_corpus/v1/</code> (no network, SHA-256 provenance), then validates the observation before acting on it. At most two tool attempts.</li>
+                <li>A local scanner reads the <code>./clinic_workspace/</code> modality folders for case-scoped synthetic records. No EHR or vendor API, so no lock-in.</li>
+                <li>Requirements must cite an archived source, so the agents cannot invent coverage criteria; if no policy applies, the case stops for a human.</li>
+              </ul>
+            </article>
+            <article class="spec-card">
+              <span class="rc-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.6 3.2 7.9 7.5 9 4.3-1.1 7.5-4.4 7.5-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
+              <div class="spec-kicker">Independent verification</div>
+              <h3>ArgosX Security &amp; QA Scan</h3>
+              <span class="spec-score">VibeScore 100/100</span>
+              <ul>
+                <li>Security 100/100 · Accessibility 100/100 · Performance 100/100, assessed Dec 12, 2026 on <a href="https://team-4-outliers-pa-prep.streamlit.app" target="_blank" rel="noopener noreferrer">team-4-outliers-pa-prep.streamlit.app</a> (<code>main @ f7f2935</code>).</li>
+                <li>The 5 informational low items (4 response headers that Streamlit Community Cloud doesn’t let apps set, plus 1 coverage note) do not count against the score.</li>
+                <li>The app’s <code>find_real_data_patterns</code> guardrail screens intake fields, folder files, uploads, reviewer notes and follow-up email drafts for real patient data.</li>
+              </ul>
+              <a class="spec-link" href="https://getargosx.com/r/1phodcnm" target="_blank" rel="noopener noreferrer">View Full ArgosX Security Report →</a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="clinic-market-roi" class="tam-roi-section" aria-labelledby="clinic-market-roi-title">
+      <div class="container">
+        <h2 id="clinic-market-roi-title">Clinic Market Scalability &amp; ROI Modeler</h2>
+        <div class="tam-roi-split">
+          <!-- Left: U.S. Outpatient Clinic TAM -->
+          <div class="tam-stack">
+            <div class="tam-item">
+              <div class="tam-item-top">
+                <span class="tam-item-num">213,000+ Private Practices</span>
+                <span class="mini-kpi-tag tag-indigo">73% Small (&lt;50 Staff)</span>
+              </div>
+              <div class="tam-item-desc">
+                ~155,000 U.S. practices have &lt;50 employees; 37.2% of physicians work in single-specialty clinics (AMA / NIH).
               </div>
             </div>
 
-            <!-- TAB 3: Clinic Market Scalability & ROI Modeler -->
-            <div id="tab-tam-roi" class="dossier-pane" role="tabpanel">
-              <div class="tam-roi-split">
-                <!-- Left: U.S. Outpatient Clinic TAM -->
-                <div class="tam-stack">
-                  <div class="tam-item">
-                    <div class="tam-item-top">
-                      <span class="tam-item-num">213,000+ Private Practices</span>
-                      <span class="mini-kpi-tag tag-indigo">73% Small (&lt;50 Staff)</span>
-                    </div>
-                    <div class="tam-item-desc">
-                      ~155,000 U.S. practices have &lt;50 employees; 37.2% of physicians work in single-specialty clinics (AMA / NIH).
-                    </div>
-                  </div>
-
-                  <div class="tam-item">
-                    <div class="tam-item-top">
-                      <span class="tam-item-num">~20,000 Mid-Sized Specialty Clinics</span>
-                      <span class="mini-kpi-tag tag-green">11–49 Providers</span>
-                    </div>
-                    <div class="tam-item-desc">
-                      Core beachhead of 11–49 provider groups in high-PA specialties: Ophthalmology (70.4% private), Orthopaedics (54.0%), Radiology (46.9%) (AMA).
-                    </div>
-                  </div>
-
-                  <div class="tam-item">
-                    <div class="tam-item-top">
-                      <span class="tam-item-num">$12.7M–$38.3M ARR at 1% Capture</span>
-                      <span class="mini-kpi-tag tag-amber">CA • TX • FL Hubs</span>
-                    </div>
-                    <div class="tam-item-desc">
-                      Capturing just 1% of U.S. private practices (~2,130 clinics at $499–$1,500/mo SaaS) scales rapidly across CA (36,733), TX (31,498), and FL (30,510) (Definitive Healthcare).
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Right: Interactive Clinic ROI Calculator -->
-                <div class="roi-box">
-                  <div class="roi-slider-header">
-                    <label for="clinicPhysicianSlider" style="font-size: 0.92rem; font-weight: 800; color: var(--text-primary);">
-                      Clinic Size (Physicians)
-                    </label>
-                    <span class="roi-pill-count" id="roiPhysLabel">10 Physicians (Mid-Size Clinic)</span>
-                  </div>
-
-                  <input
-                    type="range"
-                    id="clinicPhysicianSlider"
-                    class="indigo-slider"
-                    min="1"
-                    max="50"
-                    step="1"
-                    value="10"
-                    oninput="updateDossierRoi(this.value)"
-                    onchange="updateDossierRoi(this.value)"
-                  />
-
-                  <div class="preset-row">
-                    <button type="button" class="preset-btn" onclick="setPhysPreset(1)">1 MD (Solo)</button>
-                    <button type="button" class="preset-btn" onclick="setPhysPreset(10)">10 MDs (Mid-Size)</button>
-                    <button type="button" class="preset-btn" onclick="setPhysPreset(25)">25 MDs (Multi-Site)</button>
-                    <button type="button" class="preset-btn" onclick="setPhysPreset(50)">50 MDs (Regional)</button>
-                  </div>
-
-                  <div class="roi-metrics-2x2">
-                    <div class="roi-metric">
-                      <div class="roi-m-label">Monthly PAs Prepared</div>
-                      <div class="roi-m-val" id="outMonthlyPas">1,690 PAs</div>
-                      <div class="roi-m-sub" id="outWeeklyPas">390 PAs / week (39 per MD)</div>
-                    </div>
-
-                    <div class="roi-metric accent-green">
-                      <div class="roi-m-label">Admin Hours Reclaimed / Mo</div>
-                      <div class="roi-m-val" id="outHoursSaved" style="color: var(--green-text);">225 hrs</div>
-                      <div class="roi-m-sub" id="outAnnualHours">2,704 hrs/yr (40% prep lift)</div>
-                    </div>
-
-                    <div class="roi-metric accent-indigo">
-                      <div class="roi-m-label">Annual Admin Cost Offset</div>
-                      <div class="roi-m-val" id="outAnnualOffset" style="color: var(--indigo-dark);">$136,000</div>
-                      <div class="roi-m-sub" id="outMonthlyOffset">~$11,333 / mo labor offset</div>
-                    </div>
-
-                    <div class="roi-metric">
-                      <div class="roi-m-label">First-Pass Completeness Lift</div>
-                      <div class="roi-m-val" style="color: var(--green-primary);">100% Audited</div>
-                      <div class="roi-m-sub">Every rule &amp; VERIFY flag checked</div>
-                    </div>
-                  </div>
-                </div>
+            <div class="tam-item">
+              <div class="tam-item-top">
+                <span class="tam-item-num">~20,000 Mid-Sized Specialty Clinics</span>
+                <span class="mini-kpi-tag tag-green">11–49 Providers</span>
+              </div>
+              <div class="tam-item-desc">
+                Core beachhead of 11–49 provider groups in high-PA specialties: Ophthalmology (70.4% private), Orthopaedics (54.0%), Radiology (46.9%) (AMA).
               </div>
             </div>
 
-            <!-- TAB 4: Competitive Landscape & Hackathon Fit -->
-            <div id="tab-comp" class="dossier-pane" role="tabpanel">
-              <div class="comp-wrap">
-                <table class="comp-table" aria-label="Competitive Landscape Comparison">
-                  <thead>
-                    <tr>
-                      <th style="width: 18%;">Criterion</th>
-                      <th style="width: 24%;">Legacy EHR ePA Modules</th>
-                      <th style="width: 24%;">Generic AI Chatbots</th>
-                      <th style="width: 34%;" class="col-ours">PA Prep Co-Pilot (Team 4 Outliers)</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td><strong>Policy Grounding</strong></td>
-                      <td>Static lookups; 27%–30% of physicians report EHR PA criteria are rarely or never accurate.</td>
-                      <td>Unbounded text generation with zero payer-specific medical necessity checklists.</td>
-                      <td class="cell-ours">✓ Bounded Policy Agent retrieves approved payer criteria with line-level policy citations.</td>
-                    </tr>
-                    <tr>
-                      <td><strong>Hallucination &amp; Liability</strong></td>
-                      <td>Minimal pre-submission gap detection; missing dates trigger payer denials weeks later.</td>
-                      <td>Risk of fabricating clinical justification or implying medical necessity decisions.</td>
-                      <td class="cell-ours">✓ Neutral <span class="verify-badge">VERIFY</span> gap flags + explicit staff escalation + zero invented clinical facts.</td>
-                    </tr>
-                    <tr>
-                      <td><strong>Workflow Role</strong></td>
-                      <td>Clunky form entry inside legacy EHR tabs; excludes payer portal rules.</td>
-                      <td>Designed for free-form chat or encounter SOAP notes, not PA packet reconciliation.</td>
-                      <td class="cell-ours">✓ Guided 5-step human-controlled pipeline built specifically for clinic PA specialists &amp; clinicians.</td>
-                    </tr>
-                    <tr>
-                      <td><strong>CMS-0057-F Readiness</strong></td>
-                      <td>Slow vendor upgrade cycles across fragmented small/mid-sized clinics.</td>
-                      <td>Unstructured prose incompatible with FHIR Prior Authorization APIs.</td>
-                      <td class="cell-ours">✓ Structured, audit-logged evidence packet readiness ahead of the Jan 1, 2027 FHIR API mandate.</td>
-                    </tr>
-                  </tbody>
-                </table>
+            <div class="tam-item">
+              <div class="tam-item-top">
+                <span class="tam-item-num">$12.7M–$38.3M ARR at 1% Capture</span>
+                <span class="mini-kpi-tag tag-amber">CA • TX • FL Hubs</span>
+              </div>
+              <div class="tam-item-desc">
+                Capturing just 1% of U.S. private practices (~2,130 clinics at $499–$1,500/mo SaaS) scales rapidly across CA (36,733), TX (31,498), and FL (30,510) (Definitive Healthcare).
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Clinic ROI Calculator -->
+          <div class="roi-box">
+            <div class="roi-slider-header">
+              <label for="clinicPhysicianSlider" style="font-size: 0.92rem; font-weight: 800; color: var(--text-primary);">
+                Clinic Size (Physicians)
+              </label>
+              <span class="roi-pill-count" id="roiPhysLabel">10 Physicians (Mid-Size Clinic)</span>
+            </div>
+
+            <input
+              type="range"
+              id="clinicPhysicianSlider"
+              class="indigo-slider"
+              min="1"
+              max="50"
+              step="1"
+              value="10"
+              oninput="updateDossierRoi(this.value)"
+              onchange="updateDossierRoi(this.value)"
+            />
+
+            <div class="preset-row">
+              <button type="button" class="preset-btn" onclick="setPhysPreset(1)">1 MD (Solo)</button>
+              <button type="button" class="preset-btn" onclick="setPhysPreset(10)">10 MDs (Mid-Size)</button>
+              <button type="button" class="preset-btn" onclick="setPhysPreset(25)">25 MDs (Multi-Site)</button>
+              <button type="button" class="preset-btn" onclick="setPhysPreset(50)">50 MDs (Regional)</button>
+            </div>
+
+            <div class="roi-metrics-2x2">
+              <div class="roi-metric">
+                <div class="roi-m-label">Monthly PAs Prepared</div>
+                <div class="roi-m-val" id="outMonthlyPas">1,733 PAs</div>
+                <div class="roi-m-sub" id="outWeeklyPas">400 PAs / week (40 per MD)</div>
+              </div>
+
+              <div class="roi-metric accent-green">
+                <div class="roi-m-label">Admin Hours Reclaimed / Mo</div>
+                <div class="roi-m-val" id="outHoursSaved" style="color: var(--green-text);">225 hrs</div>
+                <div class="roi-m-sub" id="outAnnualHours">2,704 hrs/yr (40% prep lift)</div>
+              </div>
+
+              <div class="roi-metric accent-indigo">
+                <div class="roi-m-label">Annual Admin Cost Offset</div>
+                <div class="roi-m-val" id="outAnnualOffset" style="color: var(--indigo-dark);">$136,000</div>
+                <div class="roi-m-sub" id="outMonthlyOffset">~$11,333 / mo labor offset</div>
+              </div>
+
+              <div class="roi-metric">
+                <div class="roi-m-label">First-Pass Completeness Lift</div>
+                <div class="roi-m-val" style="color: var(--green-primary);">100% Audited</div>
+                <div class="roi-m-sub">Every rule &amp; VERIFY flag checked</div>
               </div>
             </div>
           </div>
@@ -1434,57 +1821,136 @@
       </div>
     </section>
 
-    <!-- 4. Bottom "Test a Synthetic PA Case" & Live Launchpad Strip -->
-    <section id="test-case" class="launchpad-section">
-      <div class="container launchpad-grid">
-        <!-- Left: 2-Tab Copyable Sample Box -->
-        <div class="sandbox-box">
-          <div>
-            <div class="sandbox-head">
-              <div>
-                <div style="font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--indigo-primary);">
-                  Synthetic Test Sandbox
-                </div>
-                <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--text-primary);">Test a Synthetic PA Case</h3>
-              </div>
-
-              <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                <div class="case-tabs" role="tablist" aria-label="Synthetic Case Tabs">
-                  <button type="button" class="case-tab-btn active" id="sampleBtnA" role="tab" aria-selected="true" onclick="switchSampleCase('mri', this)">
-                    Lumbar MRI (Triggers VERIFY)
-                  </button>
-                  <button type="button" class="case-tab-btn" id="sampleBtnB" role="tab" aria-selected="false" onclick="switchSampleCase('knee', this)">
-                    Knee Arthroscopy (Complete)
-                  </button>
-                </div>
-                <button type="button" id="copyCaseBtn" class="btn btn-indigo" onclick="copySyntheticCase()">
-                  Copy Case Text
-                </button>
-              </div>
-            </div>
-
-            <div id="syntheticCaseText" class="case-quote">
-              "Synthetic Patient: Jordan Vance (DOB 1978-04-12) | Plan: Medicare Advantage Gold PPO | Requested Service: Lumbar Spine MRI without contrast (CPT 72148). Clinical Note: Patient presents with 8 weeks of radiating lower back pain and positive straight-leg raise. NSAIDs tried with minimal relief. Note: Physical therapy end-date and prior 6-week conservative treatment duration not documented in chart—staff verification required before payer submission."
-            </div>
-          </div>
-
-          <div id="syntheticCaseStatus" style="font-size: 0.82rem; color: var(--text-secondary);">
-            <span class="verify-badge">VERIFY</span> Triggers missing 6-week conservative PT end-date flag for human review.
+    <section id="competitive-landscape" class="debrief-section" aria-labelledby="competitive-landscape-title">
+      <div class="container">
+        <div class="debrief-card">
+          <h2 class="debrief-section-heading" id="competitive-landscape-title">Competitive Landscape &amp; Hackathon Fit</h2>
+          <div class="comp-wrap">
+            <table class="comp-table" aria-label="Competitive Landscape Comparison">
+              <thead>
+                <tr>
+                  <th style="width: 18%;">Criterion</th>
+                  <th style="width: 24%;">Legacy EHR ePA Modules</th>
+                  <th style="width: 24%;">Generic AI Chatbots</th>
+                  <th style="width: 34%;" class="col-ours">PA Prep Co-Pilot (Team 4 Outliers)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Deployment &amp; Integration Risk</strong></td>
+                  <td>Multi-month IT integration cycles, rigid vendor lock-in, and per-seat licensing fees.</td>
+                  <td>Disconnected copy-paste workflows with zero folder awareness or case tracking.</td>
+                  <td class="cell-ours">✓ Standalone, plug-and-play workstation over clinic drop folders (<code>01_Incoming_Cases</code> → <code>02_Pending_FollowUp</code> → <code>03_Completed_Cases</code>) — zero EHR vendor lock-in.</td>
+                </tr>
+                <tr>
+                  <td><strong>Policy Grounding</strong></td>
+                  <td>Static lookups; 27%–30% of physicians report EHR PA criteria are rarely or never accurate.</td>
+                  <td>Unbounded text generation with zero payer-specific medical necessity checklists.</td>
+                  <td class="cell-ours">✓ Bounded Policy Agent retrieves approved payer criteria with line-level policy citations.</td>
+                </tr>
+                <tr>
+                  <td><strong>Hallucination &amp; Liability</strong></td>
+                  <td>Minimal pre-submission gap detection; missing dates trigger payer denials weeks later.</td>
+                  <td>Risk of fabricating clinical justification or implying medical necessity decisions.</td>
+                  <td class="cell-ours">✓ Neutral <span class="verify-badge">VERIFY</span> gap flags + explicit staff escalation + zero invented clinical facts.</td>
+                </tr>
+                <tr>
+                  <td><strong>Workflow Role</strong></td>
+                  <td>Clunky form entry inside legacy EHR tabs; excludes payer portal rules.</td>
+                  <td>Designed for free-form chat or encounter SOAP notes, not PA packet reconciliation.</td>
+                  <td class="cell-ours">✓ Single-piece continuous flow (replacing stalled batch chasing) with 1-click Rescan (<code>REV-2</code>) recovery, Follow-Up Email drafts, and status-folder <code>.zip</code> dossiers.</td>
+                </tr>
+                <tr>
+                  <td><strong>CMS-0057-F Readiness</strong></td>
+                  <td>Slow vendor upgrade cycles across fragmented small/mid-sized clinics.</td>
+                  <td>Unstructured prose incompatible with FHIR Prior Authorization APIs.</td>
+                  <td class="cell-ours">✓ Structured, audit-logged evidence packet readiness ahead of the Jan 1, 2027 FHIR API mandate.</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Right: High-Contrast Indigo Launch Box -->
+    <section id="judging" class="debrief-section" aria-labelledby="judging-title">
+      <div class="container">
+        <div class="debrief-card">
+          <h2 id="judging-title">Judging Criteria &amp; Demo Evidence</h2>
+          <dl class="judging-list">
+            <div>
+              <dt>Agent Design <span>25%</span><i class="jw" style="--w:25%" aria-hidden="true"></i></dt>
+              <dd>Open the <a href="#agent-architecture">3-Role Workflow</a> for the Policy, Evidence, and Packet roles. In the app, compare that design with the agent trace under Technical Evidence.</dd>
+            </div>
+            <div>
+              <dt>Autonomy <span>20%</span><i class="jw" style="--w:20%" aria-hidden="true"></i></dt>
+              <dd>After selecting a seeded case and its supporting documents, run AI review. Follow how findings are prepared and how unresolved items are flagged [VERIFY] for human review. Staff retain the final decision.</dd>
+            </div>
+            <div>
+              <dt>Real-world Impact <span>20%</span><i class="jw" style="--w:20%" aria-hidden="true"></i></dt>
+              <dd>Use an incomplete synthetic case to see how staff can identify a documentation gap before submission. The demo illustrates potential rework reduction. Clinic outcomes and time savings have yet to be measured.</dd>
+            </div>
+            <div>
+              <dt>Technical Execution <span>20%</span><i class="jw" style="--w:20%" aria-hidden="true"></i></dt>
+              <dd>After AI review, open Technical Evidence to inspect available policy citations, the evidence matrix, and the audit trail. The hosted synthetic demo uses a test provider.</dd>
+            </div>
+            <div>
+              <dt>Demo &amp; Presentation <span>15%</span><i class="jw" style="--w:15%" aria-hidden="true"></i></dt>
+              <dd>Open the <a href="#guided-demo">guided demo</a> and sign in to the workspace. Select a pre-loaded case and follow the five steps through human review.</dd>
+            </div>
+          </dl>
+          <p>Source: <a href="https://www.womeninbigdata.org/dsv2026/" target="_blank" rel="noopener noreferrer">Women in Big Data · DSV 2026 judging FAQ</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Guided demo launch -->
+    <section id="guided-demo" class="launchpad-section">
+      <div class="container">
         <div class="indigo-launch-box">
           <span style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; background: rgba(255,255,255,0.16); padding: 4px 10px; border-radius: 999px;">
-            Live Interactive Workspace
+            Synthetic Demo
           </span>
           <h3>Ready to Run the 5-Step Guided Demo?</h3>
           <p>
-            Open the Streamlit workspace to walk through case setup, policy rule extraction, evidence matching, and human sign-off using synthetic records.
+            Sign in to the demo workspace. In Step 1, choose a pre-loaded synthetic case and select <strong>Start case</strong>.
           </p>
-          <a href="https://team-4-outliers-pa-prep.streamlit.app/" target="_blank" rel="noopener noreferrer" class="btn btn-white-indigo">
-            Launch Live App (team-4-outliers-pa-prep.streamlit.app) →
+          <a href="https://team-4-outliers-pa-prep.streamlit.app/?page=workspace" target="_blank" rel="noopener noreferrer" class="btn btn-white-indigo">
+            Sign in to Demo Workspace →
           </a>
+        </div>
+      </div>
+    </section>
+    <section id="project-lead" class="project-lead-section" aria-labelledby="project-lead-title">
+      <div class="container">
+        <h2 id="project-lead-title" class="debrief-section-heading">About Team 4 Outliers</h2>
+        <div class="debrief-card project-lead-card">
+          <img class="project-lead-photo" src="./wendy-ocampo-jaca.jpg" alt="Wendy Ocampo Jaca" width="88" height="88" loading="lazy">
+          <div class="project-lead-copy">
+            <h3>Wendy Ocampo Jaca</h3>
+            <p class="project-lead-role">Project Lead · Concept &amp; Architecture</p>
+            <p>Wendy holds a B.S. in Computer Science and graduated in December 2026 with a STEM-designated Master of Science in Operations and Technology Management from the University of Portland’s Pamplin School of Business. He brings more than a decade of entrepreneurial experience across customer experience, digital marketing, and e-commerce. He applies factory physics to identify bottlenecks and reduce rework in healthcare workflows. For Team 4 Outliers, he led the concept and architecture of PA Prep Co-Pilot, a demo that uses synthetic data to show how clinic staff can catch missing documentation before a prior authorization packet leaves the clinic.</p>
+          </div>
+        </div>
+        <div class="project-team-grid">
+          <article class="debrief-card tm-card">
+            <span class="tm-avatar a1" data-i="SG" aria-hidden="true"></span>
+            <h3>Satvika Gunipati</h3>
+            <p class="project-lead-role">Software Testing · Complete-Case QA</p>
+            <p>Satvika earned a master’s in computer science from Portland State University and previously worked as a Software Test Engineer at Accenture. She brings that testing experience to the complete-case packet walkthrough.</p>
+          </article>
+          <article class="debrief-card tm-card">
+            <span class="tm-avatar a2" data-i="HB" aria-hidden="true"></span>
+            <h3>Hansika Bandela</h3>
+            <p class="project-lead-role">Evidence Agent · Recovery QA</p>
+            <p>Hansika is a junior majoring in computer science at Portland State University, with an interest in AI and machine learning. She contributed a safeguard for conflicting records and tested the evidence recovery logic.</p>
+          </article>
+          <article class="debrief-card tm-card">
+            <span class="tm-avatar a3" data-i="VB" aria-hidden="true"></span>
+            <h3>Varshini P Ballari</h3>
+            <p class="project-lead-role">Backend Engineering · Missing-Policy QA</p>
+            <p>Varshini earned a master’s in computer science from Portland State University and has four years of software engineering experience in Java, Spring Boot, and backend development. Her demo review focuses on what happens when an archived policy cannot be verified.</p>
+          </article>
         </div>
       </div>
     </section>
@@ -1494,7 +1960,7 @@
   <footer>
     <div class="container">
       <p>
-        PA Prep Co-Pilot • Team 4 Outliers (Concept &amp; Architecture by Wendy Ocampo Jaca, MSOTM Candidate, University of Portland) • DSV 2026 Healthcare Operations Track • Synthetic Data Only.
+        PA Prep Co-Pilot • Team 4 Outliers (Concept &amp; Architecture by Wendy Ocampo Jaca, MSOTM, University of Portland) • DSV 2026 Healthcare Operations Track • Synthetic Data Only.
       </p>
     </div>
   </footer>
@@ -1543,23 +2009,6 @@
       }
     }
 
-    function activateDossierTab(tabId) {
-      document.querySelectorAll('.dossier-pane').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.dossier-tab-btn').forEach(b => {
-        b.classList.remove('active');
-        b.setAttribute('aria-selected', 'false');
-      });
-
-      const target = document.getElementById(tabId);
-      if (target) target.classList.add('active');
-
-      const activeBtn = document.getElementById('btn-' + tabId);
-      if (activeBtn) {
-        activeBtn.classList.add('active');
-        activeBtn.setAttribute('aria-selected', 'true');
-      }
-    }
-
     function setPhysPreset(count) {
       const slider = document.getElementById('clinicPhysicianSlider');
       if (slider) slider.value = count;
@@ -1571,11 +2020,11 @@
       const slider = document.getElementById('clinicPhysicianSlider');
       if (slider) {
         const pct = ((mds - 1) / (50 - 1)) * 100;
-        slider.style.background = `linear-gradient(90deg, #4338CA 0%, #4338CA ${pct}%, #CBD5E1 ${pct}%, #CBD5E1 100%)`;
+        slider.style.background = `linear-gradient(90deg, #3B37C8 0%, #3B37C8 ${pct}%, #CBD5E1 ${pct}%, #CBD5E1 100%)`;
       }
 
-      const weeklyPas = mds * 39;
-      const monthlyPas = Math.round(mds * 169);
+      const weeklyPas = mds * 40;
+      const monthlyPas = Math.round(mds * 40 * 52 / 12);
       const monthlyHoursSaved = Math.round(mds * 56.33 * 0.40);
       const annualHoursSaved = Math.round(mds * 13 * 52 * 0.40);
       const annualOffset = Math.round(mds * 34000 * 0.40);
@@ -1588,74 +2037,35 @@
 
       document.getElementById('roiPhysLabel').textContent = label;
       document.getElementById('outMonthlyPas').textContent = monthlyPas.toLocaleString() + ' PAs';
-      document.getElementById('outWeeklyPas').textContent = weeklyPas.toLocaleString() + ' PAs / week (39 per MD)';
+      document.getElementById('outWeeklyPas').textContent = weeklyPas.toLocaleString() + ' PAs / week (40 per MD)';
       document.getElementById('outHoursSaved').textContent = monthlyHoursSaved.toLocaleString() + ' hrs';
       document.getElementById('outAnnualHours').textContent = annualHoursSaved.toLocaleString() + ' hrs/yr (40% prep lift)';
       document.getElementById('outAnnualOffset').textContent = '$' + annualOffset.toLocaleString();
       document.getElementById('outMonthlyOffset').textContent = '~$' + monthlyOffset.toLocaleString() + ' / mo labor offset';
     }
 
-    const SAMPLE_CASES = {
-      mri: {
-        text: '"Synthetic Patient: Jordan Vance (DOB 1978-04-12) | Plan: Medicare Advantage Gold PPO | Requested Service: Lumbar Spine MRI without contrast (CPT 72148). Clinical Note: Patient presents with 8 weeks of radiating lower back pain and positive straight-leg raise. NSAIDs tried with minimal relief. Note: Physical therapy end-date and prior 6-week conservative treatment duration not documented in chart—staff verification required before payer submission."',
-        status: '<span class="verify-badge">VERIFY</span> Triggers missing 6-week conservative PT end-date flag for human review.'
-      },
-      knee: {
-        text: '"Synthetic Patient: Elena Rostova (DOB 1969-11-03) | Plan: Commercial PPO | Requested Service: Outpatient Knee Arthroscopy (CPT 29881). Clinical Note: Persistent right medial joint line pain for 14 weeks following traumatic twist. Completed 6 weeks of supervised physical therapy (09/10/2026–10/22/2026) and corticosteroid injection on 10/29/2026 without relief. Weight-bearing X-ray on 11/02/2026 confirms medial compartment narrowing."',
-        status: '<span class="verified-badge">COMPLETE</span> All policy criteria & conservative therapy dates cited—ready for clinician sign-off.'
-      }
-    };
+    const mobileMenu = document.querySelector('.mobile-menu-toggle');
+    const debriefNav = document.getElementById('debrief-nav');
 
-    function switchSampleCase(key, btnEl) {
-      document.querySelectorAll('.case-tab-btn').forEach(b => {
-        b.classList.remove('active');
-        b.setAttribute('aria-selected', 'false');
-      });
-      if (btnEl) {
-        btnEl.classList.add('active');
-        btnEl.setAttribute('aria-selected', 'true');
-      }
-      const item = SAMPLE_CASES[key];
-      if (item) {
-        document.getElementById('syntheticCaseText').textContent = item.text;
-        document.getElementById('syntheticCaseStatus').innerHTML = item.status;
-      }
-    }
+    mobileMenu.addEventListener('click', function() {
+      const wasOpen = mobileMenu.getAttribute('aria-expanded') === 'true';
+      mobileMenu.setAttribute('aria-expanded', String(!wasOpen));
+    });
 
-    function copySyntheticCase() {
-      const raw = document.getElementById('syntheticCaseText').innerText.replace(/^"|"$/g, '').trim();
-      const btn = document.getElementById('copyCaseBtn');
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(raw).then(() => markCopied(btn)).catch(() => fallbackCopyText(raw, btn));
-      } else {
-        fallbackCopyText(raw, btn);
+    debriefNav.addEventListener('click', function(event) {
+      const link = event.target.closest('a');
+      if (link && mobileMenu.getAttribute('aria-expanded') === 'true') {
+        mobileMenu.setAttribute('aria-expanded', 'false');
+        if (link.target === '_blank') mobileMenu.focus();
       }
-    }
+    });
 
-    function fallbackCopyText(text, btn) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        markCopied(btn);
-      } catch (e) {
-        btn.textContent = 'Select & Copy';
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape' && mobileMenu.getAttribute('aria-expanded') === 'true') {
+        mobileMenu.setAttribute('aria-expanded', 'false');
+        mobileMenu.focus();
       }
-      document.body.removeChild(ta);
-    }
-
-    function markCopied(btn) {
-      btn.textContent = '✓ Copied!';
-      btn.style.background = '#059669';
-      setTimeout(() => {
-        btn.textContent = 'Copy Case Text';
-        btn.style.background = '';
-      }, 2000);
-    }
+    });
 
     document.addEventListener('DOMContentLoaded', function() {
       const slider = document.getElementById('clinicPhysicianSlider');
