@@ -282,38 +282,6 @@
       margin-bottom: 22px;
     }
 
-    /* 3 Inline Stat Chips */
-    .stat-chips-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 24px;
-    }
-
-    .stat-chip {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-light);
-      border-radius: 11px;
-      padding: 11px 12px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .stat-chip strong {
-      display: block;
-      font-size: 1.02rem;
-      font-weight: 800;
-      color: var(--indigo-dark);
-      letter-spacing: -0.01em;
-    }
-
-    .stat-chip span {
-      display: block;
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-      line-height: 1.3;
-    }
-
     .hero-cta-row {
       display: flex;
       align-items: center;
@@ -480,27 +448,6 @@
       line-height: 1.4;
     }
 
-    /* Operational Crisis Grid */
-    .crisis-split {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 24px;
-      align-items: start;
-    }
-
-    .crisis-cards-2x2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-
-    .mini-kpi {
-      background: var(--bg-canvas);
-      border: 1px solid var(--border-light);
-      border-radius: 12px;
-      padding: 16px;
-    }
-
     .mini-kpi-tag {
       font-size: 0.7rem;
       font-weight: 700;
@@ -515,73 +462,6 @@
     .tag-indigo { background: var(--indigo-tint); color: var(--indigo-dark); }
     .tag-amber { background: var(--amber-tint); color: var(--amber-primary); }
     .tag-green { background: var(--green-tint); color: var(--green-text); }
-
-    .mini-kpi-val {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--text-primary);
-      letter-spacing: -0.02em;
-      margin-bottom: 6px;
-    }
-
-    .mini-kpi-desc {
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-      line-height: 1.48;
-    }
-
-    .survey-chart-box {
-      background: var(--bg-canvas);
-      border: 1px solid var(--border-light);
-      border-radius: 14px;
-      padding: 20px;
-    }
-
-    .survey-chart-box h3 {
-      font-size: 1rem;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-
-    .survey-chart-box p.sub {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-    }
-
-    .bar-item {
-      margin-bottom: 14px;
-    }
-
-    .bar-item:last-child {
-      margin-bottom: 0;
-    }
-
-    .bar-top {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.83rem;
-      font-weight: 700;
-      margin-bottom: 5px;
-      gap: 8px;
-    }
-
-    .bar-track {
-      width: 100%;
-      height: 10px;
-      background: #E2E8F0;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: var(--indigo-primary);
-    }
-
-    .bar-fill.amber { background: var(--amber-primary); }
-    .bar-fill.muted { background: #64748B; }
 
     /* Tab 2: 3-Role Agentic Workflow & Guardrails */
     .roles-flow-row {
@@ -1015,7 +895,6 @@
     /* Responsive Breakpoints */
     @media (max-width: 1040px) {
       .hero-grid,
-      .crisis-split,
       .tam-roi-split {
         grid-template-columns: 1fr;
       }
@@ -1032,8 +911,6 @@
     }
 
     @media (max-width: 780px) {
-      .stat-chips-row,
-      .crisis-cards-2x2,
       .roi-metrics-2x2,
       .guardrails-strip {
         grid-template-columns: 1fr;
@@ -1132,12 +1009,12 @@
     .eyebrow-pill { border-radius: 999px; }
 
     /* Daylight cards: 12px radius, hairline border, 150ms lift */
-    .stat-chip, .pipeline-card, .mini-kpi, .survey-chart-box, .role-card, .guard-pill-card, .tam-item, .roi-box,
+    .pipeline-card, .role-card, .guard-pill-card, .tam-item, .roi-box,
     .roi-metric, .debrief-card, .spec-card, .ps-stat, .ps-solution, .project-lead-card, .comp-wrap, .problem-statement,
     .pipeline-stage-panel, .indigo-launch-box {
       border-radius: 12px;
     }
-    .stat-chip, .mini-kpi, .survey-chart-box, .role-card, .guard-pill-card, .tam-item, .roi-box, .roi-metric,
+    .role-card, .guard-pill-card, .tam-item, .roi-box, .roi-metric,
     .spec-card, .ps-stat, .project-lead-card, .debrief-card {
       background-color: #FFFFFF;
       border: 1px solid #E2E8F0;
@@ -1147,8 +1024,8 @@
     .role-card { border-top: 3px solid #3B37C8; }
     .spec-card { border-top: 3px solid #3B37C8; }
     @media (hover: hover) {
-      .stat-chip:hover, .mini-kpi:hover, .role-card:hover, .guard-pill-card:hover, .tam-item:hover, .roi-metric:hover,
-      .spec-card:hover, .ps-stat:hover, .project-lead-card:hover, .survey-chart-box:hover {
+      .role-card:hover, .guard-pill-card:hover, .tam-item:hover, .roi-metric:hover,
+      .spec-card:hover, .ps-stat:hover, .project-lead-card:hover {
         transform: translateY(-2px);
         box-shadow: var(--lift);
         border-color: #CBD5E1;
@@ -1156,15 +1033,15 @@
       .role-card:hover, .spec-card:hover { border-top-color: #3B37C8; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .stat-chip, .mini-kpi, .role-card, .guard-pill-card, .tam-item, .roi-metric, .spec-card, .ps-stat,
-      .project-lead-card, .survey-chart-box, .btn { transition: none; }
-      .stat-chip:hover, .mini-kpi:hover, .role-card:hover, .guard-pill-card:hover, .tam-item:hover, .roi-metric:hover,
-      .spec-card:hover, .ps-stat:hover, .project-lead-card:hover, .survey-chart-box:hover, .btn-indigo:hover { transform: none; }
+      .role-card, .guard-pill-card, .tam-item, .roi-metric, .spec-card, .ps-stat,
+      .project-lead-card, .btn { transition: none; }
+      .role-card:hover, .guard-pill-card:hover, .tam-item:hover, .roi-metric:hover,
+      .spec-card:hover, .ps-stat:hover, .project-lead-card:hover, .btn-indigo:hover { transform: none; }
     }
     .pipeline-card { border: 1px solid #E2E8F0; border-top: 3px solid #3B37C8; box-shadow: 0 18px 40px -18px rgba(35, 31, 120, .22); }
 
     /* Crisp tabular numbers */
-    .stat-chip strong, .mini-kpi-val, .roi-m-val, .tam-item-num, .ps-stat b, .roi-pill-count, .bar-top, .comp-table td,
+    .roi-m-val, .tam-item-num, .ps-stat b, .roi-pill-count, .comp-table td,
     .project-lead-section, footer { font-variant-numeric: tabular-nums; }
 
     /* JetBrains Mono for case IDs, CPT codes and status tags */
@@ -1177,8 +1054,6 @@
     .verified-badge { background: #ECFDF5; border-color: #A7F3D0; color: #047857; }
     .status-verify { border-color: #F59E0B; }
     .live-dot { background: #10B981; box-shadow: 0 0 0 4px rgba(16, 185, 129, .15); }
-    .bar-fill { background: #3B37C8; }
-    .bar-fill.amber { background: #F59E0B; }
     .ps-num { background: #3B37C8; }
 
     /* Section rhythm */
@@ -1245,11 +1120,6 @@
        Polish pass 2 (Dec 13): hero + technical cards
        ================================================================ */
     /* Hero stat chips with accent strips */
-    .stat-chip { position: relative; overflow: hidden; padding-top: 16px; background: linear-gradient(180deg, #FFFFFF, #FAFAFF); }
-    .stat-chip::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, #3B37C8, #7C79F4); }
-    .stat-chip:nth-child(2)::before { background: linear-gradient(90deg, #F59E0B, #FBBF24); }
-    .stat-chip:nth-child(2) strong { color: #B45309; }
-    .stat-chip:nth-child(3)::before { background: linear-gradient(90deg, #10B981, #34D399); }
     .hero-cta-note { margin-top: 10px; color: #64748B; font-size: .92rem; display: flex; align-items: center; gap: 8px; }
     .hero-cta-note::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #10B981; box-shadow: 0 0 0 3px rgba(16, 185, 129, .18); flex: none; }
 
@@ -1333,7 +1203,7 @@
       <div class="container hero-grid">
         <!-- Left Column: Executive Thesis & Proof -->
         <div>
-          <div class="eyebrow-pill">CMS-0057-F READINESS • OUTPATIENT SPECIALTY CLINICS</div>
+          <div class="eyebrow-pill">OUTPATIENT SPECIALTY CLINICS • SYNTHETIC DEMO</div>
           <h1>
             Stop Prior Authorization <span class="hero-line-join">Rework <span class="hero-accent">Before the Packet</span></span> <span class="hero-accent">Leaves the Clinic.</span>
           </h1>
@@ -1341,28 +1211,12 @@
             A guided, human-controlled preparation co-pilot that reconciles payer medical-necessity rules against scattered EHR notes—flagging missing evidence with neutral VERIFY checks before submission.
           </p>
 
-          <!-- 3 Inline Stat Chips -->
-          <div class="stat-chips-row">
-            <div class="stat-chip">
-              <strong>40 PAs &amp; 13 hrs/wk</strong>
-              <span>PAs per physician; hours incl. staff — AMA, May 2026</span>
-            </div>
-            <div class="stat-chip">
-              <strong>95% Care Delays</strong>
-              <span>79% treatment abandonment — AMA, May 2026</span>
-            </div>
-            <div class="stat-chip">
-              <strong>Jan 1, 2027</strong>
-              <span>CMS-0057-F FHIR PA API Mandate</span>
-            </div>
-          </div>
-
           <!-- Primary & Secondary CTAs -->
           <div class="hero-cta-row">
             <a href="https://team-4-outliers-pa-prep.streamlit.app/?page=workspace" target="_blank" rel="noopener noreferrer" class="btn btn-indigo btn-lg">
               Sign in to Demo Workspace →
             </a>
-            <a href="#guided-demo" class="btn btn-outline btn-lg">
+            <a href="#demo-video" class="btn btn-outline btn-lg">
               How to Run the Demo ↓
             </a>
           </div>
@@ -1429,7 +1283,7 @@
           <style>
             .pa-vf { position: relative; aspect-ratio: 16 / 9; width: 100%; overflow: hidden; background: #FFFFFF; border-radius: 12px; border: 1px solid #E2E8F0; box-sizing: border-box; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08); }
             .pa-vf iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; transform: scale(1.004); background: #FFFFFF; }
-            .pa-vf-poster { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; cursor: pointer; background: #FFFFFF url("assets/demo-video-poster.jpg") center / cover no-repeat; transition: opacity .35s ease; }
+            .pa-vf-poster { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; cursor: pointer; background: #FFFFFF url("https://wendylj-bai.github.io/team-4-outliers-briefing/debrief/assets/demo-video-poster.jpg") center / cover no-repeat; transition: opacity .35s ease; }
             .pa-vf-poster.is-hidden { opacity: 0; pointer-events: none; }
             .pa-vf-pill { position: absolute; left: 50%; bottom: 7%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; background: #FFFFFF; color: #0F172A; border: 1px solid #E2E8F0; border-radius: 999px; padding: 8px 18px 8px 8px; font: 600 15px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; box-shadow: 0 10px 28px -8px rgba(15,23,42,.28), 0 2px 6px rgba(15,23,42,.08); transition: transform .15s ease; }
             .pa-vf-poster:hover .pa-vf-pill { transform: translateX(-50%) scale(1.03); }
@@ -1481,16 +1335,14 @@
         <div class="debrief-card">
           <h2 class="debrief-section-heading" id="dossier-title">Problem &amp; Value Proposition</h2>
           <div class="problem-statement">
-            <h3>The Problem &amp; Pre-Submission Workflow Bottleneck</h3>
+            <h3>Prior authorization can stall before it’s even submitted</h3>
+            <p>Outpatient clinic staff must track down scattered records and match them to payer requirements. PA Prep Co-Pilot flags missing evidence so staff can review the packet before it goes out.</p>
             <div class="ps-stats">
               <div class="ps-stat"><b>95%</b><span>of physicians report prior authorization delays access to necessary care</span></div>
-              <div class="ps-stat"><b>40 / week</b><span>prior authorizations completed per physician, on average</span></div>
-              <div class="ps-stat"><b>94%</b><span>say prior authorization contributes to physician burnout</span></div>
+              <div class="ps-stat"><b>40 requests · 13 hours weekly</b><span>Average requests per physician and the time physicians and staff spend on them each week.</span></div>
+              <div class="ps-stat"><b>26%</b><span>of physicians say prior authorization has led to a serious adverse event for a patient in their care.</span></div>
             </div>
-            <p class="ps-cap">Source: <a href="https://www.ama-assn.org/press-center/ama-press-releases/ama-survey-prior-authorization-reform-pledge-falls-short-physicians" target="_blank" rel="noopener noreferrer">AMA Prior Authorization Physician Survey</a> (1,000 physicians, released May 2026)</p>
-            <p>
-              A major driver of this burden is the <strong>pre-submission preparation bottleneck</strong> inside outpatient clinics: before a case can even be submitted, coordinators must manually gather scattered imaging orders, clinical visit notes, conservative therapy logs, and eligibility records across shared workstation folders and cross-check them against complex payer policy criteria. Missing records and mismatched documentation trigger avoidable rework and delayed care—yet deploying complex EHR integrations takes months, and unguarded generative AI risks fabricating clinical justifications.
-            </p>
+            <p class="ps-cap">Source: <a href="https://www.ama-assn.org/system/files/prior-authorization-survey.pdf" target="_blank" rel="noopener noreferrer">2025 AMA Prior Authorization Physician Survey</a> (1,000 physicians, released May 2026)</p>
             <div class="ps-solution">
               <h4>Our Solution: Standalone Agentic AI That Just Does the Job</h4>
               <div class="ps-pillars">
@@ -1498,79 +1350,6 @@
                 <div class="ps-pillar"><span class="ps-num">2</span><div><strong>Bounded three-agent execution.</strong> Coordinated Policy, Evidence, and Packet agents run a Reason–Act–Observe loop over read-only payer criteria, recover missing documents on rescan (<code>REV-2</code>), and compile audit-ready <code>.zip</code> dossiers.</div></div>
                 <div class="ps-pillar"><span class="ps-num">3</span><div><strong>Human-in-the-loop safety.</strong> Flags gaps with neutral <code>[VERIFY]</code> badges, rejects input that looks like real patient data (<code>find_real_data_patterns</code>), and keeps final sign-off strictly with clinic staff.</div></div>
               </div>
-            </div>
-          </div>
-          <div class="crisis-split">
-            <div class="crisis-cards-2x2">
-              <div class="mini-kpi">
-                <span class="mini-kpi-tag tag-indigo">Admin Workload</span>
-                <div class="mini-kpi-val">40 Weekly PAs / 13 hrs</div>
-                <div class="mini-kpi-desc">
-                  ~700 hrs &amp; ~$34,000/yr per provider; 40% of physicians employ dedicated PA-only staff (AMA survey of 1,000 physicians, released May 2026; CMS).
-                </div>
-              </div>
-
-              <div class="mini-kpi">
-                <span class="mini-kpi-tag tag-amber">Patient Harm</span>
-                <div class="mini-kpi-val">26% Serious Adverse Events</div>
-                <div class="mini-kpi-desc">
-                  95% report care delays, 79% report treatment abandonment, and &gt;1 in 4 report a serious adverse event such as hospitalization or permanent impairment (AMA survey, May 2026).
-                </div>
-              </div>
-
-              <div class="mini-kpi">
-                <span class="mini-kpi-tag tag-amber">Audit &amp; Payer AI Risk</span>
-                <div class="mini-kpi-val">13% Valid MA Denials &amp; 60% Fear</div>
-                <div class="mini-kpi-desc">
-                  HHS OIG found 13% of sampled Medicare Advantage denials met coverage rules despite "insufficient documentation" claims; 60% of physicians fear payer AI increases denials (HHS OIG / AMA survey, May 2026).
-                </div>
-              </div>
-
-              <div class="mini-kpi">
-                <span class="mini-kpi-tag tag-green">Federal Mandate</span>
-                <div class="mini-kpi-val">Jan 1, 2027 CMS-0057-F</div>
-                <div class="mini-kpi-desc">
-                  Federal interoperability rule mandates FHIR Prior Authorization APIs by Jan 1, 2027—requiring structured, complete clinic packets upfront (CMS).
-                </div>
-              </div>
-            </div>
-
-            <div class="survey-chart-box">
-              <h3>AMA Prior Authorization Physician Survey Impact</h3>
-              <p class="sub">Verified physician-reported clinical &amp; operational friction benchmarks</p>
-
-              <div class="bar-item">
-                <div class="bar-top"><span>Negative Clinical Impact</span><span>92%</span></div>
-                <div class="bar-track"><div class="bar-fill" style="width: 92%;"></div></div>
-              </div>
-
-              <div class="bar-item">
-                <div class="bar-top"><span>Increased Physician Burnout</span><span>94%</span></div>
-                <div class="bar-track"><div class="bar-fill" style="width: 94%;"></div></div>
-              </div>
-
-              <div class="bar-item">
-                <div class="bar-top"><span>Care Delays</span><span>95%</span></div>
-                <div class="bar-track"><div class="bar-fill amber" style="width: 95%;"></div></div>
-              </div>
-
-              <div class="bar-item">
-                <div class="bar-top"><span>Patient Treatment Abandonment</span><span>79%</span></div>
-                <div class="bar-track"><div class="bar-fill amber" style="width: 79%;"></div></div>
-              </div>
-
-              <div class="bar-item">
-                <div class="bar-top"><span>Trust Insurer Pledges (May 2026)</span><span>33%</span></div>
-                <div class="bar-track"><div class="bar-fill muted" style="width: 33%;"></div></div>
-              </div>
-              <p class="sub">
-                <a href="https://www.ama-assn.org/practice-management/prior-authorization/when-prior-authorization-blocks-lifesaving-treatments" target="_blank" rel="noopener noreferrer">AMA article on how prior authorization can delay care</a>
-                (there’s also an audio version)
-              </p>
-              <p class="sub">
-                <a href="https://www.ama-assn.org/system/files/ama-advocacy-impact-report.pdf#page=7" target="_blank" rel="noopener noreferrer">AMA Advocacy Impact Report</a>,
-                page 7 covers what’s being done to improve prior authorization.
-              </p>
             </div>
           </div>
         </div>
@@ -1614,7 +1393,7 @@
             </div>
           </div>
 
-          <h3 class="sub-h" style="font-size: 24px; font-weight: 700; color: #0F172A; line-height: 1.55; letter-spacing: normal; text-transform: none; margin: 36px 0 16px;">Clinic Folder Workflow · Live on Main (PRs #24–#27)</h3>
+          <h3 class="sub-h" style="font-size: 24px; font-weight: 700; color: #0F172A; line-height: 1.55; letter-spacing: normal; text-transform: none; margin: 36px 0 16px;">Clinic Folder Workflow</h3>
           <div class="roles-flow-row">
             <div class="role-card">
               <span class="rc-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2h8.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/><path d="M12 11v5M9.5 13.5h5"/></svg></span>
@@ -1648,7 +1427,7 @@
             </div>
           </div>
 
-          <h3 class="sub-h" style="font-size: 24px; font-weight: 700; color: #0F172A; line-height: 1.55; letter-spacing: normal; text-transform: none; margin: 36px 0 16px;">Human Review Operations · Live on Main (PRs #17, #22, #27)</h3>
+          <h3 class="sub-h" style="font-size: 24px; font-weight: 700; color: #0F172A; line-height: 1.55; letter-spacing: normal; text-transform: none; margin: 36px 0 16px;">Human Review Operations</h3>
           <div class="roles-flow-row">
             <div class="role-card">
               <span class="rc-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span>
@@ -1682,14 +1461,14 @@
             </div>
           </div>
 
+          <iframe class="agent-diagram" src="https://wendylj-bai.github.io/team-4-outliers-briefing/debrief/agent-workflow.html" title="Interactive PA Prep three-agent workflow" loading="lazy"></iframe>
+          <p class="diagram-open"><a class="diagram-open-link" href="https://wendylj-bai.github.io/team-4-outliers-briefing/debrief/agent-workflow.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Open the diagram in full view</a></p>
           <div class="guardrails-strip">
             <div class="guard-pill-card"><span class="gp-check" aria-hidden="true"></span><span class="gp-tick">✓ </span>Human Authority Mandatory</div>
             <div class="guard-pill-card"><span class="gp-check" aria-hidden="true"></span><span class="gp-tick">✓ </span>Zero Invented Clinical Justification</div>
             <div class="guard-pill-card"><span class="gp-check" aria-hidden="true"></span><span class="gp-tick">✓ </span>Step-by-Step Activity &amp; Retry Log</div>
             <div class="guard-pill-card"><span class="gp-check" aria-hidden="true"></span><span class="gp-tick">✓ </span>Seeded Synthetic Data</div>
           </div>
-          <iframe class="agent-diagram" src="./agent-workflow.html" title="Interactive PA Prep three-agent workflow" loading="lazy"></iframe>
-          <p class="diagram-open"><a class="diagram-open-link" href="./agent-workflow.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Open the diagram in full view</a></p>
           <div class="spec-row" aria-label="Technical architecture and tooling">
             <article class="spec-card">
               <span class="rc-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2.5"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></span>
@@ -1697,7 +1476,7 @@
               <h3>Provider Router &amp; Offline Test Provider</h3>
               <ul>
                 <li>Google Gemini is the primary live model (<code>gemini-2.5-flash</code> by default), with Anthropic Claude as the single recorded fallback. Keys are read only from environment variables or Streamlit secrets and are never displayed; Developer settings shows which provider is active.</li>
-                <li>A deterministic <code>fake_test</code> provider runs the hosted synthetic demo and the offline suite (789/789 tests) at zero cost and with reproducible results.</li>
+                <li>A deterministic <code>fake_test</code> provider runs the hosted synthetic demo with synthetic records and reproducible results.</li>
                 <li>Every tool output is validated. An injected <code>incomplete_once</code> fault recovers on the one allowed retry; <code>incomplete_twice</code> fails closed and stops for human review.</li>
               </ul>
             </article>
@@ -1793,6 +1572,7 @@
               <button type="button" class="preset-btn" onclick="setPhysPreset(50)">50 MDs (Regional)</button>
             </div>
 
+            <p class="roi-m-sub" style="margin: 0 0 12px;">Illustrative scenario that assumes a 40% reduction in preparation workload and $34,000 annual labor cost per physician. Actual time and savings require a clinic pilot.</p>
             <div class="roi-metrics-2x2">
               <div class="roi-metric">
                 <div class="roi-m-label">Monthly PAs Prepared</div>
@@ -1813,9 +1593,9 @@
               </div>
 
               <div class="roi-metric">
-                <div class="roi-m-label">First-Pass Completeness Lift</div>
-                <div class="roi-m-val" style="color: var(--green-primary);">100% Audited</div>
-                <div class="roi-m-sub">Every rule &amp; VERIFY flag checked</div>
+                <div class="roi-m-label">Review gate</div>
+                <div class="roi-m-val" style="color: var(--green-primary);">Human sign-off</div>
+                <div class="roi-m-sub">Staff review the evidence and open flags</div>
               </div>
             </div>
           </div>
@@ -1881,27 +1661,27 @@
           <h2 id="judging-title">Judging Criteria &amp; Demo Evidence</h2>
           <dl class="judging-list">
             <div>
-              <dt>Agent Design <span>25%</span><i class="jw" style="--w:25%" aria-hidden="true"></i></dt>
+              <dt>Agent Design <span>20 pts</span><i class="jw" style="--w:20%" aria-hidden="true"></i></dt>
               <dd>Open the <a href="#agent-architecture">3-Role Workflow</a> for the Policy, Evidence, and Packet roles. In the app, compare that design with the agent trace under Technical Evidence.</dd>
             </div>
             <div>
-              <dt>Autonomy <span>20%</span><i class="jw" style="--w:20%" aria-hidden="true"></i></dt>
+              <dt>Autonomy <span>20 pts</span><i class="jw" style="--w:20%" aria-hidden="true"></i></dt>
               <dd>After selecting a seeded case and its supporting documents, run AI review. Follow how findings are prepared and how unresolved items are flagged [VERIFY] for human review. Staff retain the final decision.</dd>
             </div>
             <div>
-              <dt>Real-world Impact <span>20%</span><i class="jw" style="--w:20%" aria-hidden="true"></i></dt>
+              <dt>Real-world Impact <span>20 pts</span><i class="jw" style="--w:20%" aria-hidden="true"></i></dt>
               <dd>Use an incomplete synthetic case to see how staff can identify a documentation gap before submission. The demo illustrates potential rework reduction. Clinic outcomes and time savings have yet to be measured.</dd>
             </div>
             <div>
-              <dt>Technical Execution <span>20%</span><i class="jw" style="--w:20%" aria-hidden="true"></i></dt>
+              <dt>Technical Execution <span>20 pts</span><i class="jw" style="--w:20%" aria-hidden="true"></i></dt>
               <dd>After AI review, open Technical Evidence to inspect available policy citations, the evidence matrix, and the audit trail. The hosted synthetic demo uses a test provider.</dd>
             </div>
             <div>
-              <dt>Demo &amp; Presentation <span>15%</span><i class="jw" style="--w:15%" aria-hidden="true"></i></dt>
+              <dt>Demo &amp; Presentation <span>20 pts</span><i class="jw" style="--w:20%" aria-hidden="true"></i></dt>
               <dd>Open the <a href="#guided-demo">guided demo</a> and sign in to the workspace. Select a pre-loaded case and follow the five steps through human review.</dd>
             </div>
           </dl>
-          <p>Source: <a href="https://www.womeninbigdata.org/dsv2026/" target="_blank" rel="noopener noreferrer">Women in Big Data · DSV 2026 judging FAQ</a></p>
+          <p>Source: DSV 2026 Team Guide, December 14, 2026. Each criterion is worth 20 points.</p>
         </div>
       </div>
     </section>
@@ -1927,7 +1707,7 @@
       <div class="container">
         <h2 id="project-lead-title" class="debrief-section-heading">About Team 4 Outliers</h2>
         <div class="debrief-card project-lead-card">
-          <img class="project-lead-photo" src="./wendy-ocampo-jaca.jpg" alt="Wendy Ocampo Jaca" width="88" height="88" loading="lazy">
+          <img class="project-lead-photo" src="https://wendylj-bai.github.io/team-4-outliers-briefing/debrief/wendy-ocampo-jaca.jpg" alt="Wendy Ocampo Jaca" width="88" height="88" loading="lazy">
           <div class="project-lead-copy">
             <h3>Wendy Ocampo Jaca</h3>
             <p class="project-lead-role">Project Lead · Concept &amp; Architecture</p>
@@ -2075,6 +1855,19 @@
         slider.addEventListener('input', function() { updateDossierRoi(this.value); });
         slider.addEventListener('change', function() { updateDossierRoi(this.value); });
         updateDossierRoi(slider.value);
+      }
+    });
+  </script>
+  <script>
+    // A Streamlit srcdoc frame otherwise resolves fragment links against the app URL.
+    document.addEventListener('click', (event) => {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link) return;
+      const id = link.getAttribute('href').slice(1);
+      const section = id ? document.getElementById(id) : document.body;
+      if (section) {
+        event.preventDefault();
+        section.scrollIntoView({ block: 'start' });
       }
     });
   </script>
