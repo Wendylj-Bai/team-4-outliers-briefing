@@ -1007,6 +1007,10 @@
       border-bottom: 1px solid #E2E8F0;
     }
     .eyebrow-pill { border-radius: 999px; }
+    /* Phones: keep the eyebrow on one line by scaling it with the viewport. */
+    @media (max-width: 560px) {
+      .eyebrow-pill { font-size: clamp(8.5px, 2.7vw, 0.74rem); letter-spacing: 0.03em; padding: 5px 10px; white-space: nowrap; max-width: 100%; }
+    }
 
     /* Daylight cards: 12px radius, hairline border, 150ms lift */
     .pipeline-card, .role-card, .guard-pill-card, .tam-item, .roi-box,
