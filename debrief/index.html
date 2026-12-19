@@ -1025,6 +1025,22 @@
       box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
       transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
     }
+
+    /* What's Next roadmap (Dec 19): planned work, clearly labelled as not yet in the live demo */
+    .roadmap-status { display:inline-flex; align-items:center; gap:8px; margin:0 0 14px; padding:6px 12px; border-radius:999px;
+      background:#FFF7ED; border:1px solid #FDBA74; color:#9A3412; font-size:13px; font-weight:700; letter-spacing:.01em; }
+    .roadmap-lead { margin:0 0 22px; color:#334155; font-size:17px; line-height:1.65; max-width:860px; }
+    .roadmap-lead strong { color:#0F172A; }
+    .role-card .rm-chip { display:inline-block; margin-top:10px; padding:2px 9px; border-radius:999px; background:#FFF7ED;
+      border:1px solid #FED7AA; color:#9A3412; font-size:12px; font-weight:700; }
+    .day-strip { display:grid; grid-template-columns:repeat(5, 1fr); gap:10px; margin:8px 0 6px; padding:0; list-style:none; }
+    .day-step { background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; padding:12px 12px 10px; }
+    .day-when { display:block; color:#3B37C8; font-size:12px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; margin-bottom:4px; }
+    .day-what { display:block; color:#0F172A; font-size:14.5px; font-weight:600; line-height:1.45; }
+    .roadmap-quote { margin:22px 0 0; padding:14px 18px; border-left:4px solid #3B37C8; background:#F7F7FF; border-radius:0 12px 12px 0;
+      color:#1E1B4B; font-size:16.5px; line-height:1.6; font-weight:600; }
+    @media (max-width: 960px) { .day-strip { grid-template-columns:1fr 1fr; } }
+    @media (max-width: 560px) { .day-strip { grid-template-columns:1fr; } }
     .role-card { border-top: 3px solid #3B37C8; }
     .spec-card { border-top: 3px solid #3B37C8; }
     @media (hover: hover) {
@@ -1191,6 +1207,7 @@
       <nav class="command-nav" id="debrief-nav" aria-label="Primary Navigation">
         <a href="#overview" class="quick-link">Overview</a>
         <a href="#agent-architecture" class="quick-link">3-Role Workflow</a>
+        <a href="#whats-next" class="quick-link">What&rsquo;s Next</a>
         <a href="#clinic-market-roi" class="quick-link">TAM &amp; ROI</a>
         <a href="#judging" class="quick-link">Judging Criteria</a>
         <a href="#guided-demo" class="quick-link">Guided Demo</a>
@@ -1507,6 +1524,63 @@
               <a class="spec-link" href="https://getargosx.com/s/918eb6b625cca933" target="_blank" rel="noopener noreferrer">View Verified ArgosX Result →</a>
             </article>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="whats-next" class="debrief-section" aria-labelledby="whats-next-title">
+      <div class="container">
+        <div class="debrief-card">
+          <h2 class="debrief-section-heading" id="whats-next-title">What&rsquo;s Next: Clearing Every Bottleneck</h2>
+          <p class="roadmap-status" role="note">Planned &middot; in development &middot; not yet in the live demo</p>
+          <p class="roadmap-lead">
+            When prior authorization is done by hand, <strong>every step is a bottleneck</strong>: checking insurer rules, digging through folders, spotting what&rsquo;s missing, assembling the packet, and chasing replies. PA Prep&rsquo;s agents already clear most of that. The next updates clear the rest, so the <strong>only wait left is the one no one controls</strong>, an outside office writing back, and even that is tracked like on a radar.
+          </p>
+          <div class="roles-flow-row">
+            <div class="role-card">
+              <span class="rc-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg></span>
+              <div class="role-num">Next 1 &bull; Policy Library</div>
+              <h3>Start-of-Day Policy Check</h3>
+              <p>
+                One page lists every insurer rule with its source link, last-checked date and next review date, with a green, amber or red light. Each morning a card shows which rules need checking. <strong>Mark checked</strong>, <strong>Upload new version</strong> and <strong>Add policy</strong> take one click, old versions are always kept, and if a rule is overdue the AI flags it so no packet is built on an out-of-date rule.
+              </p>
+              <span class="rm-chip">Planned</span>
+            </div>
+
+            <div class="flow-arrow" aria-hidden="true">→</div>
+
+            <div class="role-card">
+              <span class="rc-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+              <div class="role-num">Next 2 &bull; Fourth Agent</div>
+              <h3>Policy Watcher Agent</h3>
+              <p>
+                A scheduled agent outside the case workflow with one job: keep the Policy Library current. Overnight it checks an approved list of official insurer pages. No change: it updates the library itself. A clear change: it switches the new version on, keeps the old one, explains the change in plain English with one-click <strong>Undo</strong>, and re-checks any open case it affects. Anything unclear pauses for a person.
+              </p>
+              <span class="rm-chip">Planned</span>
+            </div>
+
+            <div class="flow-arrow" aria-hidden="true">→</div>
+
+            <div class="role-card">
+              <span class="rc-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></span>
+              <div class="role-num">Next 3 &bull; Human Review</div>
+              <h3>Communication History</h3>
+              <p>
+                One timeline per case: every follow-up email (full text), reply countdowns, documents added, re-checks and sign-off. Staff click <strong>Mark reply received</strong> when an answer arrives in their own email, or <strong>Follow up again</strong> when it&rsquo;s overdue. PA Prep still never reads or sends email, and a reply alone never clears a <span class="verify-badge">VERIFY</span> flag.
+              </p>
+              <span class="rm-chip">Planned</span>
+            </div>
+          </div>
+
+          <h3 class="sub-h" style="font-size: 24px; font-weight: 700; color: #0F172A; line-height: 1.55; letter-spacing: normal; text-transform: none; margin: 36px 0 16px;">A Day with PA Prep</h3>
+          <ol class="day-strip" aria-label="A one-person day with PA Prep">
+            <li class="day-step"><span class="day-when">Overnight</span><span class="day-what">Policy Watcher keeps insurer rules current</span></li>
+            <li class="day-step"><span class="day-when">Start of day</span><span class="day-what">Quick look: any rule updates or flags</span></li>
+            <li class="day-step"><span class="day-when">First</span><span class="day-what">Urgent pending cases from the Urgency Radar</span></li>
+            <li class="day-step"><span class="day-when">Morning</span><span class="day-what">Create new cases; AI scans folders and drafts packets</span></li>
+            <li class="day-step"><span class="day-when">Afternoon</span><span class="day-what">Chase missing records, re-check, sign off; the packet is locked and zipped</span></li>
+          </ol>
+          <p class="roadmap-quote">The AI does the repetitive work, overnight and in seconds. People spend their day on what needs a person: urgent cases, missing evidence and signing off complete packets.</p>
         </div>
       </div>
     </section>
